@@ -5,7 +5,7 @@ import '../styles/site.css';
 import NavBar, { type NavLink } from '../components/ds/NavBar.astro';
 import MobileMenu from '../components/MobileMenu.astro';
 import Footer from '../components/Footer.astro';
-import { settings, isPlaceholder } from '../site.config';
+import { settings, isPlaceholder, isPreview } from '../site.config';
 
 type Page = 'home' | 'services' | 'about' | 'contact' | 'other';
 interface Props {
@@ -51,7 +51,7 @@ const fonts = 'https://fonts.googleapis.com/css2?family=Inter:wght@500;600&famil
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
-    {noindex && <meta name="robots" content="noindex" />}
+    {(noindex || isPreview) && <meta name="robots" content={isPreview ? "noindex, nofollow" : "noindex"} />}
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#121316" />
 

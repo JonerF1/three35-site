@@ -51,5 +51,18 @@ export const hrefOrHash = (value: string) => (isPlaceholder(value) ? '#' : value
 
 export const mailto = () => (isPlaceholder(settings.email) ? '#' : `mailto:${settings.email}`);
 
-/** The domain as a valid URL for Astro (falls back to a reserved example domain while it is a placeholder). */
-export const siteUrl = isPlaceholder(settings.domain) ? 'https://three35.example' : settings.domain;
+/**
+ * Preview mode: on while the domain is still a placeholder. Every page then tells search engines
+ * not to index it, and robots.txt blocks crawlers, so the preview (with its [placeholders]) never
+ * shows up in search. It switches off automatically once a real domain is set above.
+ */
+export const isPreview = isPlaceholder(settings.domain);
+
+/**
+ * The site's address, used for canonical URLs, the sitemap and sharing tags. While the domain is a
+ * placeholder this is the Netlify address (Netlify sets URL during its builds), or a reserved
+ * example domain for local builds.
+ */
+export const siteUrl = isPreview
+  ? ((globalThis as any).process?.env?.URL as string | undefined) ?? 'https://three35.example'
+  : settings.domain;
