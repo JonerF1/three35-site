@@ -1,0 +1,10 @@
+---
+/** Port of Three35.SectionHeader. */
+interface Props { eyebrow?: string; title: string; intro?: string; align?: 'left' | 'center'; as?: 'h1' | 'h2'; class?: string }
+const { eyebrow, title, intro, align, as: Hd = 'h2', class: className } = Astro.props;
+---
+<header class:list={['t35-section-header', align === 'center' && 't35-section-header--center', className]}>
+  {eyebrow && <span class="t35-eyebrow">{eyebrow}</span>}
+  <Hd class="t35-section-header__title">{title}</Hd>
+  {intro && <p class="t35-section-header__intro">{intro}</p>}
+</header>

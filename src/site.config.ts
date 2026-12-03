@@ -1,0 +1,44 @@
+/**
+ * Three-35 Studios — site settings.
+ *
+ * Every value still in [square brackets] is a placeholder and shows on the
+ * site exactly as written until it is replaced. Launch is blocked until each
+ * one is filled in.
+ */
+export const settings = {
+  /** Public email address. Footer on every page, and the Contact page. */
+  email: '[hello@yourdomain]',
+
+  /** Reply time, as it reads in a sentence: "We'll reply within ___". Home, About, Contact. */
+  replyTime: '[one business day]',
+
+  /** Prices on the Services page. */
+  prices: {
+    webDesign: '[YOUR PRICE]', // shows as "From ___ · fixed quote after the intro call"
+    marketing: '[YOUR PRICE]', // shows as "From ___ · one-off or monthly"
+    consulting: '[YOUR RATE]', // shows as "___ per session"
+  },
+
+  /** Booking page (Cal.com or Calendly). Leave the brackets in until there is a real link. */
+  schedulingUrl: '[Scheduling link]',
+
+  /**
+   * Domain the site is served from, with https:// and no trailing slash.
+   * Used for canonical URLs, the sitemap and sharing tags.
+   */
+  domain: 'https://[yourdomain]',
+
+  /** Founder's LinkedIn profile (already final). */
+  linkedIn: 'https://www.linkedin.com/in/jonah-gould-0a2b901b6/',
+} as const;
+
+/** True while a value is still a [bracketed] placeholder. */
+export const isPlaceholder = (value: string) => value.includes('[');
+
+/** A URL that is safe to put in an href: the real link, or "#" while it is a placeholder. */
+export const hrefOrHash = (value: string) => (isPlaceholder(value) ? '#' : value);
+
+export const mailto = () => (isPlaceholder(settings.email) ? '#' : `mailto:${settings.email}`);
+
+/** The domain as a valid URL for Astro (falls back to a reserved example domain while it is a placeholder). */
+export const siteUrl = isPlaceholder(settings.domain) ? 'https://three35.example' : settings.domain;

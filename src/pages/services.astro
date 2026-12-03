@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import InnerHero from '../components/InnerHero.astro';
+import ServiceBlock from '../components/ServiceBlock.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import { settings } from '../site.config';
+---
+<BaseLayout
+  title="Services · Three-35 Studios"
+  description="Web design, marketing and consulting: what's included, who each service suits, and how a project works."
+  page="services"
+>
+  <Section theme="dark">
+    <InnerHero
+      path="~/three-35/services"
+      title="Everything your website needs, from one team"
+      titleMax={920}
+      sub="Pick one service or combine them. Every project starts with a free intro call, and you get a clear price before any work begins."
+      subMax={620}
+      pt={104}
+      pb={96}
+    >
+      <nav aria-label="Services on this page" class="pills">
+        <a class="pill" href="#web-design">01 Web design</a>
+        <a class="pill" href="#marketing">02 Marketing</a>
+        <a class="pill" href="#consulting">03 Consulting</a>
+      </nav>
+    </InnerHero>
+  </Section>
+
+  <ServiceBlock
+    first
+    id="web-design"
+    number="01"
+    title="Web design"
+    intro="Custom sites designed and built from scratch. Fast, mobile-first, and easy for you to update yourself."
+    goodFor="businesses launching their first site, or replacing one that's slow, dated or hard to update."
+    meta={`From ${settings.prices.webDesign} · fixed quote after the intro call`}
+    items={[
+      'A discovery call and a plan for every page',
+      'Custom designs you approve before anything is built',
+      'The build, tested on every screen size',
+      'Search basics and analytics set up at launch',
+      'A walkthrough so you can update it yourself',
+    ]}
+  />
+  <ServiceBlock
+    id="marketing"
+    number="02"
+    title="Marketing"
+    intro="Get found and get chosen: search basics, your Google Business Profile, analytics, and launch campaigns."
+    goodFor="businesses with a website that isn't bringing in enquiries."
+    meta={`From ${settings.prices.marketing} · one-off or monthly`}
+    items={[
+      'Google Business Profile set up or cleaned up',
+      'Search basics: page titles, descriptions and structure',
+      "Analytics, with a plain-English summary of what's working",
+      'A launch campaign for a new site or offer',
+    ]}
+  />
+  <ServiceBlock
+    last
+    id="consulting"
+    number="03"
+    title="Consulting"
+    intro="Not sure what you need? A straight answer on your site, your tools, and what's actually worth spending on."
+    goodFor="owners weighing a rebuild, choosing a platform, or managing another provider."
+    meta={`${settings.prices.consulting} per session`}
+    items={[
+      'A review of your current site and tools',
+      'Clear recommendations, in priority order',
+      'Advice on platforms, hosting and tools',
+      'One-off sessions or regular check-ins',
+    ]}
+  />
+
+  <Section id="how" surface class="pad" style="--pt: 112px; --pb: 112px; border-top: 1px solid var(--line);">
+    <HowItWorks />
+  </Section>
+
+  <Section theme="dark">
+    <ClosingCta title="Not sure which you need?">That's what the intro call is for. Tell us where you are, and we'll tell you honestly what would help most.</ClosingCta>
+  </Section>
+</BaseLayout>

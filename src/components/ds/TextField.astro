@@ -1,0 +1,17 @@
+---
+/** Port of Three35.TextField. */
+interface Props {
+  label: string; name: string; type?: string; multiline?: boolean; placeholder?: string;
+  help?: string; error?: string; required?: boolean; id?: string; autocomplete?: string; class?: string;
+}
+const { label, name, type = 'text', multiline, placeholder, help, error, required, id = `field-${name}`, autocomplete, class: className } = Astro.props;
+const helpId = `${id}-help`;
+const helpText = error || help;
+---
+<div class:list={['t35-field', error && 't35-field--error', className]} data-field>
+  <label class="t35-field__label" for={id}>{label}</label>
+  {multiline
+    ? <textarea id={id} class="t35-field__control" name={name} placeholder={placeholder} required={required} aria-invalid={error ? 'true' : undefined} aria-describedby={helpText ? helpId : undefined} autocomplete={autocomplete}></textarea>
+    : <input id={id} class="t35-field__control" name={name} type={type} placeholder={placeholder} required={required} aria-invalid={error ? 'true' : undefined} aria-describedby={helpText ? helpId : undefined} autocomplete={autocomplete} />}
+  {helpText && <span class="t35-field__help" id={helpId} data-help={help ?? ''}>{helpText}</span>}
+</div>

@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@700&display=swap');
+
+/* Three-35 Studios components. Every value reads a token from tokens.css. */
+
+.t35 { font-family: var(--font-body); color: var(--text); -webkit-font-smoothing: antialiased; }
+.t35 *, .t35 *::before, .t35 *::after { box-sizing: border-box; }
+
+/* Wordmark ------------------------------------------------------------- */
+.t35-wordmark { display: inline-flex; flex-direction: column; align-items: center; color: var(--text); text-decoration: none; line-height: 1; }
+.t35-wordmark__word { display: inline-flex; align-items: center; font-family: var(--font-display); font-weight: 700; letter-spacing: -0.04em; font-size: var(--t35-wm, 28px); }
+.t35-wordmark__cursor { display: inline-block; width: 0.1em; height: 0.88em; margin: 0 0.1em 0 0.12em; background: var(--signal); animation: t35-blink var(--cursor-blink) steps(1, end) infinite; transform: translateY(0.02em); }
+.t35-wordmark__studios { font-family: var(--font-body); font-weight: 600; font-size: calc(var(--t35-wm, 28px) * 0.175); letter-spacing: 0.65em; margin-right: -0.65em; text-transform: uppercase; color: var(--text-muted); margin-top: 0.7em; }
+.t35-wordmark--inline { flex-direction: row; align-items: baseline; }
+@keyframes t35-blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .t35-wordmark__cursor { animation: none; } }
+@media print { .t35-wordmark__cursor { animation: none; } }
+
+/* Tagline -------------------------------------------------------------- */
+.t35-tagline { font-family: var(--font-body); font-weight: 500; color: var(--text-muted); font-size: 15px; line-height: 1.4; }
+.t35-tagline__dot { color: var(--accent-text); padding: 0 0.35em; }
+
+/* Button --------------------------------------------------------------- */
+.t35-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); font-family: var(--font-body); font-weight: 600; font-size: 15px; line-height: 20px; border-radius: var(--radius-md); padding: var(--space-3) var(--space-5); border: 1.5px solid transparent; cursor: pointer; text-decoration: none; transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 180ms var(--ease-out); white-space: nowrap; }
+.t35-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.t35-btn--lg { font-size: 16px; padding: 16px var(--space-6); }
+.t35-btn--sm { font-size: 14px; padding: var(--space-2) var(--space-4); }
+.t35-btn--primary { background: var(--accent); color: var(--on-accent); }
+.t35-btn--primary:hover { background: var(--accent-hover); }
+.t35-btn--primary:active { transform: translateY(1px); }
+.t35-btn--secondary { background: transparent; color: var(--text); border-color: var(--text); }
+.t35-btn--secondary:hover { background: var(--text); color: var(--bg); }
+.t35-btn--ghost { background: transparent; color: var(--accent-text); padding-left: 0; padding-right: 0; }
+.t35-btn--ghost:hover .t35-btn__arrow { transform: translateX(4px); }
+.t35-btn__arrow { display: inline-block; transition: transform 200ms var(--ease-out); }
+.t35-btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+
+/* Section header ------------------------------------------------------- */
+.t35-section-header { max-width: var(--text-max); display: flex; flex-direction: column; gap: var(--space-4); }
+.t35-section-header--center { margin: 0 auto; text-align: center; align-items: center; }
+.t35-eyebrow { font-family: var(--font-body); font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-text); display: inline-flex; align-items: center; gap: var(--space-2); }
+.t35-eyebrow::before { content: ""; width: 3px; height: 12px; background: var(--accent); display: inline-block; }
+.t35-section-header__title { font-family: var(--font-display); font-weight: 700; font-size: 40px; line-height: 1.1; letter-spacing: -0.03em; margin: 0; color: var(--text); }
+.t35-section-header__intro { font-size: 19px; line-height: 30px; font-weight: 500; color: var(--text-muted); margin: 0; }
+
+/* Service card --------------------------------------------------------- */
+.t35-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); transition: border-color 200ms var(--ease-out), transform 200ms var(--ease-out); height: 100%; }
+.t35-card:hover { border-color: var(--text-muted); transform: translateY(-2px); }
+.t35-card__num { font-family: var(--font-mono); font-weight: 500; font-size: 14px; color: var(--text-muted); }
+.t35-card__title { font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; margin: 0; }
+.t35-card__body { font-size: 16px; line-height: 26px; color: var(--text-muted); margin: 0; flex: 1; }
+
+/* Process step --------------------------------------------------------- */
+.t35-step { display: grid; grid-template-columns: 56px 1fr; gap: var(--space-4); padding: var(--space-5) 0; border-top: 1px solid var(--line); }
+.t35-step__num { font-family: var(--font-mono); font-weight: 500; font-size: 14px; color: var(--accent-text); padding-top: 4px; }
+.t35-step__title { font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1.3; letter-spacing: -0.01em; margin: 0 0 var(--space-2); }
+.t35-step__body { font-size: 16px; line-height: 26px; color: var(--text-muted); margin: 0; }
+
+/* Text field ----------------------------------------------------------- */
+.t35-field { display: flex; flex-direction: column; gap: var(--space-2); }
+.t35-field__label { font-weight: 600; font-size: 15px; line-height: 20px; color: var(--text); }
+.t35-field__control { font: inherit; font-weight: 500; font-size: 16px; line-height: 24px; color: var(--text); background: var(--surface); border: 1.5px solid var(--text-muted); border-radius: var(--radius-sm); padding: var(--space-3) 14px; width: 100%; transition: border-color 160ms var(--ease-out); }
+.t35-field__control::placeholder { color: var(--text-muted); opacity: 1; }
+.t35-field__control:hover { border-color: var(--text); }
+.t35-field__control:focus { outline: 2px solid var(--focus); outline-offset: 1px; border-color: var(--text); }
+textarea.t35-field__control { min-height: 132px; resize: vertical; }
+.t35-field__help { font-size: 14px; line-height: 22px; color: var(--text-muted); }
+.t35-field--error .t35-field__control { border-color: var(--accent-text); }
+.t35-field--error .t35-field__help { color: var(--accent-text); font-weight: 600; }
+
+/* Nav bar -------------------------------------------------------------- */
+.t35-nav { height: var(--nav-height); display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); padding: 0 var(--space-7); background: var(--bg); border-bottom: 1px solid var(--line); }
+.t35-nav__links { display: flex; align-items: center; gap: var(--space-6); list-style: none; margin: 0; padding: 0; }
+.t35-nav__link { font-weight: 600; font-size: 15px; color: var(--text); text-decoration: none; position: relative; padding: var(--space-1) 0; }
+.t35-nav__link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 200ms var(--ease-out); }
+.t35-nav__link:hover::after, .t35-nav__link[aria-current="page"]::after { transform: scaleX(1); }
+.t35-nav__link:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 2px; }
+.t35-nav__right { display: flex; align-items: center; gap: var(--space-6); }
+@media (max-width: 760px) { .t35-nav { padding: 0 var(--space-5); } .t35-nav__links { display: none; } }

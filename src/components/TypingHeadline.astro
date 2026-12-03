@@ -1,0 +1,16 @@
+---
+/**
+ * Home hero headline. Static for now: shows the first line with an idle (blinking) cursor.
+ * The typing sequence is added in the motion pass.
+ * Reserves the width/height of the longest line so nothing below moves.
+ */
+interface Props { lead: string; endings: string[] }
+const { lead, endings } = Astro.props;
+const first = lead + endings[0];
+const longest = lead + endings.reduce((a, b) => (b.length > a.length ? b : a), '');
+---
+<h1 class="home-title" data-typing data-lead={lead} data-endings={JSON.stringify(endings)}>
+  <span class="sr-only">{first}</span>
+  <span class="home-title__reserve" aria-hidden="true">{longest}<span class="cursor"></span></span>
+  <span class="home-title__typed" aria-hidden="true"><span data-typed>{first}</span><span class="cursor cursor--blink" data-cursor></span></span>
+</h1>

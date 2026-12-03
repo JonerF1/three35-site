@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import InnerHero from '../components/InnerHero.astro';
+import SectionHeader from '../components/ds/SectionHeader.astro';
+import ServiceCard from '../components/ds/ServiceCard.astro';
+import Button from '../components/ds/Button.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import { settings } from '../site.config';
+---
+<BaseLayout
+  title="About · Three-35 Studios"
+  description="The story behind the name, how we work, and who you'll work with."
+  page="about"
+>
+  <Section theme="dark">
+    <InnerHero
+      path="~/three-35/about"
+      title="A studio that sweats the details"
+      titleMax={900}
+      sub="Three-35 Studios designs, builds and markets websites for small and medium-sized businesses. We're based in Toronto and work with clients anywhere."
+      subMax={640}
+      pt={104}
+      pb={104}
+    />
+  </Section>
+
+  <!-- THE NAME -->
+  <Section class="pad" style="--pt: 112px; --pb: 112px;">
+    <div class="wrap stack">
+      <img data-parallax src="/logos/car-symbol-ink.svg" alt="Line drawing of a 2013 BMW 335i sedan" width="1028" height="199" style="display: block; width: 100%; height: auto;" />
+      <div class="row" style="border-top: 1px solid var(--line); padding-top: 40px;">
+        <div style="flex: 1 1 340px;">
+          <SectionHeader eyebrow="The name" title="Why “Three-35”?" />
+        </div>
+        <div style="flex: 1.4 1 480px; display: flex; flex-direction: column; gap: 20px; font-size: 19px; line-height: 30px; color: var(--text-muted);">
+          <p style="margin: 0;">Our founder is a longtime car enthusiast, and his BMW 335i is a cornerstone of his life. Its precision, speed and performance without being flashy represent everything we strive for at Three-35.</p>
+          <p style="margin: 0;">That's the standard for everything we do. Fast, carefully put together, and free of anything that's only there for show.</p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- HOW WE WORK -->
+  <Section surface class="pad" style="--pt: 112px; --pb: 112px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+    <div class="wrap stack">
+      <SectionHeader eyebrow="How we work" title="What you can count on" intro="Four things that hold on every project, whatever its size." />
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px;">
+        <ServiceCard number="01" title="One team, start to finish">The people you meet on the intro call are the people who build your site. No hand-offs.</ServiceCard>
+        <ServiceCard number="02" title="Plain words">No jargon. You'll always know what we're doing, why, and what it costs.</ServiceCard>
+        <ServiceCard number="03" title="Honest advice">If you don't need a new site, we'll tell you — and tell you what would help instead.</ServiceCard>
+        <ServiceCard number="04" title="Details matter">Fast, accessible, easy to find and yours to keep. Every site, every time.</ServiceCard>
+      </div>
+    </div>
+  </Section>
+
+  <!-- FOUNDER -->
+  <Section class="pad" style="--pt: 112px; --pb: 112px;">
+    <div class="wrap row" style="align-items: center;">
+      <div role="img" aria-label="Photo placeholder" style="flex: 0 1 380px; aspect-ratio: 4 / 5; border-radius: 16px; border: 1.5px dashed var(--text-muted); background: var(--surface); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 14px; color: var(--text-muted); min-width: 260px; box-sizing: border-box;">[YOUR PHOTO]</div>
+      <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start;">
+        <span class="t35-eyebrow">Founder</span>
+        <h2 class="h-section">Jonah Gould</h2>
+        <p class="mono-meta">Founder &amp; Principal</p>
+        <p style="margin: 0; font-size: 18px; line-height: 29px; color: var(--text-muted);">An enthusiast of all things cars, motorsports and sports, and a nut for the details. Starting Three-35 Studios was a dream of mine: to help bring other people's creativity to life alongside my own, and to build meaningful projects and relationships along the way.</p>
+        <p style="margin: 0; font-size: 18px; line-height: 29px; color: var(--text);">With more than six years of hands-on marketing experience across multiple countries, you're in the right hands.</p>
+        <Button variant="ghost" href={settings.linkedIn} target="_blank" rel="noopener">Connect on LinkedIn</Button>
+      </div>
+    </div>
+  </Section>
+
+  <Section theme="dark">
+    <ClosingCta title="Let's build something properly.">Tell us about your business. We'll reply within {settings.replyTime} with honest next steps.</ClosingCta>
+  </Section>
+</BaseLayout>

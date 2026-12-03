@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import Button from '../components/ds/Button.astro';
+import SectionHeader from '../components/ds/SectionHeader.astro';
+import ServiceCard from '../components/ds/ServiceCard.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import TypingHeadline from '../components/TypingHeadline.astro';
+import { settings, siteUrl } from '../site.config';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Three-35 Studios',
+  url: siteUrl,
+  description: 'Websites, marketing and straight advice for small and medium-sized businesses.',
+  address: { '@type': 'PostalAddress', addressLocality: 'Toronto', addressRegion: 'ON', addressCountry: 'CA' },
+  founder: { '@type': 'Person', name: 'Jonah Gould', sameAs: [settings.linkedIn] },
+  sameAs: [settings.linkedIn],
+};
+
+const heroLinks = [
+  { num: '01', title: 'Web design', body: 'Custom sites that are fast and easy to update.', href: '/services#web-design' },
+  { num: '02', title: 'Marketing', body: 'Get found on Google, and get chosen.', href: '/services#marketing' },
+  { num: '03', title: 'Consulting', body: "Straight answers on what's worth doing.", href: '/services#consulting' },
+];
+
+const standards = [
+  { title: 'Fast', body: 'Built to load quickly, even on a phone with a weak signal.' },
+  { title: 'Mobile-first', body: 'Designed for the phone first, then scaled up to desktop.' },
+  { title: 'Accessible', body: 'Readable contrast, keyboard-friendly, works with screen readers.' },
+  { title: 'Easy to find', body: 'Clean structure, proper page titles, and search basics from day one.' },
+  { title: 'Yours to keep', body: 'You own the site, the domain and the content.' },
+];
+---
+<BaseLayout
+  title="Three-35 Studios · Web design, marketing and consulting"
+  description="Websites, marketing and straight advice for small and medium-sized businesses. Based in Toronto, working with clients anywhere."
+  page="home"
+  jsonLd={jsonLd}
+>
+  <!-- HERO (Ink) -->
+  <Section theme="dark">
+    <div class="wrap pad pad--hero stack" style="--pt: 120px; --pb: 120px; --gap: 40px;">
+      <p class="mono-path" style="color: var(--text-muted); display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+        <span style="color: var(--accent-text);">~/three-35</span>
+        <span>Based in Toronto · Working everywhere</span>
+      </p>
+      <TypingHeadline lead="Your business, " endings={['tuned for the web', 'easier to find', 'backed by straight advice']} />
+      <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; justify-content: space-between;">
+        <p class="hero-sub" data-reveal data-hero-reveal style="max-width: 560px;">Websites, marketing and straight advice for small and medium-sized businesses. One team from first call to launch — no hand-offs, no jargon.</p>
+        <div data-reveal data-hero-reveal style="display: flex; flex-wrap: wrap; gap: 16px;">
+          <Button size="lg" href="/contact">Get in touch</Button>
+          <Button variant="secondary" size="lg" href="#how">See how we work</Button>
+        </div>
+      </div>
+      <nav aria-label="Services" class="hero-links">
+        {heroLinks.map((l) => (
+          <a class="hero-link" data-reveal data-hero-reveal href={l.href}><span class="hero-link__num">{l.num}</span><span class="hero-link__title">{l.title} →</span><span class="hero-link__body">{l.body}</span></a>
+        ))}
+      </nav>
+    </div>
+  </Section>
+
+  <!-- SERVICES -->
+  <Section id="services" class="pad" style="--pt: 120px; --pb: 120px;">
+    <div class="wrap stack">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px;">
+        <SectionHeader eyebrow="Services" title="What we do" intro="Three ways we help, on their own or together." />
+        <Button variant="ghost" href="/services">See all services</Button>
+      </div>
+      <div data-reveal-cards style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
+        <ServiceCard number="01" title="Web design" linkLabel="Learn more" href="/services#web-design">Custom sites designed and built from scratch. Fast, mobile-first, and easy for you to update yourself.</ServiceCard>
+        <ServiceCard number="02" title="Marketing" linkLabel="Learn more" href="/services#marketing">Get found and get chosen: search basics, your Google Business Profile, analytics, and launch campaigns.</ServiceCard>
+        <ServiceCard number="03" title="Consulting" linkLabel="Learn more" href="/services#consulting">Not sure what you need? A straight answer on your site, your tools, and what's actually worth spending on.</ServiceCard>
+      </div>
+    </div>
+  </Section>
+
+  <!-- WHAT EVERY SITE INCLUDES -->
+  <Section surface class="pad" style="--pt: 120px; --pb: 120px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+    <div class="wrap stack">
+      <SectionHeader eyebrow="What every site includes" title="Built properly, every time" intro="Whatever the size of the project, these come standard." />
+      <ol class="standards">
+        {standards.map((s, i) => (
+          <li class="standard"><span class="standard__num">{String(i + 1).padStart(2, '0')}</span><h3 class="standard__title">{s.title}</h3><p class="standard__body">{s.body}</p></li>
+        ))}
+      </ol>
+    </div>
+  </Section>
+
+  <!-- HOW IT WORKS -->
+  <Section id="how" class="pad" style="--pt: 120px; --pb: 120px;">
+    <HowItWorks />
+  </Section>
+
+  <!-- ABOUT TEASER -->
+  <Section id="about" class="pad" style="--pb: 120px;">
+    <div class="wrap">
+      <div class="teaser">
+        <img data-parallax src="/logos/car-symbol-ink.svg" alt="Line drawing of a 2013 BMW 335i sedan" width="1028" height="199" style="flex: 1 1 360px; width: 100%; max-width: 520px; height: auto; min-width: 0;" />
+        <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start;">
+          <SectionHeader eyebrow="The name" title="Why “Three-35”?" intro="The name comes from our founder's 2013 BMW 335i — a car that's quick without shouting about it and rewards attention to detail. That's the standard for every site we build." />
+          <Button variant="ghost" href="/about">More about us</Button>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- CLOSING CTA (Ink) -->
+  <Section theme="dark">
+    <ClosingCta title="Have a project in mind?" pt={140} pb={120}>Tell us about your business. We'll reply within {settings.replyTime} with honest next steps — even if that's "you don't need a new site."</ClosingCta>
+  </Section>
+</BaseLayout>

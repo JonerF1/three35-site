@@ -1,0 +1,7 @@
+---
+/** Port of Three35.Wordmark (bundle.js). Same markup and classes. */
+interface Props { size?: number; studios?: boolean; inline?: boolean; href?: string; class?: string }
+const { size = 28, studios = true, inline = false, href, class: className } = Astro.props;
+const Tag = href ? 'a' : 'span';
+---
+<Tag class:list={['t35-wordmark', inline && 't35-wordmark--inline', className]} href={href} style={`--t35-wm: ${size}px`} aria-label="Three-35 Studios"><span class="t35-wordmark__word" aria-hidden="true">three<span class="t35-wordmark__cursor"></span>35</span>{studios && !inline && <span class="t35-wordmark__studios" aria-hidden="true">Studios</span>}</Tag>

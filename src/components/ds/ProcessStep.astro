@@ -1,0 +1,12 @@
+---
+/** Port of Three35.ProcessStep. Always render inside an <ol>. */
+interface Props { number: string; title: string; class?: string }
+const { number, title, class: className } = Astro.props;
+---
+<li class:list={['t35-step', className]} style="list-style: none;">
+  <span class="t35-step__num">{number}</span>
+  <div>
+    <h3 class="t35-step__title">{title}</h3>
+    <p class="t35-step__body"><slot /></p>
+  </div>
+</li>

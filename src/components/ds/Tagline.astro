@@ -1,0 +1,6 @@
+---
+/** Port of Three35.Tagline. */
+interface Props { items?: string[]; class?: string }
+const { items = ['Web design', 'Marketing', 'Consulting'], class: className } = Astro.props;
+---
+<p class:list={['t35-tagline', className]} style="margin: 0;">{items.map((t, i) => <Fragment>{i > 0 && <span class="t35-tagline__dot" aria-hidden="true">·</span>}<span>{t}</span></Fragment>)}</p>

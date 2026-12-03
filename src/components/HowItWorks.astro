@@ -1,0 +1,15 @@
+---
+import SectionHeader from './ds/SectionHeader.astro';
+import ProcessStep from './ds/ProcessStep.astro';
+---
+<div class="wrap row" style="--gap: 64px;">
+  <div class="sticky-col" style="flex: 1 1 340px;">
+    <SectionHeader eyebrow="How it works" title="Simple, start to finish" intro="Four steps, and you always know what happens next." />
+  </div>
+  <ol data-steps style="flex: 1.4 1 480px; margin: 0; padding: 0; border-bottom: 1px solid var(--line);">
+    <ProcessStep number="01" title="Intro call">Free, no pressure. We talk about your business and what the site needs to do.</ProcessStep>
+    <ProcessStep number="02" title="Plan and design">A clear proposal and price, then designs you sign off before anything is built.</ProcessStep>
+    <ProcessStep number="03" title="Build and launch">We build it, test it on every screen size, and handle the launch.</ProcessStep>
+    <ProcessStep number="04" title="Grow">Ongoing support, updates, and marketing if you want it.</ProcessStep>
+  </ol>
+</div>

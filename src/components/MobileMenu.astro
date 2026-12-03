@@ -1,0 +1,59 @@
+---
+/** Full-screen Ink menu for phones (under 760px). Not on the canvas; spec in the handoff brief. */
+import Wordmark from './ds/Wordmark.astro';
+import Button from './ds/Button.astro';
+import type { NavLink } from './ds/NavBar.astro';
+interface Props { links: NavLink[] }
+const { links } = Astro.props;
+---
+<div id="mobile-menu" class="mobile-menu" data-theme="dark" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="mobile-menu__top">
+    <Wordmark size={24} studios={false} inline href="/" />
+    <button type="button" class="mobile-menu__close" aria-label="Close menu" data-menu-close></button>
+  </div>
+  <ul class="mobile-menu__links">
+    {links.map((l) => <li><a class="mobile-menu__link" href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a></li>)}
+  </ul>
+  <div class="mobile-menu__cta">
+    <Button size="lg" href="/contact">Get in touch</Button>
+  </div>
+</div>
+
+<script>
+  const menu = document.getElementById('mobile-menu');
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+  const closeBtn = menu?.querySelector<HTMLButtonElement>('[data-menu-close]');
+  if (menu && openBtn && closeBtn) {
+    const focusables = () => Array.from(menu.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'));
+    const close = (returnFocus = true) => {
+      menu.hidden = true;
+      menu.classList.remove('is-open');
+      document.body.classList.remove('menu-open');
+      openBtn.setAttribute('aria-expanded', 'false');
+      if (returnFocus) openBtn.focus();
+    };
+    const open = () => {
+      menu.hidden = false;
+      menu.classList.add('is-open');
+      document.body.classList.add('menu-open');
+      openBtn.setAttribute('aria-expanded', 'true');
+      closeBtn.focus();
+    };
+    openBtn.addEventListener('click', open);
+    closeBtn.addEventListener('click', () => close());
+    menu.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) close(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (menu.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'Tab') {
+        const items = focusables();
+        const first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    window.matchMedia('(min-width: 761px)').addEventListener('change', (m) => { if (m.matches && !menu.hidden) close(false); });
+  }
+</script>

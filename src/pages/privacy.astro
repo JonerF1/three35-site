@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import InnerHero from '../components/InnerHero.astro';
+---
+<BaseLayout title="Privacy policy · Three-35 Studios" description="How Three-35 Studios handles your information.">
+  <Section theme="dark">
+    <InnerHero path="~/three-35/privacy" title="Privacy policy" titleMax={900} sub="How we handle the information you share with us." subMax={620} pt={104} pb={96} />
+  </Section>
+  <Section class="pad" style="--pt: 96px; --pb: 112px;">
+    <div class="wrap">
+      <div class="prose">
+        <p style="font-family: var(--font-mono); font-size: 14px;">[PRIVACY POLICY TEXT — to be supplied before launch]</p>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

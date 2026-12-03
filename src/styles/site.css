@@ -1,0 +1,198 @@
+/* Three-35 Studios — site stylesheet.
+   Page-level rules on top of tokens.css + bundle.css (both unchanged from the kit).
+   Colours come only from tokens.css variables. */
+
+/* Base (from the reference pages' <style> block) ------------------------ */
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ink); }
+a { color: var(--accent-text); }
+/* The canvas uses a:hover{color:var(--text)}; primary buttons keep Ink text on Signal (brand contrast rule). */
+a:not(.t35-btn--primary):hover { color: var(--text); }
+img { max-width: 100%; }
+
+.wrap { max-width: var(--content-max); margin: 0 auto; padding: 0 var(--space-7); box-sizing: border-box; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+.skip-link { position: absolute; left: 16px; top: -100px; z-index: 100; background: var(--accent); color: var(--on-accent); font-weight: 600; padding: 12px 16px; border-radius: var(--radius-md); text-decoration: none; }
+.skip-link:focus { top: 16px; }
+
+/* Section padding: set --pt / --pb inline with the reference values; phones cap them at 64px (hero 72px). */
+.pad { padding-top: var(--pt, 0px); padding-bottom: var(--pb, 0px); }
+/* Gaps between stacked blocks (header → content 56px on desktop, 40px on phones). */
+.stack { display: flex; flex-direction: column; gap: var(--gap, 56px); }
+.row { display: flex; flex-wrap: wrap; gap: var(--gap, 56px); }
+
+/* Inline cursor after hero headlines and the typing headline. */
+.cursor { display: inline-block; width: 0.09em; height: 0.82em; margin-left: 0.08em; background: var(--signal); vertical-align: -0.04em; }
+.cursor--blink { animation: t35-blink var(--cursor-blink) steps(1, end) infinite; }
+@media (prefers-reduced-motion: reduce) { .cursor--blink { animation: none; } }
+
+/* Type ---------------------------------------------------------------- */
+.mono-path { margin: 0; font-family: var(--font-mono); font-weight: 500; font-size: 14px; color: var(--accent-text); }
+.hero-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(44px, 5.6vw, 80px); line-height: 1.0; letter-spacing: -0.045em; }
+.hero-sub { margin: 0; font-size: 20px; line-height: 32px; font-weight: 500; color: var(--text-muted); }
+.cta-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(40px, 5vw, 72px); line-height: 1.02; letter-spacing: -0.04em; }
+.h-section { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 40px; line-height: 1.1; letter-spacing: -0.03em; }
+.h-service { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 48px; line-height: 1.05; letter-spacing: -0.035em; }
+
+/* Nav + mobile menu --------------------------------------------------- */
+.menu-btn { display: none; width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; background: transparent; color: var(--text); cursor: pointer; align-items: center; justify-content: center; border-radius: var(--radius-sm); }
+.menu-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.menu-btn__lines { position: relative; display: block; width: 22px; height: 8px; border-top: 2px solid currentColor; border-bottom: 2px solid currentColor; box-sizing: border-box; }
+
+.mobile-menu { position: fixed; inset: 0; z-index: 50; background: var(--bg); color: var(--text); display: flex; flex-direction: column; padding: 0 var(--space-5) var(--space-7); overflow-y: auto; }
+.mobile-menu[hidden] { display: none; }
+.mobile-menu__top { height: 64px; flex: none; display: flex; align-items: center; justify-content: space-between; }
+.mobile-menu__close { width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; background: transparent; color: var(--text); cursor: pointer; position: relative; border-radius: var(--radius-sm); }
+.mobile-menu__close:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.mobile-menu__close::before, .mobile-menu__close::after { content: ""; position: absolute; left: 11px; top: 21px; width: 22px; height: 2px; background: currentColor; }
+.mobile-menu__close::before { transform: rotate(45deg); }
+.mobile-menu__close::after { transform: rotate(-45deg); }
+.mobile-menu__links { list-style: none; margin: var(--space-7) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-5); }
+.mobile-menu__link { font-family: var(--font-display); font-weight: 700; font-size: 40px; line-height: 1.1; letter-spacing: -0.03em; color: var(--text); text-decoration: none; display: inline-block; padding: 2px 0; }
+.mobile-menu__link[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 8px; }
+.mobile-menu__link:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 2px; }
+.mobile-menu__cta { margin-top: auto; padding-top: var(--space-7); }
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-menu.is-open { animation: menu-fade 200ms var(--ease-out); }
+}
+@keyframes menu-fade { from { opacity: 0; } to { opacity: 1; } }
+body.menu-open { overflow: hidden; }
+
+/* Home hero ----------------------------------------------------------- */
+.home-title { position: relative; margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(48px, 7vw, 104px); line-height: 0.98; letter-spacing: -0.045em; max-width: 1000px; }
+.home-title__reserve { visibility: hidden; }
+.home-title__typed { position: absolute; left: 0; top: 0; right: 0; }
+.hero-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); border-top: 1px solid var(--line); }
+.hero-link { display: flex; flex-direction: column; gap: 8px; padding: 28px 28px 4px 0; color: var(--text); text-decoration: none; }
+.hero-link__num { font-family: var(--font-mono); font-weight: 500; font-size: 14px; color: var(--accent-text); }
+.hero-link__title { font-family: var(--font-display); font-weight: 700; font-size: 24px; letter-spacing: -0.02em; }
+.hero-link__body { font-size: 16px; line-height: 25px; color: var(--text-muted); }
+
+/* Standards grid ------------------------------------------------------ */
+.standards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; border-top: 1px solid var(--line); margin: 0; padding: 0; list-style: none; }
+.standard { padding: 28px 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
+.standard__num { font-family: var(--font-mono); font-weight: 500; font-size: 14px; color: var(--accent-text); }
+.standard__title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; }
+.standard__body { margin: 0; font-size: 15px; line-height: 24px; color: var(--text-muted); }
+
+/* Services page ------------------------------------------------------- */
+.pills { display: flex; flex-wrap: wrap; gap: 12px; border-top: 1px solid var(--line); padding-top: 24px; }
+.pill { font-family: var(--font-mono); font-weight: 500; font-size: 14px; color: var(--text); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; transition: border-color 180ms var(--ease-out); }
+.pill:hover { border-color: var(--text-muted); }
+.pill:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.included { flex: 1 1 420px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 32px; }
+.included__title { margin: 0 0 8px; font-family: var(--font-display); font-weight: 700; font-size: 20px; }
+.included__list { margin: 0; padding: 0; list-style: none; font-size: 16px; line-height: 26px; }
+.included__item { padding: 14px 0; border-bottom: 1px solid var(--line); display: flex; gap: 14px; }
+.included__item:last-child { border-bottom: 0; }
+.included__item::before { content: ""; flex: none; width: 3px; height: 16px; margin-top: 5px; background: var(--accent); }
+.mono-meta { margin: 0; font-family: var(--font-mono); font-weight: 500; font-size: 14px; color: var(--text-muted); }
+
+/* About teaser card (home) */
+.teaser { border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); padding: 56px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+
+/* Footer -------------------------------------------------------------- */
+.site-footer { display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: flex-start; padding-top: 48px; padding-bottom: 48px; }
+.site-footer__cols { display: flex; flex-wrap: wrap; gap: 48px; font-size: 14px; line-height: 26px; }
+.site-footer__col { display: flex; flex-direction: column; }
+.site-footer__label { color: var(--text-muted); }
+.site-footer__base { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--text-muted); }
+
+/* Prose (privacy page) ------------------------------------------------ */
+.prose { max-width: var(--text-max); font-size: 16px; line-height: 26px; color: var(--text); }
+.prose h2 { font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; margin: 48px 0 12px; }
+.prose p { margin: 0 0 16px; color: var(--text-muted); }
+
+/* Sticky "How it works" heading column (desktop). */
+@media (min-width: 768px) {
+  .sticky-col > * { position: sticky; top: calc(var(--nav-height) + var(--space-6)); }
+}
+
+/* Phones (under 760px) ------------------------------------------------ */
+@media (max-width: 760px) {
+  .wrap { padding: 0 var(--space-5); }
+  .t35-nav { height: 64px; }
+  .t35-nav__right { gap: var(--space-3); }
+  .menu-btn { display: inline-flex; }
+  .pad { padding-top: min(var(--pt, 0px), 64px); padding-bottom: min(var(--pb, 0px), 64px); }
+  .pad--hero { padding-top: min(var(--pt, 0px), 72px); padding-bottom: min(var(--pb, 0px), 72px); }
+  .stack, .row { gap: min(var(--gap, 56px), 40px); }
+  .t35-section-header__title, .h-section { font-size: 32px; }
+  .h-service { font-size: 36px; }
+  .hero-link { padding-right: 0; padding-bottom: 20px; }
+  .teaser { padding: 32px 24px; }
+}
+main:focus { outline: none; }
+
+/* Phones: 44px minimum tap targets without changing the drawn size. */
+@media (max-width: 760px) {
+  .t35-nav .t35-wordmark, .t35-nav .t35-btn, .mobile-menu .t35-wordmark, .site-footer .t35-wordmark, .pill { position: relative; }
+  .t35-nav .t35-wordmark::before, .t35-nav .t35-btn::before, .mobile-menu .t35-wordmark::before, .site-footer .t35-wordmark::before, .pill::before {
+    content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%);
+  }
+  .site-footer__col a, .tap-y { padding-top: 9px; padding-bottom: 9px; }
+}
+
+/* =====================================================================
+   Motion
+   Start-states apply only under html.js-motion, which is set before first
+   paint when JS runs and the visitor hasn't asked for reduced motion.
+   Without it (no JS, reduced motion, or the 3s safety fallback) every
+   element shows in its final state. Only transform and opacity animate.
+   ===================================================================== */
+
+/* Sticky nav: hides on scroll down, returns on scroll up (scripts/nav.ts). */
+.site-header { position: sticky; top: 0; z-index: 40; transition: transform 240ms var(--ease-out); }
+.site-header.is-hidden { transform: translateY(-100%); }
+.site-header.is-past-hero .t35-nav { background: var(--surface); }
+html { scroll-padding-top: var(--nav-height); }
+@media (max-width: 760px) { html { scroll-padding-top: 64px; } }
+[tabindex="-1"]:focus { outline: none; }
+
+/* Native smooth anchors where Lenis is off (touch); Lenis overrides this on desktop. */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* Split headings and eyebrows: hidden until the script has split them and set their start-state. */
+.js-motion :is(.t35-section-header__title, .h-section, .cta-title, .t35-eyebrow, .hero-title [data-split]) { visibility: hidden; }
+.js-motion .t35-eyebrow::before { transform: scaleY(var(--bar, 1)); transform-origin: 50% 100%; }
+/* Word masks: a little room below the baseline so descenders aren't clipped. */
+.split-mask { padding-bottom: 0.12em; margin-bottom: -0.12em; }
+
+/* Blocks that fade up. */
+.js-motion :is([data-reveal], .t35-section-header__intro, [data-reveal-cards] > *, .standards > li) { opacity: 0; }
+
+/* Home hero typing: the typed line is cleared and re-typed, so hide the static copy until the script takes over. */
+.js-motion .home-title__typed { visibility: hidden; }
+
+/* Standards list: the top hairline draws left to right. */
+.js-motion .standards { position: relative; border-top-color: transparent; }
+.js-motion .standards::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--line); transform: scaleX(var(--draw, 0)); transform-origin: 0 50%; }
+
+/* How it works: step numbers turn from muted to accent-text as they cross mid-screen (desktop);
+   on phones the steps fade up instead and the numbers stay accent-text. */
+@media (min-width: 768px) {
+  .js-motion [data-steps] .t35-step__num { color: var(--text-muted); transition: color 240ms var(--ease-out); }
+  .js-motion [data-steps] .t35-step.is-active .t35-step__num { color: var(--accent-text); }
+}
+@media (max-width: 767px) {
+  .js-motion [data-steps] > .t35-step { opacity: 0; }
+}
+
+/* Hovers: reduced motion keeps colour changes only; touch devices get no hover effects. */
+@media (prefers-reduced-motion: reduce) {
+  .site-header { transition: none; }
+  .t35-card:hover { transform: none; }
+  .t35-btn--ghost:hover .t35-btn__arrow { transform: none; }
+  .t35-btn--primary:active { transform: none; }
+  .t35-nav__link::after { transition: none; }
+}
+@media (hover: none) {
+  .t35-card:hover { transform: none; border-color: var(--line); }
+  .t35-btn--ghost:hover .t35-btn__arrow { transform: none; }
+  .t35-nav__link:not([aria-current="page"]):hover::after { transform: scaleX(0); }
+  .t35-btn--primary:hover { background: var(--accent); }
+  .t35-btn--secondary:hover { background: transparent; color: var(--text); }
+  .pill:hover { border-color: var(--line); }
+}

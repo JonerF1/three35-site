@@ -1,0 +1,20 @@
+---
+/** Port of Three35.NavBar, plus the site's mobile menu button (under 760px). */
+import Wordmark from './Wordmark.astro';
+import Button from './Button.astro';
+export interface NavLink { label: string; href: string; current?: boolean }
+interface Props { links: NavLink[]; ctaLabel?: string; ctaHref?: string; homeHref?: string; class?: string }
+const { links, ctaLabel = 'Book a call', ctaHref = '/contact', homeHref = '/', class: className } = Astro.props;
+---
+<nav class:list={['t35-nav', className]} aria-label="Main">
+  <Wordmark size={24} studios={false} inline href={homeHref} />
+  <div class="t35-nav__right">
+    <ul class="t35-nav__links">
+      {links.map((l) => <li><a class="t35-nav__link" href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a></li>)}
+    </ul>
+    <Button size="sm" href={ctaHref}>{ctaLabel}</Button>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-menu-open>
+      <span class="menu-btn__lines" aria-hidden="true"></span>
+    </button>
+  </div>
+</nav>

@@ -1,0 +1,8 @@
+---
+/** A full-width page section in one theme. Colours are never mixed inside a section. */
+import type { HTMLAttributes } from 'astro/types';
+interface Props extends HTMLAttributes<'section'> { theme?: 'light' | 'dark'; surface?: boolean }
+const { theme = 'light', surface = false, style, ...rest } = Astro.props;
+const bg = surface ? 'var(--surface)' : 'var(--bg)';
+---
+<section data-theme={theme} style={`background: ${bg}; color: var(--text);${style ? ' ' + style : ''}`} {...rest}><slot /></section>

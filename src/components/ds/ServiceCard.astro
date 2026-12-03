@@ -1,0 +1,12 @@
+---
+/** Port of Three35.ServiceCard. Body text goes in the slot. */
+import Button from './Button.astro';
+interface Props { number?: string; title: string; linkLabel?: string; href?: string; class?: string }
+const { number, title, linkLabel, href = '#', class: className } = Astro.props;
+---
+<article class:list={['t35-card', className]}>
+  {number && <span class="t35-card__num">{number}</span>}
+  <h3 class="t35-card__title">{title}</h3>
+  <p class="t35-card__body"><slot /></p>
+  {linkLabel && <Button variant="ghost" href={href}>{linkLabel}</Button>}
+</article>

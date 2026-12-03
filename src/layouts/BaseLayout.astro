@@ -1,0 +1,96 @@
+---
+import '../styles/tokens.css';
+import '../styles/bundle.css';
+import '../styles/site.css';
+import NavBar, { type NavLink } from '../components/ds/NavBar.astro';
+import MobileMenu from '../components/MobileMenu.astro';
+import Footer from '../components/Footer.astro';
+
+type Page = 'home' | 'services' | 'about' | 'contact' | 'other';
+interface Props {
+  title: string;
+  description?: string;
+  page?: Page;
+  /** Where the nav's "Book a call" button goes. */
+  ctaHref?: string;
+  footer?: 'default' | 'contact';
+  jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
+}
+const { title, description, page = 'other', ctaHref = '/contact', footer = 'default', jsonLd, noindex } = Astro.props;
+
+const links: NavLink[] = [
+  { label: 'Services', href: '/services', current: page === 'services' },
+  { label: 'About', href: '/about', current: page === 'about' },
+  { label: 'Contact', href: '/contact', current: page === 'contact' },
+];
+
+const path = Astro.url.pathname.replace(/\/$/, '').replace(/\.html$/, '').replace(/\/index$/, '');
+const canonical = new URL(path || '/', Astro.site).href.replace(/\/$/, '');
+const ogImage = new URL('/og-image.png', Astro.site).href;
+const fonts = 'https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@700&display=swap';
+---
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Motion flag: set before first paint so reveal start-states never flash. Reduced motion and no-JS never get it.
+         If the motion script hasn't started within 3s, the flag is removed and the page shows fully static. -->
+    <script is:inline>
+      (function (h) {
+        if (!window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        h.classList.add('js-motion');
+        setTimeout(function () { if (!h.classList.contains('motion-ready')) h.classList.remove('js-motion'); }, 3000);
+      })(document.documentElement);
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#121316" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href={fonts} />
+    <link rel="stylesheet" href={fonts} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Three-35 Studios" />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_CA" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    {description && <meta name="twitter:description" content={description} />}
+    <meta name="twitter:image" content={ogImage} />
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body class="t35">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-site-header data-theme="dark" style="background: var(--bg); color: var(--text);">
+      <NavBar links={links} ctaHref={ctaHref} homeHref="/" />
+    </header>
+    <MobileMenu links={links} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <section data-theme="dark" style="background: var(--bg); color: var(--text);">
+      <Footer variant={footer} />
+    </section>
+    <script>
+      import { initNav } from '../scripts/nav';
+      initNav();
+      // Animation libraries load after the first paint, in their own chunk.
+      requestAnimationFrame(() => setTimeout(() => { import('../scripts/motion/index'); }, 0));
+    </script>
+  </body>
+</html>

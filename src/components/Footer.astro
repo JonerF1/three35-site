@@ -1,0 +1,20 @@
+---
+/** Site footer. The Contact page uses variant="contact" (no closing CTA above it, so the hairline moves to the bottom row). */
+import Wordmark from './ds/Wordmark.astro';
+import Tagline from './ds/Tagline.astro';
+import { settings, mailto } from '../site.config';
+interface Props { variant?: 'default' | 'contact' }
+const { variant = 'default' } = Astro.props;
+const isContact = variant === 'contact';
+---
+<footer class="wrap site-footer" style={isContact ? 'padding-top: 56px;' : 'border-top: 1px solid var(--line);'}>
+  <Wordmark size={32} href="/" />
+  <div class="site-footer__cols">
+    <div class="site-footer__col"><span class="site-footer__label">Contact</span><a href={mailto()} data-track="email">{settings.email}</a><span>Toronto, ON · Working everywhere</span></div>
+    <div class="site-footer__col"><span class="site-footer__label">Elsewhere</span><a href={settings.linkedIn} target="_blank" rel="noopener">LinkedIn</a>{!isContact && <a href="/contact">Contact</a>}<a href="/privacy">Privacy</a></div>
+  </div>
+  <div class="site-footer__base" style={isContact ? 'border-top: 1px solid var(--line); padding-top: 24px;' : undefined}>
+    <Tagline />
+    <span>© 2026 Three-35 Studios</span>
+  </div>
+</footer>

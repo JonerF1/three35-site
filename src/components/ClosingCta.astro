@@ -1,0 +1,10 @@
+---
+import Button from './ds/Button.astro';
+interface Props { title: string; pt?: number; pb?: number }
+const { title, pt = 128, pb = 112 } = Astro.props;
+---
+<div class="wrap pad" style={`--pt: ${pt}px; --pb: ${pb}px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px;`}>
+  <h2 class="cta-title">{title}</h2>
+  <p data-reveal style="margin: 0; max-width: 560px; font-size: 19px; line-height: 30px; color: var(--text-muted);"><slot /></p>
+  <Button size="lg" href="/contact" data-reveal>Get in touch</Button>
+</div>

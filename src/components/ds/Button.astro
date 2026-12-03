@@ -1,0 +1,22 @@
+---
+/** Port of Three35.Button. Renders <a> when href is given, otherwise <button>. Extra attributes pass through. */
+import type { HTMLAttributes } from 'astro/types';
+interface Props extends Omit<HTMLAttributes<'a'>, 'type'> {
+  variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  href?: string;
+  arrow?: boolean;
+  disabled?: boolean;
+  type?: 'button' | 'submit';
+}
+const { variant = 'primary', size = 'md', href, arrow, disabled, type, class: className, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const showArrow = arrow || variant === 'ghost';
+---
+<Tag
+  class:list={['t35-btn', `t35-btn--${variant}`, size !== 'md' && `t35-btn--${size}`, className]}
+  href={href}
+  type={Tag === 'button' ? (type ?? 'button') : undefined}
+  disabled={disabled}
+  {...rest}
+><slot />{showArrow && <span class="t35-btn__arrow" aria-hidden="true">→</span>}</Tag>

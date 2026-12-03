@@ -1,0 +1,22 @@
+---
+/** One service on the Services page: text column beside a "What's included" card. */
+interface Props { id: string; number: string; title: string; intro: string; goodFor: string; meta: string; items: string[]; first?: boolean; last?: boolean }
+const { id, number, title, intro, goodFor, meta, items, first, last } = Astro.props;
+---
+<section id={id} data-theme="light" class="pad" style={`background: var(--bg); color: var(--text); --pt: 112px; --pb: ${last ? 112 : 0}px;`}>
+  <div class:list={['wrap', 'row', !first && 'pad']} style={`--gap: 56px; align-items: flex-start;${first ? '' : ' border-top: 1px solid var(--line); --pt: 112px; --pb: 0px;'}`}>
+    <div data-reveal data-service-text style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px;">
+      <span class="mono-path">{number}</span>
+      <h2 class="h-service">{title}</h2>
+      <p style="margin: 0; font-size: 19px; line-height: 30px; color: var(--text-muted);">{intro}</p>
+      <p style="margin: 0; font-size: 16px; line-height: 26px;"><strong style="font-weight: 600;">Good for:</strong> {goodFor}</p>
+      <p class="mono-meta">{meta}</p>
+    </div>
+    <div class="included" data-reveal data-service-card>
+      <h3 class="included__title">What's included</h3>
+      <ul class="included__list">
+        {items.map((item) => <li class="included__item">{item}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,12 @@
+---
+/** Ink hero for Services, About and Contact: mono path, headline with blinking cursor, subhead, optional extra slot. */
+import MonoPath from './MonoPath.astro';
+interface Props { path: string; title: string; titleMax: number; sub: string; subMax: number; pt: number; pb: number }
+const { path, title, titleMax, sub, subMax, pt, pb } = Astro.props;
+---
+<div class="wrap pad pad--hero stack" style={`--pt: ${pt}px; --pb: ${pb}px; --gap: 32px;`}>
+  <MonoPath path={path} />
+  <h1 class="hero-title" style={`max-width: ${titleMax}px;`}><span data-split>{title}</span><span class="cursor cursor--blink" aria-hidden="true"></span></h1>
+  <p class="hero-sub" style={`max-width: ${subMax}px;`}>{sub}</p>
+  <slot />
+</div>

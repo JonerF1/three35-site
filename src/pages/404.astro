@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import InnerHero from '../components/InnerHero.astro';
+import Button from '../components/ds/Button.astro';
+---
+<BaseLayout title="Page not found · Three-35 Studios" noindex>
+  <Section theme="dark">
+    <InnerHero path="~/three-35/404" title="This page took a wrong turn" titleMax={900} sub="The page you're looking for isn't here. It may have moved, or the link may be mistyped." subMax={620} pt={104} pb={120}>
+      <div><Button size="lg" href="/">Back to the home page</Button></div>
+    </InnerHero>
+  </Section>
+</BaseLayout>
