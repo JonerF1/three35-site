@@ -2,7 +2,7 @@
 
 This gets the site onto a free Netlify address, such as `three35-studios.netlify.app`, so you can test the real contact form and check it on other browsers and your phone.
 
-While the domain in `src/site.config.ts` is still a placeholder, the site runs in **preview mode**: every page tells search engines not to index it, and `robots.txt` blocks crawlers. Preview mode switches off by itself once you set the real domain.
+Until `launched` is set to `true` in `src/site.config.ts`, the site runs in **preview mode**: every page tells search engines not to index it, and `robots.txt` blocks crawlers.
 
 Netlify and GitHub change their screens from time to time, so a button may be worded slightly differently from what's written here.
 
@@ -53,7 +53,7 @@ New Netlify sites have form detection switched off, so the form won't work until
 ## Later: launching on your own domain
 
 1. Buy the domain and set up the email address on it.
-2. Put the real values in `src/site.config.ts`: domain, email, reply time, prices, scheduling link, analytics.
+2. Put the real values in `src/site.config.ts` (email, reply time, prices, scheduling link, analytics), then set `launched: true`.
 3. In Netlify: **Domain management** → **Add a domain**, and follow its DNS steps. HTTPS is set up automatically.
 4. Switch the form notification to the new email address.
 5. Every change pushed to GitHub redeploys the site automatically.

@@ -26,7 +26,14 @@ export const settings = {
    * Domain the site is served from, with https:// and no trailing slash.
    * Used for canonical URLs, the sitemap and sharing tags.
    */
-  domain: 'https://[yourdomain]',
+  domain: 'https://three35.com',
+
+  /**
+   * Launch switch. Leave false until every [placeholder] is filled in. While false the site is in
+   * preview mode: search engines are told not to index it, and robots.txt blocks crawlers.
+   * Set to true on launch day.
+   */
+  launched: false,
 
   /**
    * Analytics. Off until you choose:
@@ -52,17 +59,18 @@ export const hrefOrHash = (value: string) => (isPlaceholder(value) ? '#' : value
 export const mailto = () => (isPlaceholder(settings.email) ? '#' : `mailto:${settings.email}`);
 
 /**
- * Preview mode: on while the domain is still a placeholder. Every page then tells search engines
- * not to index it, and robots.txt blocks crawlers, so the preview (with its [placeholders]) never
- * shows up in search. It switches off automatically once a real domain is set above.
+ * Preview mode: on until `launched` is true (and the domain is real). Every page then tells search
+ * engines not to index it, and robots.txt blocks crawlers, so the preview (with its [placeholders])
+ * never shows up in search.
  */
-export const isPreview = isPlaceholder(settings.domain);
+export const isPreview = !settings.launched || isPlaceholder(settings.domain);
 
 /**
- * The site's address, used for canonical URLs, the sitemap and sharing tags. While the domain is a
- * placeholder this is the Netlify address (Netlify sets URL during its builds), or a reserved
- * example domain for local builds.
+ * The site's address, used for canonical URLs, the sitemap and sharing tags. Before launch this is
+ * the address Netlify is serving the site on (Netlify sets URL during its builds, and it becomes
+ * the custom domain once that is connected), so shared preview links always work.
  */
+const netlifyUrl = (globalThis as any).process?.env?.URL as string | undefined;
 export const siteUrl = isPreview
-  ? ((globalThis as any).process?.env?.URL as string | undefined) ?? 'https://three35.example'
+  ? netlifyUrl ?? (isPlaceholder(settings.domain) ? 'https://three35.example' : settings.domain)
   : settings.domain;
