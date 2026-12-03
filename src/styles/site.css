@@ -196,3 +196,6 @@ html { scroll-padding-top: var(--nav-height); }
   .t35-btn--secondary:hover { background: transparent; color: var(--text); }
   .pill:hover { border-color: var(--line); }
 }
+
+/* The hidden attribute always wins over inline display styles. */
+[hidden] { display: none !important; }

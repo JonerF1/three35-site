@@ -28,6 +28,17 @@ export const settings = {
    */
   domain: 'https://[yourdomain]',
 
+  /**
+   * Analytics. Off until you choose:
+   * - 'plausible': no cookie banner needed; add the site in Plausible using the domain above.
+   * - 'ga4': Google Analytics 4; put the Measurement ID (G-…) in ga4Id.
+   * Tracks page views plus: form submitted, "Choose a time" clicked, email link clicked.
+   */
+  analytics: {
+    provider: 'none' as 'none' | 'plausible' | 'ga4',
+    ga4Id: '[G-XXXXXXXXXX]',
+  },
+
   /** Founder's LinkedIn profile (already final). */
   linkedIn: 'https://www.linkedin.com/in/jonah-gould-0a2b901b6/',
 } as const;

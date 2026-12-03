@@ -7,5 +7,10 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file' },
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      // Leave out the 404 page and the no-JavaScript form confirmation.
+      filter: (page) => !/\/(404|contact-sent)$/.test(page.replace(/\/$/, '')),
+    }),
+  ],
 });

@@ -5,6 +5,7 @@ import '../styles/site.css';
 import NavBar, { type NavLink } from '../components/ds/NavBar.astro';
 import MobileMenu from '../components/MobileMenu.astro';
 import Footer from '../components/Footer.astro';
+import { settings, isPlaceholder } from '../site.config';
 
 type Page = 'home' | 'services' | 'about' | 'contact' | 'other';
 interface Props {
@@ -28,6 +29,10 @@ const links: NavLink[] = [
 const path = Astro.url.pathname.replace(/\/$/, '').replace(/\.html$/, '').replace(/\/index$/, '');
 const canonical = new URL(path || '/', Astro.site).href.replace(/\/$/, '');
 const ogImage = new URL('/og-image.png', Astro.site).href;
+const { provider, ga4Id } = settings.analytics;
+const plausibleDomain = isPlaceholder(settings.domain) ? null : new URL(settings.domain).hostname;
+const usePlausible = provider === 'plausible' && !!plausibleDomain;
+const useGa4 = provider === 'ga4' && !isPlaceholder(ga4Id);
 const fonts = 'https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@700&display=swap';
 ---
 <!doctype html>
@@ -72,6 +77,19 @@ const fonts = 'https://fonts.googleapis.com/css2?family=Inter:wght@500;600&famil
     {description && <meta name="twitter:description" content={description} />}
     <meta name="twitter:image" content={ogImage} />
 
+    {usePlausible && (
+      <Fragment>
+        <script is:inline defer data-domain={plausibleDomain} src="https://plausible.io/js/script.js"></script>
+        <script is:inline>window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };</script>
+      </Fragment>
+    )}
+    {useGa4 && (
+      <Fragment>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}></script>
+        <script is:inline define:vars={{ ga4Id }}>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } window.gtag = gtag; gtag('js', new Date()); gtag('config', ga4Id);</script>
+      </Fragment>
+    )}
+
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body class="t35">
@@ -88,7 +106,9 @@ const fonts = 'https://fonts.googleapis.com/css2?family=Inter:wght@500;600&famil
     </section>
     <script>
       import { initNav } from '../scripts/nav';
+      import { initTracking } from '../scripts/analytics';
       initNav();
+      initTracking();
       // Animation libraries load after the first paint, in their own chunk.
       requestAnimationFrame(() => setTimeout(() => { import('../scripts/motion/index'); }, 0));
     </script>
