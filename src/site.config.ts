@@ -9,9 +9,6 @@ export const settings = {
   /** Public email address. Footer on every page, and the Contact page. */
   email: 'jonah@three35.com',
 
-  /** Reply time, as it reads in a sentence: "We'll reply within ___". Home, About, Contact. */
-  replyTime: '[one business day]',
-
   /** Prices on the Services page. */
   prices: {
     webDesign: '[YOUR PRICE]', // shows as "From ___ · fixed quote after the intro call"
