@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import founderPhoto from '../assets/jonah-gould.jpg';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
 import InnerHero from '../components/InnerHero.astro';
@@ -57,7 +59,7 @@ import { settings } from '../site.config';
   <!-- FOUNDER -->
   <Section class="pad" style="--pt: 112px; --pb: 112px;">
     <div class="wrap row" style="align-items: center;">
-      <div role="img" aria-label="Photo placeholder" style="flex: 0 1 380px; aspect-ratio: 4 / 5; border-radius: 16px; border: 1.5px dashed var(--text-muted); background: var(--surface); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 14px; color: var(--text-muted); min-width: 260px; box-sizing: border-box;">[YOUR PHOTO]</div>
+      <Image src={founderPhoto} alt="Jonah Gould, founder of Three-35 Studios, smiling outdoors at sunset" widths={[380, 570, 760, 1024]} sizes="(min-width: 761px) 380px, 100vw" class="founder-photo" />
       <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start;">
         <span class="t35-eyebrow">Founder</span>
         <h2 class="h-section">Jonah Gould</h2>

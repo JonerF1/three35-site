@@ -283,3 +283,4 @@ html { scroll-padding-top: var(--nav-height); }
 .lift-card:focus-within .dots--hover { opacity: 1; }
 @media (hover: hover) { .lift-card:hover .dots--hover { opacity: 1; } }
 .dots--panel { -webkit-mask-image: none; mask-image: none; }
+.founder-photo { flex: 0 1 380px; min-width: 260px; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; display: block; }
