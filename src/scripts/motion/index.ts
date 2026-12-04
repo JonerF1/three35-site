@@ -90,7 +90,8 @@ function eyebrowTimeline(eyebrow: HTMLElement) {
 function fadeUp(targets: gsap.TweenTarget, vars: gsap.TweenVars = {}) {
   return gsap.fromTo(targets,
     { opacity: 0, y: T.REVEAL_DISTANCE },
-    { opacity: 1, y: 0, duration: T.REVEAL_DURATION, ease: T.EASE_REVEAL, ...vars });
+    // Once in place, hand positioning back to CSS (the card hover lift uses translate).
+    { opacity: 1, y: 0, duration: T.REVEAL_DURATION, ease: T.EASE_REVEAL, clearProps: 'transform,translate,rotate,scale', ...vars });
 }
 
 const once = (trigger: Element, extra: ScrollTrigger.Vars = {}): ScrollTrigger.Vars => ({ trigger, start: T.REVEAL_START, once: true, ...extra });

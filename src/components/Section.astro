@@ -1,8 +1,14 @@
 ---
-/** A full-width page section in one theme. Colours are never mixed inside a section. */
+/**
+ * A full-width page section in one theme. Colours are never mixed inside a section.
+ * Dark sections get the dot-grid background (a static grid; scripts/dots.ts adds the drifting glow).
+ */
 import type { HTMLAttributes } from 'astro/types';
-interface Props extends HTMLAttributes<'section'> { theme?: 'light' | 'dark'; surface?: boolean }
-const { theme = 'light', surface = false, style, ...rest } = Astro.props;
+interface Props extends HTMLAttributes<'section'> { theme?: 'light' | 'dark'; surface?: boolean; dots?: boolean }
+const { theme = 'light', surface = false, dots = theme === 'dark', style, class: className, ...rest } = Astro.props;
 const bg = surface ? 'var(--surface)' : 'var(--bg)';
 ---
-<section data-theme={theme} style={`background: ${bg}; color: var(--text);${style ? ' ' + style : ''}`} {...rest}><slot /></section>
+<section data-theme={theme} class:list={[dots && 'has-dots', className]} style={`background: ${bg}; color: var(--text);${style ? ' ' + style : ''}`} {...rest}>
+  {dots && <div class="dots" data-dots aria-hidden="true"></div>}
+  <slot />
+</section>
