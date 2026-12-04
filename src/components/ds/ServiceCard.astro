@@ -5,6 +5,7 @@ interface Props { number?: string; title: string; linkLabel?: string; href?: str
 const { number, title, linkLabel, href = '#', class: className, theme } = Astro.props;
 ---
 <article class:list={['t35-card', 'lift-card', theme === 'dark' && 't35-card--ink', className]} data-theme={theme}>
+  {theme === 'dark' && <div class="dots dots--hover" data-dots data-dots-hover aria-hidden="true"></div>}
   {number && <span class="t35-card__num">{number}</span>}
   <h3 class="t35-card__title">{title}</h3>
   <p class="t35-card__body"><slot /></p>

@@ -105,7 +105,8 @@ const fonts = 'https://fonts.googleapis.com/css2?family=Inter:wght@500;600&famil
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <section data-theme="dark" style="background: var(--bg); color: var(--text);">
+    <section data-theme="dark" class="has-dots" style="background: var(--bg); color: var(--text);">
+      <div class="dots" data-dots aria-hidden="true"></div>
       <Footer variant={footer} />
     </section>
     <script>

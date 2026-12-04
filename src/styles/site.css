@@ -241,19 +241,23 @@ html { scroll-padding-top: var(--nav-height); }
 .t35-card--ink { background: var(--ink); border-color: var(--ink); color: var(--text); }
 @property --trace { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 /* translate (not transform) so it combines with the scroll-in animation. */
-.lift-card { position: relative; transition: translate 320ms var(--ease-out), box-shadow 320ms var(--ease-out), border-color 200ms var(--ease-out); }
+.lift-card { position: relative; isolation: isolate; transition: translate 360ms var(--ease-out), box-shadow 360ms var(--ease-out), border-color 200ms var(--ease-out); }
 .lift-card::before {
-  content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 2px; pointer-events: none; z-index: 2;
+  content: ''; position: absolute; inset: -2px; border-radius: calc(var(--radius-lg) + 2px); padding: 4px; pointer-events: none; z-index: 3;
   background: conic-gradient(from 0deg, var(--signal) var(--trace), transparent var(--trace));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   opacity: 0; transition: --trace 750ms cubic-bezier(0.5, 0, 0.25, 1), opacity 120ms linear;
 }
+.lift-card > :not(.dots) { position: relative; z-index: 1; }
+.lift-card:focus-within {
+  translate: 0 -10px;
+  box-shadow: 0 34px 60px -22px rgb(18 19 22 / 0.6), 0 16px 44px -16px rgb(255 90 31 / 0.4);
+}
 .lift-card:focus-within::before { --trace: 360deg; opacity: 1; }
-.lift-card:focus-within { translate: 0 -6px; box-shadow: 0 22px 44px -20px rgb(18 19 22 / 0.45); }
 .lift-card:focus-within :focus-visible { outline: none; }
 @media (hover: hover) {
-  .lift-card:hover { transform: none; translate: 0 -6px; box-shadow: 0 22px 44px -20px rgb(18 19 22 / 0.45); }
+  .lift-card:hover { transform: none; translate: 0 -10px; box-shadow: 0 34px 60px -22px rgb(18 19 22 / 0.6), 0 16px 44px -16px rgb(255 90 31 / 0.4); }
   .t35-card.lift-card:hover { border-color: var(--line); }
   .t35-card--ink.lift-card:hover { border-color: var(--ink); }
   .lift-card:hover::before { --trace: 360deg; opacity: 1; }
@@ -263,14 +267,19 @@ html { scroll-padding-top: var(--nav-height); }
   .lift-card:hover, .lift-card:focus-within { translate: none; }
 }
 
-/* ---------- Dot-grid background (dark sections) ---------- */
+/* ---------- Dot-grid background (every Ink panel) ---------- */
 .has-dots { position: relative; isolation: isolate; }
 .has-dots > :not(.dots) { position: relative; z-index: 1; }
 .dots {
-  position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; border-radius: inherit;
   background-image: radial-gradient(circle at 12px 12px, rgb(245 243 239 / 0.13) 1px, transparent 1.6px);
   background-size: 24px 24px;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
 }
 .dots canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* On Ink cards the dots stay hidden until the card is hovered or focused, then fade in. */
+.dots--hover { -webkit-mask-image: none; mask-image: none; opacity: 0; transition: opacity 350ms var(--ease-out); }
+.lift-card:focus-within .dots--hover { opacity: 1; }
+@media (hover: hover) { .lift-card:hover .dots--hover { opacity: 1; } }
+.dots--panel { -webkit-mask-image: none; mask-image: none; }

@@ -3,6 +3,7 @@
  * JavaScript. This draws the same dots in Signal orange, lit by two soft glows drifting slowly
  * across, plus one that follows the cursor on computers. It runs at most 30 frames a second, only
  * while the section is on screen and the tab is visible, and not at all with reduced motion.
+ * Layers marked data-dots-hover (Ink cards) only run while their card is hovered or focused.
  */
 const GAP = 24; // must match the background-size of .dots in site.css
 const OFFSET = GAP / 2;
@@ -20,6 +21,7 @@ function startLayer(layer: HTMLElement, finePointer: boolean) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const section = layer.parentElement!;
+  const hoverOnly = layer.hasAttribute('data-dots-hover');
   let w = 0, h = 0, dpr = 1;
   const resize = () => {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -53,10 +55,10 @@ function startLayer(layer: HTMLElement, finePointer: boolean) {
 
     // Two glows on slow, looping paths (about 50 and 70 seconds round).
     const glows = [
-      { x: w * (0.5 + 0.42 * Math.sin(t * 0.125)), y: h * (0.5 + 0.38 * Math.sin(t * 0.09 + 1)), r: Math.max(280, w * 0.3), s: 0.7 },
-      { x: w * (0.5 + 0.40 * Math.cos(t * 0.09 + 2)), y: h * (0.5 + 0.40 * Math.cos(t * 0.13)), r: Math.max(220, w * 0.22), s: 0.5 },
+      { x: w * (0.5 + 0.42 * Math.sin(t * 0.125)), y: h * (0.5 + 0.38 * Math.sin(t * 0.09 + 1)), r: hoverOnly ? w * 0.55 : Math.max(280, w * 0.3), s: 0.7 },
+      { x: w * (0.5 + 0.40 * Math.cos(t * 0.09 + 2)), y: h * (0.5 + 0.40 * Math.cos(t * 0.13)), r: hoverOnly ? w * 0.4 : Math.max(220, w * 0.22), s: 0.5 },
     ];
-    if (mouse.a > 0.01) glows.push({ x: mouse.x, y: mouse.y, r: 170, s: 0.75 * mouse.a });
+    if (mouse.a > 0.01) glows.push({ x: mouse.x, y: mouse.y, r: hoverOnly ? 130 : 170, s: 0.75 * mouse.a });
 
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = '#ff5a1f';
@@ -68,7 +70,7 @@ function startLayer(layer: HTMLElement, finePointer: boolean) {
           if (d2 < r2) { const f = 1 - d2 / r2; a += f * f * g.s; }
         }
         if (a < 0.02) continue;
-        ctx.globalAlpha = Math.min(a, 0.85);
+        ctx.globalAlpha = Math.min(a, hoverOnly ? 0.6 : 0.85);
         ctx.beginPath();
         ctx.arc(x, y, 1 + Math.min(a, 1) * 0.6, 0, Math.PI * 2);
         ctx.fill();
@@ -80,6 +82,17 @@ function startLayer(layer: HTMLElement, finePointer: boolean) {
     if (run && !raf) raf = requestAnimationFrame(draw);
     if (!run && raf) { cancelAnimationFrame(raf); raf = 0; }
   };
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }).observe(section);
+  if (hoverOnly) {
+    // Keep drawing briefly after the pointer leaves, while the layer fades out.
+    let stopTimer = 0;
+    const on = () => { clearTimeout(stopTimer); visible = true; update(); };
+    const off = () => { stopTimer = window.setTimeout(() => { visible = false; update(); }, 400); };
+    section.addEventListener('pointerenter', on);
+    section.addEventListener('pointerleave', off);
+    section.addEventListener('focusin', on);
+    section.addEventListener('focusout', off);
+  } else {
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }).observe(section);
+  }
   document.addEventListener('visibilitychange', update);
 }

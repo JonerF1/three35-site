@@ -60,7 +60,8 @@ const schedulingAttrs = isPlaceholder(settings.schedulingUrl) ? {} : { target: '
       <aside style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 24px;">
         {/* Booking card: shown once a real scheduling link is set in site.config.ts. */}
         {!isPlaceholder(settings.schedulingUrl) && (
-          <div id="book" data-theme="dark" style="background: var(--bg); color: var(--text); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start;">
+          <div id="book" data-theme="dark" class="has-dots" style="background: var(--bg); color: var(--text); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start;">
+            <div class="dots dots--panel" data-dots aria-hidden="true"></div>
             <span class="t35-eyebrow">Prefer to talk?</span>
             <h3 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 26px; line-height: 1.2; letter-spacing: -0.02em;">Book a free intro call</h3>
             <p style="margin: 0; font-size: 16px; line-height: 26px; color: var(--text-muted);">Pick a time that suits you. No pressure, no sales pitch.</p>
