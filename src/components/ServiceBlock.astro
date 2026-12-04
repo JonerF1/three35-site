@@ -12,7 +12,8 @@ const { id, number, title, intro, goodFor, meta, items, first, last } = Astro.pr
       <p style="margin: 0; font-size: 16px; line-height: 26px;"><strong style="font-weight: 600;">Good for:</strong> {goodFor}</p>
       <p class="mono-meta">{meta}</p>
     </div>
-    <div class="included" data-reveal data-service-card>
+    <div class="included t35-card--ink lift-card" data-theme="dark" data-reveal data-service-card>
+      <div class="dots dots--hover" data-dots data-dots-hover aria-hidden="true"></div>
       <h3 class="included__title">What's included</h3>
       <ul class="included__list">
         {items.map((item) => <li class="included__item">{item}</li>)}

@@ -68,7 +68,8 @@ const schedulingAttrs = isPlaceholder(settings.schedulingUrl) ? {} : { target: '
             <Button href={scheduling} data-track="choose-time" {...schedulingAttrs}>Choose a time</Button>
           </div>
           )}
-        <div style="border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 32px; display: flex; flex-direction: column; gap: 20px;">
+        <div class="t35-card--ink lift-card" data-theme="dark" style="border: 1px solid var(--ink); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 20px;">
+          <div class="dots dots--hover" data-dots data-dots-hover aria-hidden="true"></div>
           <div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 14px; color: var(--text-muted);">Email</span><a href={mailto()} class="tap-y" data-track="email" style="font-weight: 600; font-size: 17px; overflow-wrap: anywhere;">{settings.email}</a></div>
           <div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 14px; color: var(--text-muted);">Based in</span><span style="font-weight: 600; font-size: 17px;">Toronto, ON · Working everywhere</span></div>
         </div>

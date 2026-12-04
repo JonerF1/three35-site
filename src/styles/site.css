@@ -82,7 +82,7 @@ body.menu-open { overflow: hidden; }
 .pill { font-family: var(--font-mono); font-weight: 500; font-size: 14px; color: var(--text); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; transition: border-color 180ms var(--ease-out); }
 .pill:hover { border-color: var(--text-muted); }
 .pill:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.included { flex: 1 1 420px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 32px; }
+.included { flex: 1 1 420px; background: var(--ink); border: 1px solid var(--ink); border-radius: var(--radius-lg); padding: 32px; }
 .included__title { margin: 0 0 8px; font-family: var(--font-display); font-weight: 700; font-size: 20px; }
 .included__list { margin: 0; padding: 0; list-style: none; font-size: 16px; line-height: 26px; }
 .included__item { padding: 14px 0; border-bottom: 1px solid var(--line); display: flex; gap: 14px; }
@@ -91,7 +91,7 @@ body.menu-open { overflow: hidden; }
 .mono-meta { margin: 0; font-family: var(--font-mono); font-weight: 500; font-size: 14px; color: var(--text-muted); }
 
 /* About teaser card (home) */
-.teaser { border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); padding: 56px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+.teaser { border: 1px solid var(--ink); border-radius: var(--radius-lg); background: var(--ink); color: var(--text); padding: 56px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
 
 /* Footer -------------------------------------------------------------- */
 .site-footer { display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: flex-start; padding-top: 48px; padding-bottom: 48px; }
@@ -202,7 +202,7 @@ html { scroll-padding-top: var(--nav-height); }
 
 /* ---------- Our work ---------- */
 .work-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 32px; }
-.work-card { position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.work-card { position: relative; display: flex; flex-direction: column; background: var(--ink); color: var(--text); border: 1px solid var(--ink); border-radius: var(--radius-lg); }
 .work-card__media { border-radius: var(--radius-lg) var(--radius-lg) 0 0; overflow: hidden; position: relative; aspect-ratio: 16 / 10; border-bottom: 1px solid var(--line); background: var(--bg); }
 .work-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .work-card__draft { position: absolute; top: 12px; left: 12px; font-family: var(--font-mono); font-size: 12px; background: var(--accent); color: var(--on-accent); padding: 4px 10px; border-radius: 999px; }
@@ -259,7 +259,7 @@ html { scroll-padding-top: var(--nav-height); }
 @media (hover: hover) {
   .lift-card:hover { transform: none; translate: 0 -10px; box-shadow: 0 34px 60px -22px rgb(18 19 22 / 0.6), 0 16px 44px -16px rgb(255 90 31 / 0.4); }
   .t35-card.lift-card:hover { border-color: var(--line); }
-  .t35-card--ink.lift-card:hover { border-color: var(--ink); }
+  .t35-card--ink.lift-card:hover, .work-card.lift-card:hover { border-color: var(--ink); }
   .lift-card:hover::before { --trace: 360deg; opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
