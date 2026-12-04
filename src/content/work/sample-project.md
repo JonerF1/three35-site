@@ -18,7 +18,7 @@ Write a short paragraph about where the client started: what wasn't working, and
 
 ## What we did
 
-- A new five-page site, designed for phones first
+- A new five-page site, designed for phone and desktop together
 - Google Business Profile cleaned up
 - Analytics set up at launch
 
