@@ -1,6 +1,6 @@
 /**
  * Site motion. Loaded after first paint (see BaseLayout).
- * Smooth scroll (Lenis) + GSAP ScrollTrigger reveals + SplitText word reveals + home typing headline.
+ * Smooth scroll (Lenis) + GSAP ScrollTrigger reveals + typed headings + the looping home headline.
  * Nothing here runs with prefers-reduced-motion; the page is already complete without it.
  */
 import { gsap } from 'gsap';
@@ -9,7 +9,7 @@ import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import * as T from './tokens';
-import { playTyping } from './typing';
+import { playTyping, prepareTypedHeading } from './typing';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -75,14 +75,6 @@ if (reveal) {
   document.fonts.ready.then(setupReveals);
 }
 
-function splitWords(el: HTMLElement) {
-  const split = SplitText.create(el, { type: 'words', mask: 'words', wordsClass: 'split-word', aria: 'auto' });
-  split.masks.forEach((m) => m.classList.add('split-mask'));
-  gsap.set(split.words, { yPercent: 100 });
-  gsap.set(el, { visibility: 'visible' });
-  return split.words;
-}
-
 /** Eyebrow: Signal bar grows to full height, then the label fades in. Returns a timeline. */
 function eyebrowTimeline(eyebrow: HTMLElement) {
   const label = document.createElement('span');
@@ -104,10 +96,6 @@ function fadeUp(targets: gsap.TweenTarget, vars: gsap.TweenVars = {}) {
 const once = (trigger: Element, extra: ScrollTrigger.Vars = {}): ScrollTrigger.Vars => ({ trigger, start: T.REVEAL_START, once: true, ...extra });
 
 function setupReveals() {
-  const phone = window.matchMedia(T.PHONE).matches;
-  const headingDur = phone ? T.REVEAL_DURATION_PHONE : T.REVEAL_DURATION;
-  const words = (_ws: Element[]) => ({ yPercent: 0, duration: headingDur, ease: T.EASE_REVEAL, stagger: T.STAGGER_WORD });
-
   /* Home hero typing headline; the rest of the hero fades up once line 1 is typed. */
   const typing = document.querySelector<HTMLElement>('[data-typing]');
   if (typing) {
@@ -120,49 +108,59 @@ function setupReveals() {
     });
   }
 
-  /* Inner-page heroes: headline words reveal on load; the cursor is already blinking at the end. */
+  /** Adds a typed heading to a timeline at `position`; returns how long the typing takes (s). */
+  const typeIn = (tl: gsap.core.Timeline, el: HTMLElement, position?: gsap.Position, keepCursor?: HTMLElement | null) => {
+    el.dataset.typing = 'ready';
+    const heading = prepareTypedHeading(el, keepCursor);
+    tl.call(() => { heading.play(); }, [], position);
+    return heading.duration;
+  };
+  /** Position just before a typed heading finishes, for whatever follows it. */
+  const afterTyping = (duration: number, lead = 0.3) => `<${Math.max(0, duration - lead)}`;
+
+  /* Inner-page heroes: the headline types itself on load; the blinking cursor then settles at the end. */
   gsap.utils.toArray<HTMLElement>('.hero-title [data-split]').forEach((el) => {
-    const h1 = el.closest('h1')!;
-    h1.setAttribute('aria-label', el.textContent ?? '');
-    const ws = SplitText.create(el, { type: 'words', mask: 'words', wordsClass: 'split-word', aria: 'none' });
-    ws.masks.forEach((m) => m.classList.add('split-mask'));
-    ws.words.forEach((w) => w.setAttribute('aria-hidden', 'true'));
-    gsap.set(ws.words, { yPercent: 100 });
-    gsap.set(el, { visibility: 'visible' });
-    gsap.to(ws.words, { ...words(ws.words), delay: 0.1 });
+    const keep = el.closest('h1')!.querySelector<HTMLElement>(':scope > .cursor');
+    typeIn(gsap.timeline({ delay: 0.2 }), el, 0, keep);
   });
 
-  /* Section headers: eyebrow → heading words → intro. */
+  /* Section headers: eyebrow → heading types in → intro fades up. */
   gsap.utils.toArray<HTMLElement>('.t35-section-header').forEach((header) => {
     const eyebrow = header.querySelector<HTMLElement>('.t35-eyebrow');
     const title = header.querySelector<HTMLElement>('.t35-section-header__title');
     const intro = header.querySelector<HTMLElement>('.t35-section-header__intro');
     const tl = gsap.timeline({ scrollTrigger: once(header) });
     if (eyebrow) tl.add(eyebrowTimeline(eyebrow));
-    if (title) { const ws = splitWords(title); tl.to(ws, words(ws), eyebrow ? '-=0.15' : 0); }
-    if (intro) tl.add(fadeUp(intro), '-=0.5');
+    if (title) {
+      const d = typeIn(tl, title, eyebrow ? '-=0.1' : 0);
+      if (intro) tl.add(fadeUp(intro), afterTyping(d));
+    } else if (intro) tl.add(fadeUp(intro));
   });
 
-  /* Eyebrows outside a section header (founder block, booking card), with the heading that follows. */
+  /* Eyebrows outside a section header (e.g. the founder block), with the heading that follows. */
   gsap.utils.toArray<HTMLElement>('.t35-eyebrow').filter((e) => !e.closest('.t35-section-header')).forEach((eyebrow) => {
     const tl = gsap.timeline({ scrollTrigger: once(eyebrow) });
     tl.add(eyebrowTimeline(eyebrow));
     const next = eyebrow.nextElementSibling;
-    if (next instanceof HTMLElement && next.matches('.h-section')) { const ws = splitWords(next); tl.to(ws, words(ws), '-=0.15'); }
-  });
-  // Any .h-section not preceded by an eyebrow.
-  gsap.utils.toArray<HTMLElement>('.h-section').filter((h) => getComputedStyle(h).visibility === 'hidden').forEach((h) => {
-    const ws = splitWords(h);
-    gsap.to(ws, { ...words(ws), scrollTrigger: once(h) });
+    if (next instanceof HTMLElement && next.matches('.h-section, [data-type]')) typeIn(tl, next, '-=0.1');
   });
 
-  /* Closing call to action: heading words, then paragraph and button fade up. */
+  /* Closing call to action: heading types in, then the paragraph and button fade up. */
   gsap.utils.toArray<HTMLElement>('.cta-title').forEach((title) => {
-    const ws = splitWords(title);
     const after = gsap.utils.toArray<HTMLElement>(title.parentElement!.querySelectorAll('[data-reveal]'));
-    gsap.timeline({ scrollTrigger: once(title) })
-      .to(ws, words(ws))
-      .add(fadeUp(after, { stagger: T.STAGGER_CARD }), '-=0.45');
+    const tl = gsap.timeline({ scrollTrigger: once(title) });
+    const d = typeIn(tl, title, 0);
+    tl.add(fadeUp(after, { stagger: T.STAGGER_CARD }), afterTyping(d, 0.2));
+  });
+
+  /* Any other [data-reveal] element (e.g. a project's cover image) fades up as it arrives. */
+  gsap.utils.toArray<HTMLElement>('[data-reveal]')
+    .filter((e) => !e.matches('[data-hero-reveal], [data-service-text], [data-service-card]') && !e.parentElement?.querySelector(':scope > .cta-title'))
+    .forEach((e) => { fadeUp(e, { scrollTrigger: once(e) }); });
+
+  /* Any other major heading (founder name, "Send a message", work headings) types in as it arrives. */
+  gsap.utils.toArray<HTMLElement>('.h-section, [data-type]').filter((h) => !h.dataset.typing).forEach((h) => {
+    typeIn(gsap.timeline({ scrollTrigger: once(h) }), h, 0);
   });
 
   const mm = gsap.matchMedia();
@@ -191,12 +189,14 @@ function setupReveals() {
     mm.add(T.PHONE, () => { steps.forEach((s) => fadeUp(s, { scrollTrigger: once(s) })); });
   });
 
-  /* Services page: text column fades up, then the "What's included" card 0.15s later. */
+  /* Services page: text column fades up with its title typing in, then the "What's included" card 0.15s later. */
   gsap.utils.toArray<HTMLElement>('[data-service-text]').forEach((text) => {
     const card = text.parentElement!.querySelector('[data-service-card]');
-    gsap.timeline({ scrollTrigger: once(text) })
+    const title = text.querySelector<HTMLElement>('.h-service');
+    const tl = gsap.timeline({ scrollTrigger: once(text) })
       .add(fadeUp(text))
       .add(fadeUp(card), 0.15);
+    if (title) typeIn(tl, title, 0.1);
   });
 
   /* Car line-art: gentle parallax, about 8% slower than the page (desktop only). */
@@ -210,6 +210,6 @@ function setupReveals() {
     });
   });
 
-  // Recalculate positions once everything above is in place (split text can change heights slightly).
+  // Recalculate positions once everything above is in place.
   requestAnimationFrame(() => ScrollTrigger.refresh());
 }

@@ -16,7 +16,7 @@ const schedulingAttrs = isPlaceholder(settings.schedulingUrl) ? {} : { target: '
   noindex={sent}
   description={`Tell us about your project or book a free intro call. We reply within ${settings.replyTime}.`}
   page="contact"
-  ctaHref="#book"
+  ctaHref="#message"
   footer="contact"
 >
   <Section theme="dark">
@@ -34,11 +34,11 @@ const schedulingAttrs = isPlaceholder(settings.schedulingUrl) ? {} : { target: '
   <!-- FORM + DETAILS -->
   <Section class="pad" style="--pt: 96px; --pb: 112px;">
     <div class="wrap row" style="align-items: flex-start;">
-      <div style="flex: 1.5 1 520px; min-width: 0;" data-form-column>
+      <div id="message" style="flex: 1.5 1 520px; min-width: 0;" data-form-column>
         <form name="contact" method="POST" action="/contact-sent" hidden={sent} data-netlify="true" netlify-honeypot="company-website" style="display: flex; flex-direction: column; gap: 24px;" data-contact-form>
           <input type="hidden" name="form-name" value="contact" />
           <p class="sr-only" aria-hidden="true"><label>Leave this field empty <input name="company-website" tabindex="-1" autocomplete="off" /></label></p>
-          <h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 32px; letter-spacing: -0.02em;">Send a message</h2>
+          <h2 data-type style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 32px; letter-spacing: -0.02em;">Send a message</h2>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;">
             <TextField label="Name" name="name" placeholder="Jane Smith" required autocomplete="name" />
             <TextField label="Email" name="email" type="email" placeholder="jane@business.com" required autocomplete="email" />
@@ -58,13 +58,15 @@ const schedulingAttrs = isPlaceholder(settings.schedulingUrl) ? {} : { target: '
         </div>
       </div>
       <aside style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 24px;">
-        <div id="book" data-theme="dark" style="background: var(--bg); color: var(--text); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start;">
-          <span class="t35-eyebrow">Prefer to talk?</span>
-          <h3 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 26px; line-height: 1.2; letter-spacing: -0.02em;">Book a free intro call</h3>
-          <p style="margin: 0; font-size: 16px; line-height: 26px; color: var(--text-muted);">Pick a time that suits you. No pressure, no sales pitch.</p>
-          <Button href={scheduling} data-track="choose-time" {...schedulingAttrs}>Choose a time</Button>
-          {isPlaceholder(settings.schedulingUrl) && <span style="font-family: var(--font-mono); font-size: 13px; color: var(--text-muted);">{settings.schedulingUrl}</span>}
-        </div>
+        {/* Booking card: shown once a real scheduling link is set in site.config.ts. */}
+        {!isPlaceholder(settings.schedulingUrl) && (
+          <div id="book" data-theme="dark" style="background: var(--bg); color: var(--text); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start;">
+            <span class="t35-eyebrow">Prefer to talk?</span>
+            <h3 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 26px; line-height: 1.2; letter-spacing: -0.02em;">Book a free intro call</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 26px; color: var(--text-muted);">Pick a time that suits you. No pressure, no sales pitch.</p>
+            <Button href={scheduling} data-track="choose-time" {...schedulingAttrs}>Choose a time</Button>
+          </div>
+          )}
         <div style="border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 32px; display: flex; flex-direction: column; gap: 20px;">
           <div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 14px; color: var(--text-muted);">Email</span><a href={mailto()} class="tap-y" data-track="email" style="font-weight: 600; font-size: 17px; overflow-wrap: anywhere;">{settings.email}</a></div>
           <div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 14px; color: var(--text-muted);">Based in</span><span style="font-weight: 600; font-size: 17px;">Toronto, ON · Working everywhere</span></div>

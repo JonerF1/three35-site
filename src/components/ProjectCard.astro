@@ -1,0 +1,20 @@
+---
+/** A project in the "Our work" grids. The whole card is clickable (the title link is stretched over it). */
+import { Image } from 'astro:assets';
+import { projectYear, type Project } from '../lib/work';
+interface Props { project: Project; headingLevel?: 'h2' | 'h3' }
+const { project, headingLevel: Hd = 'h3' } = Astro.props;
+const { title, client, summary, services, cover, coverAlt, draft } = project.data;
+---
+<article class="work-card">
+  <div class="work-card__media">
+    <Image src={cover} alt={coverAlt} widths={[480, 720, 960, 1280]} sizes="(min-width: 1100px) 600px, (min-width: 761px) 50vw, 100vw" />
+    {draft && <span class="work-card__draft">Draft · not on the live site</span>}
+  </div>
+  <div class="work-card__body">
+    <p class="work-card__meta">{client} · {projectYear(project)}</p>
+    <Hd class="work-card__title"><a href={`/work/${project.id}`}>{title}</a></Hd>
+    <p class="work-card__summary">{summary}</p>
+    <ul class="work-card__tags" aria-label="Services">{services.map((s) => <li>{s}</li>)}</ul>
+  </div>
+</article>

@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import InnerHero from '../components/InnerHero.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import { getProjects } from '../lib/work';
+
+const projects = await getProjects();
+---
+<BaseLayout
+  title="Our work · Three-35 Studios"
+  description="Websites and marketing we've delivered for small and medium-sized businesses."
+  page="work"
+  noindex={!projects.length}
+>
+  <Section theme="dark">
+    <InnerHero
+      path="~/three-35/work"
+      title="Our work"
+      titleMax={920}
+      sub="A selection of sites and projects we've delivered for small and medium-sized businesses."
+      subMax={620}
+      pt={104}
+      pb={96}
+    />
+  </Section>
+
+  <Section class="pad" style="--pt: 96px; --pb: 120px;">
+    <div class="wrap">
+      {projects.length ? (
+        <div class="work-grid" data-reveal-cards>
+          {projects.map((p) => <ProjectCard project={p} headingLevel="h2" />)}
+        </div>
+      ) : (
+        <p class="work-empty">Our first case studies are on the way. In the meantime, we're happy to walk you through recent work on a call.</p>
+      )}
+    </div>
+  </Section>
+
+  <Section theme="dark">
+    <ClosingCta title="Want results like these?">Tell us about your business, and we'll tell you honestly what would help most.</ClosingCta>
+  </Section>
+</BaseLayout>

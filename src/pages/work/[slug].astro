@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import InnerHero from '../../components/InnerHero.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Button from '../../components/ds/Button.astro';
+import ClosingCta from '../../components/ClosingCta.astro';
+import { getProjects, projectYear, type Project } from '../../lib/work';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project, projects } }));
+}
+interface Props { project: Project; projects: Project[] }
+const { project, projects } = Astro.props;
+const { title, client, summary, services, cover, coverAlt, url, draft } = project.data;
+const { Content } = await render(project);
+const more = projects.filter((p) => p.id !== project.id).slice(0, 2);
+const siteLabel = url ? new URL(url).hostname.replace(/^www\./, '') : null;
+---
+<BaseLayout title={`${title} · Our work · Three-35 Studios`} description={summary} page="work" noindex={draft}>
+  <Section theme="dark">
+    <InnerHero path={`~/three-35/work/${project.id}`} title={title} titleMax={960} sub={summary} subMax={640} pt={104} pb={72}>
+      <dl class="project-facts">
+        <div><dt>Client</dt><dd>{client}</dd></div>
+        <div><dt>Year</dt><dd>{projectYear(project)}</dd></div>
+        <div><dt>Services</dt><dd>{services.join(', ')}</dd></div>
+        {url && <div><dt>Live site</dt><dd><a href={url} target="_blank" rel="noopener">{siteLabel} ↗</a></dd></div>}
+      </dl>
+    </InnerHero>
+  </Section>
+
+  <Section class="pad" style="--pt: 72px; --pb: 112px;">
+    <div class="wrap stack" style="--gap: 72px;">
+      <figure class="project-cover" data-reveal>
+        <Image src={cover} alt={coverAlt} widths={[720, 1080, 1440, 2160]} sizes="(min-width: 1280px) 1200px, 100vw" loading="eager" />
+      </figure>
+      <div class="prose"><Content /></div>
+    </div>
+  </Section>
+
+  {more.length > 0 && (
+    <Section surface class="pad" style="--pt: 104px; --pb: 112px; border-top: 1px solid var(--line);">
+      <div class="wrap stack">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px;">
+          <h2 class="h-section">More of our work</h2>
+          <Button variant="ghost" href="/work">See all work</Button>
+        </div>
+        <div class="work-grid" data-reveal-cards>{more.map((p) => <ProjectCard project={p} />)}</div>
+      </div>
+    </Section>
+  )}
+
+  <Section theme="dark">
+    <ClosingCta title="Have a project in mind?">Tell us about your business. We'll reply with honest next steps.</ClosingCta>
+  </Section>
+</BaseLayout>

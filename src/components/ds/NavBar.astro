@@ -4,7 +4,7 @@ import Wordmark from './Wordmark.astro';
 import Button from './Button.astro';
 export interface NavLink { label: string; href: string; current?: boolean }
 interface Props { links: NavLink[]; ctaLabel?: string; ctaHref?: string; homeHref?: string; class?: string }
-const { links, ctaLabel = 'Book a call', ctaHref = '/contact', homeHref = '/', class: className } = Astro.props;
+const { links, ctaLabel = 'Get in touch', ctaHref = '/contact', homeHref = '/', class: className } = Astro.props;
 ---
 <nav class:list={['t35-nav', className]} aria-label="Main">
   <Wordmark size={24} studios={false} inline href={homeHref} />

@@ -7,7 +7,11 @@ import ServiceCard from '../components/ds/ServiceCard.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import ClosingCta from '../components/ClosingCta.astro';
 import TypingHeadline from '../components/TypingHeadline.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import { settings, siteUrl } from '../site.config';
+import { getProjects } from '../lib/work';
+
+const recentWork = (await getProjects()).slice(0, 2);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -77,6 +81,19 @@ const standards = [
       </div>
     </div>
   </Section>
+
+  <!-- OUR WORK (appears once there is at least one published project; add projects in src/content/work) -->
+  {recentWork.length > 0 && (
+    <Section id="work" class="pad" style="--pb: 120px;">
+      <div class="wrap stack">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px;">
+          <SectionHeader eyebrow="Our work" title="Recent projects" intro="A few of the sites and projects we've delivered lately." />
+          <Button variant="ghost" href="/work">See all work</Button>
+        </div>
+        <div class="work-grid" data-reveal-cards>{recentWork.map((p) => <ProjectCard project={p} />)}</div>
+      </div>
+    </Section>
+  )}
 
   <!-- WHAT EVERY SITE INCLUDES -->
   <Section surface class="pad" style="--pt: 120px; --pb: 120px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">

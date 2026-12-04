@@ -6,13 +6,14 @@ import NavBar, { type NavLink } from '../components/ds/NavBar.astro';
 import MobileMenu from '../components/MobileMenu.astro';
 import Footer from '../components/Footer.astro';
 import { settings, isPlaceholder, isPreview } from '../site.config';
+import { getProjects } from '../lib/work';
 
-type Page = 'home' | 'services' | 'about' | 'contact' | 'other';
+type Page = 'home' | 'services' | 'work' | 'about' | 'contact' | 'other';
 interface Props {
   title: string;
   description?: string;
   page?: Page;
-  /** Where the nav's "Book a call" button goes. */
+  /** Where the nav's "Get in touch" button goes. */
   ctaHref?: string;
   footer?: 'default' | 'contact';
   jsonLd?: Record<string, unknown>;
@@ -20,8 +21,11 @@ interface Props {
 }
 const { title, description, page = 'other', ctaHref = '/contact', footer = 'default', jsonLd, noindex } = Astro.props;
 
+// "Work" joins the menu once there is at least one published project.
+const hasWork = (await getProjects()).length > 0;
 const links: NavLink[] = [
   { label: 'Services', href: '/services', current: page === 'services' },
+  ...(hasWork ? [{ label: 'Work', href: '/work', current: page === 'work' }] : []),
   { label: 'About', href: '/about', current: page === 'about' },
   { label: 'Contact', href: '/contact', current: page === 'contact' },
 ];
