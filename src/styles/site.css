@@ -379,12 +379,15 @@ html { scroll-padding-top: var(--nav-height); }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(14px); } }
 
-/* The curtain drive-by, for "Get in touch" and the nav logo: two Ink curtains close in from the sides,
+/* The curtain drive-by, for "Get in touch" and the nav logo: two Ink curtains close diagonally, one from the
+   top-left corner and one from the bottom-right, meeting on the opposite diagonal;
    the car rolls into the middle, the next page loads behind them, then the car drives off left as they reopen. */
 .drive { position: fixed; inset: 0; z-index: 100; display: none; pointer-events: none; }
-.drive__half { position: absolute; top: 0; bottom: 0; width: calc(50% + 1px); background: #121316; }
-.drive__half--l { left: 0; box-shadow: inset -1px 0 0 rgb(255 92 26 / 0.9); }
-.drive__half--r { right: 0; }
+.drive__half { position: absolute; inset: 0; background: #121316; }
+/* Top-left triangle. Its orange layer is a hair larger than the black one, leaving a thin orange seam. */
+.drive__half--l { background: #FF5C1A; clip-path: polygon(0 0, calc(100% + 5px) 0, 0 calc(100% + 5px)); }
+.drive__half--l::before { content: ''; position: absolute; inset: 0; background: #121316; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.drive__half--r { clip-path: polygon(100% 0, 100% 100%, 0 100%); }
 .drive__car { position: absolute; top: 50%; left: 50%; width: clamp(240px, 40vw, 560px); height: auto; transform: translate(-50%, -50%); }
 .drive__path { position: absolute; left: 50%; top: calc(50% + clamp(46px, 5.5vw, 84px)); transform: translateX(-50%); white-space: nowrap; font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: 0.06em; color: rgb(245 243 239 / 0.55); }
 .drive-out .drive, .drive-in .drive { display: block; }
@@ -398,8 +401,8 @@ html { scroll-padding-top: var(--nav-height); }
 .drive-in .drive__half--r { animation: curtain-r 720ms cubic-bezier(0.65, 0, 0.35, 1) 260ms both; }
 .drive-in .drive__car { animation: car-leave 520ms cubic-bezier(0.55, 0, 0.75, 0.3) 160ms both; }
 .drive-in .drive__path { animation: path-fade 200ms ease-in 160ms reverse both; }
-@keyframes curtain-l { from { transform: translateX(0); } to { transform: translateX(-101%); } }
-@keyframes curtain-r { from { transform: translateX(0); } to { transform: translateX(101%); } }
+@keyframes curtain-l { from { transform: translate(0, 0); } to { transform: translate(-101%, -101%); } }
+@keyframes curtain-r { from { transform: translate(0, 0); } to { transform: translate(101%, 101%); } }
 @keyframes car-arrive { from { opacity: 0; transform: translate(calc(-50% + 90px), -50%); } to { opacity: 1; transform: translate(-50%, -50%); } }
 @keyframes car-leave { from { opacity: 1; transform: translate(-50%, -50%); } 70% { opacity: 1; } to { opacity: 0; transform: translate(calc(-50% - 45vw), -50%); } }
 @keyframes path-fade { from { opacity: 0; } to { opacity: 1; } }
