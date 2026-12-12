@@ -39,6 +39,7 @@ const standards = [
   page="home"
   jsonLd={jsonLd}
 >
+  <div class="layers">
   <!-- HERO (Ink) -->
   <Section theme="dark">
     <div class="wrap pad pad--hero stack" style="--pt: 120px; --pb: 120px; --gap: 40px;">
@@ -71,6 +72,7 @@ const standards = [
       </div>
     </div>
   </Section>
+  </div>
 
   <!-- OUR WORK (appears once there is at least one published project; add projects in src/content/work) -->
   {recentWork.length > 0 && (
@@ -85,6 +87,7 @@ const standards = [
     </Section>
   )}
 
+  <div class="layers">
   <!-- WHAT EVERY SITE INCLUDES -->
   <Section surface note="~/three-35/spec" class="pad" style="--pt: 120px; --pb: 120px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
     <div class="wrap stack">
@@ -105,6 +108,7 @@ const standards = [
   <Section id="how" theme="dark" note="~/three-35/process" class="pad" style="--pt: 120px; --pb: 120px;">
     <HowItWorks />
   </Section>
+  </div>
 
   <!-- ABOUT TEASER -->
   <Section id="about" class="pad" style="--pt: 120px; --pb: 120px;">

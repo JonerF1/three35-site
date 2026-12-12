@@ -14,6 +14,7 @@ const projects = await getProjects();
   page="work"
   noindex={!projects.length}
 >
+  <div class="layers">
   <Section theme="dark">
     <InnerHero
       path="~/three-35/work"
@@ -37,6 +38,7 @@ const projects = await getProjects();
       )}
     </div>
   </Section>
+  </div>
 
   <Section theme="dark">
     <ClosingCta title="Want your business on this page?">Tell us what you do and what isn't working. We'll tell you honestly what would help most.</ClosingCta>

@@ -124,10 +124,12 @@ const fonts = 'https://fonts.googleapis.com/css2?family=Inter:wght@500;600&famil
       import { initTracking } from '../scripts/analytics';
       import { initDots } from '../scripts/dots';
       import { initTransitions } from '../scripts/transitions';
+      import { initLayers } from '../scripts/layers';
       initNav();
       initTracking();
       initDots();
       initTransitions();
+      initLayers();
       // Animation libraries load after the first paint, in their own chunk.
       requestAnimationFrame(() => setTimeout(() => { import('../scripts/motion/index'); }, 0));
     </script>

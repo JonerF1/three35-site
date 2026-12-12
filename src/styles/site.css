@@ -407,3 +407,20 @@ html { scroll-padding-top: var(--nav-height); }
   .site-footer { position: sticky; bottom: 0; z-index: 0; }
 }
 @media (min-height: 640px) and (max-width: 760px) { main { border-radius: 0 0 20px 20px; } }
+
+/* ---------- Layered reveals (scripts/layers.ts): in each .layers pair, the first section holds still
+   while the second slides up over it with a rounded, shadowed top edge. Home: hero -> What we do,
+   spec sheet -> How it works. Services, About, Work: hero -> first section. ---------- */
+@media (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  .layers > :first-child { position: sticky; top: var(--stick, 0px); z-index: 0; }
+  .layers > :last-child {
+    position: relative; z-index: 1; overflow: clip;
+    border-radius: 28px 28px 0 0; box-shadow: 0 -30px 60px -10px rgb(0 0 0 / 0.4);
+  }
+  .layers > :last-child[data-theme="dark"] { box-shadow: 0 -30px 60px -10px rgb(0 0 0 / 0.3), inset 0 1px 0 rgb(245 243 239 / 0.06); }
+  /* Everything after a pair must sit above its held section. */
+  .layers ~ * { position: relative; z-index: 1; }
+}
+@media (min-height: 640px) and (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .layers > :last-child { border-radius: 20px 20px 0 0; }
+}
