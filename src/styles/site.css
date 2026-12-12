@@ -394,3 +394,16 @@ html { scroll-padding-top: var(--nav-height); }
 @keyframes drive-reveal { from { transform: translateX(0); } to { transform: translateX(-102%); } }
 @keyframes drive-bob { from { transform: translateY(-50%); } to { transform: translateY(calc(-50% - 2px)); } }
 @media (prefers-reduced-motion: reduce) { .drive { display: none !important; } }
+
+/* ---------- Closing section: the car in code characters (scripts/ascii-car.ts) ---------- */
+.cta__car { grid-column: 1 / -1; margin-bottom: clamp(16px, 3vw, 40px); min-height: 40px; touch-action: pan-y; }
+.cta__car canvas { display: block; }
+
+/* ---------- Footer reveal: the page lifts away at the bottom to uncover the footer underneath ---------- */
+/* The footer sits still (sticky to the bottom) behind the page; the page's rounded, shadowed bottom edge
+   slides up off it. Only where the footer fits on screen. */
+@media (min-height: 640px) {
+  main { position: relative; z-index: 1; border-radius: 0 0 28px 28px; overflow: clip; box-shadow: 0 30px 60px -10px rgb(0 0 0 / 0.55); }
+  .site-footer { position: sticky; bottom: 0; z-index: 0; }
+}
+@media (min-height: 640px) and (max-width: 760px) { main { border-radius: 0 0 20px 20px; } }

@@ -1,16 +1,23 @@
 ---
 /**
- * Closing call to action on Ink: a big left-aligned heading, with the message and button set
- * to the right and dropped to its baseline. Stacks on narrow screens.
+ * Closing call to action on Ink: the car drawn in code characters across the top (scripts/ascii-car.ts),
+ * then a big left-aligned heading with the message and button set to the right, dropped to its
+ * baseline. Stacks on narrow screens.
  */
 import Button from './ds/Button.astro';
 interface Props { title: string; pt?: number; pb?: number }
 const { title, pt = 128, pb = 112 } = Astro.props;
 ---
 <div class="wrap pad cta" style={`--pt: ${pt}px; --pb: ${pb}px;`}>
+  <div class="cta__car" data-ascii-car aria-hidden="true"></div>
   <h2 class="cta-title">{title}</h2>
   <div class="cta__side">
     <p data-reveal class="cta__body"><slot /></p>
     <Button size="lg" href="/contact" data-reveal>Get in touch</Button>
   </div>
 </div>
+
+<script>
+  import { initAsciiCars } from '../scripts/ascii-car';
+  initAsciiCars();
+</script>
