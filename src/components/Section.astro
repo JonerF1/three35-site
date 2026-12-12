@@ -2,13 +2,16 @@
 /**
  * A full-width page section in one theme. Colours are never mixed inside a section.
  * Dark sections get the dot-grid background (a static grid; scripts/dots.ts adds the drifting glow).
+ * Light sections get the faint technical-drawing grid. `note` adds a small margin annotation
+ * (like a drawing's part label) with corner marks at the top of the section.
  */
 import type { HTMLAttributes } from 'astro/types';
-interface Props extends HTMLAttributes<'section'> { theme?: 'light' | 'dark'; surface?: boolean; dots?: boolean }
-const { theme = 'light', surface = false, dots = theme === 'dark', style, class: className, ...rest } = Astro.props;
+interface Props extends HTMLAttributes<'section'> { theme?: 'light' | 'dark'; surface?: boolean; dots?: boolean; note?: string }
+const { theme = 'light', surface = false, dots = theme === 'dark', note, style, class: className, ...rest } = Astro.props;
 const bg = surface ? 'var(--surface)' : 'var(--bg)';
 ---
-<section data-theme={theme} class:list={[dots && 'has-dots', className]} style={`background: ${bg}; color: var(--text);${style ? ' ' + style : ''}`} {...rest}>
+<section data-theme={theme} class:list={[dots && 'has-dots', theme === 'light' && 'has-grid', note && 'has-note', className]} style={`background: ${bg}; color: var(--text);${style ? ' ' + style : ''}`} {...rest}>
   {dots && <div class="dots" data-dots aria-hidden="true"></div>}
+  {note && <span class="sheet-note" aria-hidden="true">{note}</span>}
   <slot />
 </section>

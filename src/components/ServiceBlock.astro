@@ -3,7 +3,7 @@
 interface Props { id: string; number: string; title: string; intro: string; goodFor: string; meta: string; items: string[]; first?: boolean; last?: boolean }
 const { id, number, title, intro, goodFor, meta, items, first, last } = Astro.props;
 ---
-<section id={id} data-theme="light" class="pad" style={`background: var(--bg); color: var(--text); --pt: 112px; --pb: ${last ? 112 : 0}px;`}>
+<section id={id} data-theme="light" class="pad has-grid" style={`background: var(--bg); color: var(--text); --pt: 112px; --pb: ${last ? 112 : 0}px;`}>
   <div class:list={['wrap', 'row', !first && 'pad']} style={`--gap: 56px; align-items: flex-start;${first ? '' : ' border-top: 1px solid var(--line); --pt: 112px; --pb: 0px;'}`}>
     <div data-reveal data-service-text style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px;">
       <span class="mono-path">{number}</span>
