@@ -2,14 +2,14 @@
  * Page transitions.
  * - Ordinary page changes use the browser's cross-document view transitions (CSS in site.css):
  *   the nav stays put while the page glides. Browsers without support just load normally.
- * - The orange "Get in touch" buttons and the nav logo get the curtain drive-by: two Ink curtains
- *   close from the sides, the car rolls into the middle, the next page loads behind them, then the
- *   car drives off as they reopen. The reopening half is started before first paint by the inline
- *   script in BaseLayout.
+ * - The orange "Get in touch" buttons and the nav logo get the drive-by: the car (facing left) pushes
+ *   an Ink panel in from the right, the next page loads behind it, then the car drives on across the
+ *   screen, revealing the page in its wake. The reveal half is started before first paint by the
+ *   inline script in BaseLayout.
  * Reduced motion gets neither.
  */
 const KEY = 't35-drive';
-const COVER_MS = 620; // curtains closed and the car settled
+const COVER_MS = 420; // panel fully across
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clean = (path: string) => path.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1');
@@ -31,14 +31,14 @@ export function initTransitions(): void {
   const panel = document.querySelector<HTMLElement>('[data-drive]');
   const label = document.querySelector<HTMLElement>('[data-drive-path]');
 
-  // Reopening half: the class was added before paint; tidy up once the curtains are open.
+  // Reveal half: the class was added before paint; tidy up once the panel has driven off.
   if (root.classList.contains('drive-in')) setTimeout(() => root.classList.remove('drive-in'), 1100);
 
   // A drive-by replaces the glide for that navigation (the arriving page skips it in BaseLayout).
   window.addEventListener('pageswap', (e: Event) => {
     if (root.classList.contains('drive-out')) (e as any).viewTransition?.skipTransition();
   });
-  // Coming back with the Back button restores this page from cache: open the curtains.
+  // Coming back with the Back button restores this page from cache: clear the cover.
   window.addEventListener('pageshow', (e) => { if (e.persisted) root.classList.remove('drive-out'); });
 
   if (!panel) return;
@@ -64,7 +64,7 @@ export function initTransitions(): void {
     e.preventDefault();
     prefetch(a.href);
     if (label) label.textContent = '~/three-35' + (to === '/' ? '' : to);
-    try { sessionStorage.setItem(KEY, '1'); } catch { /* private mode: the curtains just won't reopen animated */ }
+    try { sessionStorage.setItem(KEY, '1'); } catch { /* private mode: the reveal just won't play */ }
     root.classList.add('drive-out');
     setTimeout(() => { location.href = a.href; }, COVER_MS);
   });

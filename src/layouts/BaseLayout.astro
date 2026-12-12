@@ -37,7 +37,7 @@ const { provider, ga4Id } = settings.analytics;
 const plausibleDomain = isPlaceholder(settings.domain) ? null : new URL(settings.domain).hostname;
 const usePlausible = provider === 'plausible' && !!plausibleDomain;
 const useGa4 = provider === 'ga4' && !isPlaceholder(ga4Id);
-// The drive-by curtain shows where you are arriving, like the hero paths.
+// The drive-by panel shows where you are arriving, like the hero paths.
 const drivePath = '~/three-35' + (Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '').replace(/^\/index$/, ''));
 const fonts = 'https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@700&display=swap';
 ---
@@ -109,8 +109,6 @@ const fonts = 'https://fonts.googleapis.com/css2?family=Inter:wght@500;600&famil
     </header>
     <MobileMenu links={links} />
     <div class="drive" data-drive aria-hidden="true">
-      <div class="drive__half drive__half--l"></div>
-      <div class="drive__half drive__half--r"></div>
       <img class="drive__car" src="/logos/car-symbol-paper.svg" alt="" width="1028" height="199" />
       <span class="drive__path" data-drive-path>{drivePath}</span>
     </div>
