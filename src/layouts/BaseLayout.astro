@@ -50,6 +50,10 @@ const fonts = 'https://fonts.googleapis.com/css2?family=Inter:wght@500;600&famil
         if (!window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         h.classList.add('js-motion');
         setTimeout(function () { if (!h.classList.contains('motion-ready')) h.classList.remove('js-motion'); }, 3000);
+        // Arriving from a Get in touch drive-by: start covered, so the panel can drive off (scripts/transitions.ts).
+        try { if (sessionStorage.getItem('t35-drive')) { sessionStorage.removeItem('t35-drive'); h.classList.add('drive-in'); } } catch (e) {}
+        // pagereveal fires before module scripts run, so the glide is skipped here for a drive-by arrival.
+        window.addEventListener('pagereveal', function (e) { if (h.classList.contains('drive-in') && e.viewTransition) e.viewTransition.skipTransition(); });
       })(document.documentElement);
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -102,6 +106,10 @@ const fonts = 'https://fonts.googleapis.com/css2?family=Inter:wght@500;600&famil
       <NavBar links={links} ctaHref={ctaHref} homeHref="/" />
     </header>
     <MobileMenu links={links} />
+    <div class="drive" data-drive aria-hidden="true">
+      <img class="drive__car" src="/logos/car-symbol-paper.svg" alt="" width="1028" height="199" />
+      <span class="drive__path">~/three-35/contact</span>
+    </div>
     <main id="main" tabindex="-1">
       <slot />
     </main>
@@ -113,9 +121,11 @@ const fonts = 'https://fonts.googleapis.com/css2?family=Inter:wght@500;600&famil
       import { initNav } from '../scripts/nav';
       import { initTracking } from '../scripts/analytics';
       import { initDots } from '../scripts/dots';
+      import { initTransitions } from '../scripts/transitions';
       initNav();
       initTracking();
       initDots();
+      initTransitions();
       // Animation libraries load after the first paint, in their own chunk.
       requestAnimationFrame(() => setTimeout(() => { import('../scripts/motion/index'); }, 0));
     </script>
