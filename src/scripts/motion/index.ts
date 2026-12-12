@@ -1,6 +1,7 @@
 /**
  * Site motion. Loaded after first paint (see BaseLayout).
- * Smooth scroll (Lenis) + GSAP ScrollTrigger reveals + typed headings + the looping home headline.
+ * Smooth scroll (Lenis) + GSAP ScrollTrigger reveals + the looping home headline.
+ * Page titles type in; section headings rise in line by line; the spec sheet reads out row by row.
  * Nothing here runs with prefers-reduced-motion; the page is already complete without it.
  */
 import { gsap } from 'gsap';
@@ -119,13 +120,29 @@ function setupReveals() {
   /** Position just before a typed heading finishes, for whatever follows it. */
   const afterTyping = (duration: number, lead = 0.3) => `<${Math.max(0, duration - lead)}`;
 
+  /**
+   * Section headings: each line rises into place from behind a mask. Returns the duration (s).
+   * The split is undone afterwards, so the heading reflows normally if the window is resized.
+   */
+  const riseIn = (tl: gsap.core.Timeline, el: HTMLElement, position?: gsap.Position) => {
+    el.dataset.typing = 'ready';
+    const split = SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'rise-line' });
+    gsap.set(split.lines, { yPercent: 110 });
+    gsap.set(el, { visibility: 'visible' });
+    tl.to(split.lines, {
+      yPercent: 0, duration: T.RISE_DURATION, ease: T.EASE_RISE, stagger: T.RISE_STAGGER,
+      onComplete: () => split.revert(),
+    }, position);
+    return T.RISE_DURATION + T.RISE_STAGGER * (split.lines.length - 1);
+  };
+
   /* Inner-page heroes: the headline types itself on load; the blinking cursor then settles at the end. */
   gsap.utils.toArray<HTMLElement>('.hero-title [data-split]').forEach((el) => {
     const keep = el.closest('h1')!.querySelector<HTMLElement>(':scope > .cursor');
     typeIn(gsap.timeline({ delay: 0.2 }), el, 0, keep);
   });
 
-  /* Section headers: eyebrow → heading types in → intro fades up. */
+  /* Section headers: eyebrow → heading rises in → intro fades up. */
   gsap.utils.toArray<HTMLElement>('.t35-section-header').forEach((header) => {
     const eyebrow = header.querySelector<HTMLElement>('.t35-eyebrow');
     const title = header.querySelector<HTMLElement>('.t35-section-header__title');
@@ -133,8 +150,8 @@ function setupReveals() {
     const tl = gsap.timeline({ scrollTrigger: once(header) });
     if (eyebrow) tl.add(eyebrowTimeline(eyebrow));
     if (title) {
-      const d = typeIn(tl, title, eyebrow ? '-=0.1' : 0);
-      if (intro) tl.add(fadeUp(intro), afterTyping(d));
+      const d = riseIn(tl, title, eyebrow ? '-=0.15' : 0);
+      if (intro) tl.add(fadeUp(intro), afterTyping(d, 0.6));
     } else if (intro) tl.add(fadeUp(intro));
   });
 
@@ -143,25 +160,25 @@ function setupReveals() {
     const tl = gsap.timeline({ scrollTrigger: once(eyebrow) });
     tl.add(eyebrowTimeline(eyebrow));
     const next = eyebrow.nextElementSibling;
-    if (next instanceof HTMLElement && next.matches('.h-section, [data-type]')) typeIn(tl, next, '-=0.1');
+    if (next instanceof HTMLElement && next.matches('.h-section, [data-type]')) riseIn(tl, next, '-=0.15');
   });
 
-  /* Closing call to action: heading types in, then the paragraph and button fade up. */
+  /* Closing call to action: heading rises in, then the message and button fade up beside it. */
   gsap.utils.toArray<HTMLElement>('.cta-title').forEach((title) => {
     const after = gsap.utils.toArray<HTMLElement>(title.parentElement!.querySelectorAll('[data-reveal]'));
     const tl = gsap.timeline({ scrollTrigger: once(title) });
-    const d = typeIn(tl, title, 0);
-    tl.add(fadeUp(after, { stagger: T.STAGGER_CARD }), afterTyping(d, 0.2));
+    const d = riseIn(tl, title, 0);
+    tl.add(fadeUp(after, { stagger: T.STAGGER_CARD }), afterTyping(d, 0.5));
   });
 
   /* Any other [data-reveal] element (e.g. a project's cover image) fades up as it arrives. */
   gsap.utils.toArray<HTMLElement>('[data-reveal]')
-    .filter((e) => !e.matches('[data-hero-reveal], [data-service-text], [data-service-card]') && !e.parentElement?.querySelector(':scope > .cta-title'))
+    .filter((e) => !e.matches('[data-hero-reveal], [data-service-text], [data-service-card]') && !e.closest('.cta'))
     .forEach((e) => { fadeUp(e, { scrollTrigger: once(e) }); });
 
-  /* Any other major heading (founder name, "Send a message", work headings) types in as it arrives. */
+  /* Any other major heading (founder name, "Send a message", work headings) rises in as it arrives. */
   gsap.utils.toArray<HTMLElement>('.h-section, [data-type]').filter((h) => !h.dataset.typing).forEach((h) => {
-    typeIn(gsap.timeline({ scrollTrigger: once(h) }), h, 0);
+    riseIn(gsap.timeline({ scrollTrigger: once(h) }), h, 0);
   });
 
   const mm = gsap.matchMedia();
@@ -173,12 +190,30 @@ function setupReveals() {
     mm.add(T.PHONE, () => { cards.forEach((c) => fadeUp(c, { scrollTrigger: once(c) })); });
   });
 
-  /* Standards list: hairline draws left to right, then items fade up in order. */
-  gsap.utils.toArray<HTMLElement>('.standards').forEach((list) => {
-    gsap.set(list, { '--draw': 0 });
-    gsap.timeline({ scrollTrigger: once(list) })
-      .to(list, { '--draw': 1, duration: T.REVEAL_DURATION, ease: T.EASE_REVEAL })
-      .add(fadeUp(list.children, { stagger: T.STAGGER_CARD }), '-=0.4');
+  /*
+   * Spec sheet: the signature moment. The top rule draws, then row by row: the row's rule draws
+   * across, its indicator light switches on, the label types out like a readout and the detail
+   * slides in. One sequence on desktop; each row as it arrives on phones.
+   */
+  gsap.utils.toArray<HTMLElement>('[data-spec]').forEach((spec) => {
+    const rows = gsap.utils.toArray<HTMLElement>(spec.querySelectorAll('.spec__row'));
+    const addRow = (tl: gsap.core.Timeline, row: HTMLElement, at: number) => {
+      const name = row.querySelector<HTMLElement>('.spec__name');
+      const detail = row.querySelectorAll('.spec__title, .spec__body');
+      tl.to(row, { '--draw': 1, duration: 0.7, ease: 'power2.inOut' }, at)
+        .call(() => row.classList.add('is-on'), [], at + 0.2);
+      if (name) { const typed = prepareTypedHeading(name, null, 32); tl.call(() => { typed.play(); }, [], at + 0.2); }
+      tl.fromTo(detail, { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.7, ease: T.EASE_REVEAL, stagger: 0.08, clearProps: 'transform' }, at + 0.3);
+    };
+    mm.add(T.DESKTOP, () => {
+      const tl = gsap.timeline({ scrollTrigger: once(spec, { start: 'top 75%' }) });
+      tl.to(spec, { '--draw': 1, duration: 0.6, ease: 'power2.inOut' });
+      rows.forEach((row, i) => addRow(tl, row, 0.35 + i * T.SPEC_ROW_GAP));
+    });
+    mm.add(T.PHONE, () => {
+      gsap.to(spec, { '--draw': 1, duration: 0.6, ease: 'power2.inOut', scrollTrigger: once(spec) });
+      rows.forEach((row) => addRow(gsap.timeline({ scrollTrigger: once(row) }), row, 0));
+    });
   });
 
   /* How it works: numbers light up as each step crosses mid-screen (desktop); steps fade up (phones). */
@@ -190,14 +225,14 @@ function setupReveals() {
     mm.add(T.PHONE, () => { steps.forEach((s) => fadeUp(s, { scrollTrigger: once(s) })); });
   });
 
-  /* Services page: text column fades up with its title typing in, then the "What's included" card 0.15s later. */
+  /* Services page: text column fades up with its title rising in, then the "What's included" card 0.15s later. */
   gsap.utils.toArray<HTMLElement>('[data-service-text]').forEach((text) => {
     const card = text.parentElement!.querySelector('[data-service-card]');
     const title = text.querySelector<HTMLElement>('.h-service');
     const tl = gsap.timeline({ scrollTrigger: once(text) })
       .add(fadeUp(text))
       .add(fadeUp(card), 0.15);
-    if (title) typeIn(tl, title, 0.1);
+    if (title) riseIn(tl, title, 0.1);
   });
 
   /* Car line-art: gentle parallax, about 8% slower than the page (desktop only). */

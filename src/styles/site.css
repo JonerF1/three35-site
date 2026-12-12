@@ -126,13 +126,13 @@ body.menu-open { overflow: hidden; }
 }
 main:focus { outline: none; }
 
-/* Phones: 44px minimum tap targets without changing the drawn size. */
-@media (max-width: 760px) {
+/* Phones and other touch screens (tablets): 44px minimum tap targets without changing the drawn size. */
+@media (max-width: 760px), (pointer: coarse) {
   .t35-nav .t35-wordmark, .t35-nav .t35-btn, .mobile-menu .t35-wordmark, .site-footer .t35-wordmark, .pill { position: relative; }
   .t35-nav .t35-wordmark::before, .t35-nav .t35-btn::before, .mobile-menu .t35-wordmark::before, .site-footer .t35-wordmark::before, .pill::before {
     content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%);
   }
-  .site-footer__col a, .tap-y { padding-top: 9px; padding-bottom: 9px; }
+  .site-footer__col a, .tap-y, .project-facts a { padding-top: 9px; padding-bottom: 9px; }
 }
 
 /* =====================================================================
@@ -252,12 +252,12 @@ html { scroll-padding-top: var(--nav-height); }
 .lift-card > :not(.dots) { position: relative; z-index: 1; }
 .lift-card:focus-within {
   translate: 0 -10px;
-  box-shadow: 0 34px 60px -22px rgb(18 19 22 / 0.6), 0 16px 44px -16px rgb(255 90 31 / 0.4);
+  box-shadow: 0 28px 50px -24px rgb(18 19 22 / 0.65);
 }
 .lift-card:focus-within::before { --trace: 360deg; opacity: 1; }
 .lift-card:focus-within :focus-visible { outline: none; }
 @media (hover: hover) {
-  .lift-card:hover { transform: none; translate: 0 -10px; box-shadow: 0 34px 60px -22px rgb(18 19 22 / 0.6), 0 16px 44px -16px rgb(255 90 31 / 0.4); }
+  .lift-card:hover { transform: none; translate: 0 -10px; box-shadow: 0 28px 50px -24px rgb(18 19 22 / 0.65); }
   .t35-card.lift-card:hover { border-color: var(--line); }
   .t35-card--ink.lift-card:hover, .work-card.lift-card:hover { border-color: var(--ink); }
   .lift-card:hover::before { --trace: 360deg; opacity: 1; }
@@ -284,3 +284,57 @@ html { scroll-padding-top: var(--nav-height); }
 @media (hover: hover) { .lift-card:hover .dots--hover { opacity: 1; } }
 .dots--panel { -webkit-mask-image: none; mask-image: none; }
 .founder-photo { flex: 0 1 380px; min-width: 260px; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; display: block; }
+
+/* ---------- Orange used sparingly: labels and numbers go quiet; orange stays for buttons, links, cursors and effects ---------- */
+.t35-eyebrow { color: var(--text-muted); }
+.mono-path { color: var(--text-muted); }
+
+/* ---------- Spec sheet ("What every site includes") ---------- */
+.spec { margin: 0; border-top: 1px solid var(--line); }
+.spec__row { display: grid; grid-template-columns: 220px minmax(180px, 280px) 1fr; column-gap: 32px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--line); position: relative; }
+.spec__label { display: flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-weight: 500; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.spec__light { flex: none; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
+.spec__title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 24px; letter-spacing: -0.02em; line-height: 1.2; }
+.spec__body { margin: 0; font-size: 16px; line-height: 26px; color: var(--text-muted); max-width: 520px; }
+@media (max-width: 900px) {
+  .spec__row { grid-template-columns: 1fr; row-gap: 8px; padding: 22px 0; }
+  .spec__title { font-size: 22px; }
+}
+
+/* ---------- Home services: Web design leads across the top, the other two sit below ---------- */
+.services-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.services-grid > :first-child { grid-column: 1 / -1; }
+.services-grid .t35-card > .t35-btn { align-self: flex-start; }
+@media (min-width: 900px) {
+  .services-grid > :first-child { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-template-rows: auto auto 1fr; column-gap: 64px; row-gap: 16px; padding: 48px; }
+  .services-grid > :first-child > .t35-card__num { grid-column: 1; grid-row: 1; }
+  .services-grid > :first-child > .t35-card__title { grid-column: 1; grid-row: 2; font-size: 40px; line-height: 1.05; letter-spacing: -0.03em; }
+  .services-grid > :first-child > .t35-card__body { grid-column: 2; grid-row: 1 / 3; align-self: end; font-size: 19px; line-height: 30px; flex: none; }
+  .services-grid > :first-child > .t35-btn { grid-column: 2; grid-row: 3; justify-self: start; align-self: end; }
+}
+@media (max-width: 760px) { .services-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Closing call to action: asymmetric two-column ---------- */
+.cta { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); column-gap: 64px; row-gap: 28px; align-items: end; }
+.cta .cta-title { max-width: 12ch; }
+.cta__side { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding-bottom: 8px; }
+.cta__body { margin: 0; max-width: 440px; font-size: 19px; line-height: 30px; color: var(--text-muted); }
+@media (max-width: 860px) { .cta { grid-template-columns: 1fr; } .cta .cta-title { max-width: 14ch; } }
+
+/* ---------- Motion start-states for the redesign ---------- */
+/* Section headings rise from behind a mask; give descenders room so the mask doesn't clip them. */
+.rise-line { padding-bottom: 0.08em; margin-bottom: -0.08em; }
+/* Spec sheet: rules draw across, lights switch on, labels type, details slide in. */
+.js-motion .spec { position: relative; border-top-color: transparent; }
+.js-motion .spec::before, .js-motion .spec__row::after { content: ''; position: absolute; left: 0; right: 0; height: 1px; background: var(--line); transform-origin: 0 50%; }
+.js-motion .spec::before { top: -1px; transform: scaleX(var(--draw, 0)); }
+.js-motion .spec__row { border-bottom-color: transparent; }
+.js-motion .spec__row::after { bottom: -1px; transform: scaleX(var(--draw, 0)); }
+.js-motion .spec__light { background: var(--line); transition: background-color 150ms linear; }
+.js-motion .spec__row.is-on .spec__light { background: var(--accent); animation: spec-light-on 700ms ease-out; }
+@keyframes spec-light-on { from { box-shadow: 0 0 0 0 rgb(255 90 31 / 0.55); } to { box-shadow: 0 0 0 9px rgb(255 90 31 / 0); } }
+.js-motion :is(.spec__title, .spec__body) { opacity: 0; }
+.js-motion .spec__name { visibility: hidden; }
+/* The dot grids fade up as the page settles, instead of being there at first paint. */
+.js-motion .dots:not(.dots--hover) { opacity: 0; transition: opacity 1.6s ease-out 0.2s; }
+.js-motion.motion-ready .dots:not(.dots--hover) { opacity: 1; }

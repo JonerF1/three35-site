@@ -24,18 +24,13 @@ const jsonLd = {
   sameAs: [settings.linkedIn],
 };
 
-const heroLinks = [
-  { num: '01', title: 'Web design', body: 'Custom sites that are fast and easy to update.', href: '/services#web-design' },
-  { num: '02', title: 'Marketing', body: 'Get found on Google, and get chosen.', href: '/services#marketing' },
-  { num: '03', title: 'Consulting', body: "Straight answers on what's worth doing.", href: '/services#consulting' },
-];
-
+// "What every site includes", laid out like a car's spec sheet: a label for each system, then the detail.
 const standards = [
-  { title: 'Fast', body: 'Built to load quickly, even on a phone with a weak signal.' },
-  { title: 'Every screen', body: 'Phone and desktop are designed and built together, so both are ready from the start.' },
-  { title: 'Accessible', body: 'Readable contrast, keyboard-friendly, works with screen readers.' },
-  { title: 'Easy to find', body: 'Clean structure, proper page titles, and search basics from day one.' },
-  { title: 'Yours to keep', body: 'You own the site, the domain and the content.' },
+  { label: 'Performance', title: 'Fast', body: 'Built to load quickly, even on a phone with a weak signal.' },
+  { label: 'Fit', title: 'Every screen', body: 'Phone and desktop are designed and built together, so both are ready from the start.' },
+  { label: 'Access', title: 'Accessible', body: 'Readable contrast, keyboard-friendly, works with screen readers.' },
+  { label: 'Search', title: 'Easy to find', body: 'Clean structure, proper page titles, and search basics from day one.' },
+  { label: 'Ownership', title: 'Yours to keep', body: 'You own the site, the domain and the content.' },
 ];
 ---
 <BaseLayout
@@ -59,11 +54,6 @@ const standards = [
           <Button variant="secondary" size="lg" href="#how">See how we work</Button>
         </div>
       </div>
-      <nav aria-label="Services" class="hero-links">
-        {heroLinks.map((l) => (
-          <a class="hero-link" data-reveal data-hero-reveal href={l.href}><span class="hero-link__num">{l.num}</span><span class="hero-link__title">{l.title} →</span><span class="hero-link__body">{l.body}</span></a>
-        ))}
-      </nav>
     </div>
   </Section>
 
@@ -74,7 +64,7 @@ const standards = [
         <SectionHeader eyebrow="Services" title="What we do" intro="Three ways we help, on their own or together." />
         <Button variant="ghost" href="/services">See all services</Button>
       </div>
-      <div data-reveal-cards style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
+      <div class="services-grid" data-reveal-cards>
         <ServiceCard theme="dark" number="01" title="Web design" linkLabel="Learn more" href="/services#web-design">Custom sites designed and built from scratch. Fast, built for every screen, and easy for you to update yourself.</ServiceCard>
         <ServiceCard theme="dark" number="02" title="Marketing" linkLabel="Learn more" href="/services#marketing">Get found and get chosen: search basics, your Google Business Profile, analytics, and launch campaigns.</ServiceCard>
         <ServiceCard theme="dark" number="03" title="Consulting" linkLabel="Learn more" href="/services#consulting">Not sure what you need? A straight answer on your site, your tools, and what's actually worth spending on.</ServiceCard>
@@ -87,7 +77,7 @@ const standards = [
     <Section id="work" class="pad" style="--pb: 120px;">
       <div class="wrap stack">
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px;">
-          <SectionHeader eyebrow="Our work" title="Recent projects" intro="A few of the sites and projects we've delivered lately." />
+          <SectionHeader eyebrow="Our work" title="Recent work" intro="What we've built lately, and what it changed for the business." />
           <Button variant="ghost" href="/work">See all work</Button>
         </div>
         <div class="work-grid" data-reveal-cards>{recentWork.map((p) => <ProjectCard project={p} />)}</div>
@@ -99,11 +89,15 @@ const standards = [
   <Section surface class="pad" style="--pt: 120px; --pb: 120px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
     <div class="wrap stack">
       <SectionHeader eyebrow="What every site includes" title="Built properly, every time" intro="Whatever the size of the project, these come standard." />
-      <ol class="standards">
-        {standards.map((s, i) => (
-          <li class="standard"><span class="standard__num">{String(i + 1).padStart(2, '0')}</span><h3 class="standard__title">{s.title}</h3><p class="standard__body">{s.body}</p></li>
+      <dl class="spec" data-spec>
+        {standards.map((s) => (
+          <div class="spec__row">
+            <dt class="spec__label"><span class="spec__light" aria-hidden="true"></span><span class="spec__name">{s.label}</span></dt>
+            <dd class="spec__title">{s.title}</dd>
+            <dd class="spec__body">{s.body}</dd>
+          </div>
         ))}
-      </ol>
+      </dl>
     </div>
   </Section>
 
