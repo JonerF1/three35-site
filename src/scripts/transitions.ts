@@ -9,7 +9,7 @@
  * Reduced motion gets neither.
  */
 const KEY = 't35-drive';
-const COVER_MS = 420; // panel fully across
+const COVER_MS = 560; // panel fully across
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clean = (path: string) => path.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1');
@@ -32,7 +32,7 @@ export function initTransitions(): void {
   const label = document.querySelector<HTMLElement>('[data-drive-path]');
 
   // Reveal half: the class was added before paint; tidy up once the panel has driven off.
-  if (root.classList.contains('drive-in')) setTimeout(() => root.classList.remove('drive-in'), 1100);
+  if (root.classList.contains('drive-in')) setTimeout(() => root.classList.remove('drive-in'), 1400);
 
   // A drive-by replaces the glide for that navigation (the arriving page skips it in BaseLayout).
   window.addEventListener('pageswap', (e: Event) => {
