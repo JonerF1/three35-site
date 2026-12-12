@@ -61,10 +61,14 @@ export function initTransitions(): void {
     const a = (e.target as Element).closest?.('a') as HTMLAnchorElement | null;
     const to = a && driveTarget(a);
     if (!a || !to || reduced()) return;
+    try { sessionStorage.setItem(KEY, '1'); } catch { /* private mode: it just glides */ }
+    // Browsers with page view transitions: navigate straight away; the next page plays the whole sweep in one
+    // continuous motion over a still of this one, so nothing waits on screen mid-way.
+    if ('CSSViewTransitionRule' in window) return;
+    // Others: cover this page, load the next behind the panel, then drive off there.
     e.preventDefault();
     prefetch(a.href);
     if (label) label.textContent = '~/three-35' + (to === '/' ? '' : to);
-    try { sessionStorage.setItem(KEY, '1'); } catch { /* private mode: the reveal just won't play */ }
     root.classList.add('drive-out');
     setTimeout(() => { location.href = a.href; }, COVER_MS);
   });

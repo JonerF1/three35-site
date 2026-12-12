@@ -52,10 +52,16 @@ const fonts = 'https://fonts.googleapis.com/css2?family=Inter:wght@500;600&famil
         if (!window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         h.classList.add('js-motion');
         setTimeout(function () { if (!h.classList.contains('motion-ready')) h.classList.remove('js-motion'); }, 3000);
-        // Arriving from a drive-by (Get in touch or the nav logo): start covered, so the panel can drive off (scripts/transitions.ts).
-        try { if (sessionStorage.getItem('t35-drive')) { sessionStorage.removeItem('t35-drive'); h.classList.add('drive-in'); } } catch (e) {}
-        // pagereveal fires before module scripts run, so the glide is skipped here for a drive-by arrival.
-        window.addEventListener('pagereveal', function (e) { if (h.classList.contains('drive-in') && e.viewTransition) e.viewTransition.skipTransition(); });
+        // Arriving from a drive-by (Get in touch or the nav logo), scripts/transitions.ts. Where the browser has page
+        // view transitions, the whole sweep runs here in one go over a still of the old page (drive-vt); otherwise the
+        // page starts covered and the panel drives off (drive-in).
+        try { if (sessionStorage.getItem('t35-drive')) { sessionStorage.removeItem('t35-drive'); h.classList.add(window.CSSViewTransitionRule ? 'drive-vt' : 'drive-in'); } } catch (e) {}
+        // pagereveal fires before module scripts run, so it is handled here.
+        window.addEventListener('pagereveal', function (e) {
+          var vt = e.viewTransition;
+          if (h.classList.contains('drive-in') && vt) vt.skipTransition();
+          if (h.classList.contains('drive-vt')) { if (vt) vt.finished.finally(function () { h.classList.remove('drive-vt'); }); else h.classList.remove('drive-vt'); }
+        });
       })(document.documentElement);
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
