@@ -5,7 +5,7 @@ import Button from '../components/ds/Button.astro';
 import SectionHeader from '../components/ds/SectionHeader.astro';
 import ServiceCard from '../components/ds/ServiceCard.astro';
 import NightShift from '../components/NightShift.astro';
-import BuildStory from '../components/BuildStory.astro';
+import CompareStory from '../components/CompareStory.astro';
 import ClosingCta from '../components/ClosingCta.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { settings, siteUrl } from '../site.config';
@@ -40,8 +40,8 @@ const standards = [
   page="home"
   jsonLd={jsonLd}
 >
-  <!-- The sample café's own typeface: only the letters it uses. -->
-  <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&text=FernsidGoctw%20mu%2Chta.&display=swap" />
+  <!-- The sample bookkeeper's own typeface: only the letters it uses. -->
+  <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&text=QuilfeathrYo%20bks%2Cdny.Mc&display=swap" />
 
   <!-- HERO: the shutter and the night shift -->
   <NightShift />
@@ -50,7 +50,7 @@ const standards = [
   <Section id="services" note="~/three-35/services" class="pad" style="--pt: 120px; --pb: 120px;">
     <div class="wrap stack">
       <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px;">
-        <SectionHeader eyebrow="Services" title="What we do" intro="Three ways we help, on their own or together." />
+        <SectionHeader eyebrow="Services" title="What we do" intro="Three ways we help, on their own or together. For shops, services and businesses that only exist online." />
         <Button variant="ghost" href="/services">See all services</Button>
       </div>
       <div class="services-grid" data-reveal-cards>
@@ -75,9 +75,9 @@ const standards = [
   )}
 
   <div class="layers">
-  <!-- HOW IT WORKS: the café build. Its dot grid sits on the pinned stage, not the whole tall section. -->
-  <Section id="how" theme="dark" dots={false} note="~/three-35/process" class="pad" style="--pt: 120px;">
-    <BuildStory />
+  <!-- HOW IT WORKS: a sample site before and after, with a line to drag, then the four steps -->
+  <Section id="how" theme="dark" note="~/three-35/process" class="pad" style="--pt: 120px; --pb: 120px;">
+    <CompareStory />
   </Section>
 
   <!-- WHAT EVERY SITE INCLUDES -->

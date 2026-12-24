@@ -1,15 +1,15 @@
 ---
 /**
- * Home hero: "You close at five. Your website doesn't." painted on a shop shutter. Scrolling rolls the
+ * Home hero: "You close at five. Your website doesn't." painted on a shutter. Worded for any business, not just shops. Scrolling rolls the
  * shutter up and runs a clock through one example night (scripts/home-story.ts). Without JavaScript
  * or with reduced motion it is a still shutter with the four moments listed underneath.
  */
 import Button from './ds/Button.astro';
 const moments = [
-  { time: '5:00 pm', title: 'You lock up', body: 'Your website starts its shift.' },
-  { time: '9:40 pm', title: 'Someone looks you up', body: 'Good search basics and a tidy Google profile help them find you.' },
-  { time: '11:15 pm', title: 'They get their answer', body: 'What you do, what it costs and when you’re open, all readable on a phone.' },
-  { time: '8:00 am', title: 'You open up', body: 'They wrote to you overnight, and the enquiry is waiting.' },
+  { time: '5:00 pm', title: 'You log off', body: 'Your website starts its shift.' },
+  { time: '9:40 pm', title: 'Someone looks you up', body: 'Clear pages and good search basics help them find you.' },
+  { time: '11:15 pm', title: 'They get their answer', body: 'What you do, what it costs and how to start, all readable on a phone.' },
+  { time: '8:00 am', title: 'You’re back at it', body: 'They wrote to you overnight, and the enquiry is waiting.' },
 ];
 ---
 <section class="night" data-night data-time="dusk">
@@ -17,7 +17,7 @@ const moments = [
     <div class="shutter" data-theme="dark">
       <h1 class="shutter__title"><span>You close at five.</span> <span>Your website doesn’t.</span></h1>
       <div class="shutter__under">
-        <p>Websites, marketing and straight advice for small and medium-sized businesses, so yours keeps working after you’ve locked up.</p>
+        <p>Websites, marketing and straight advice for small and medium-sized businesses, so yours keeps working after you’ve stopped for the day.</p>
         <div class="shutter__btns"><Button size="lg" href="/contact">Get in touch</Button><Button variant="secondary" size="lg" href="#how">See how we work</Button></div>
       </div>
       <div class="shutter__lip" aria-hidden="true"></div>

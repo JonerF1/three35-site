@@ -1,0 +1,46 @@
+---
+/**
+ * Quillfeather, a made-up online bookkeeper used on Home to show a site before and after. Not a client.
+ * Sizes come from its frame (.sample-frame), so the same markup works wide and narrow.
+ */
+interface Props { kind: 'old' | 'new' }
+const { kind } = Astro.props;
+---
+{kind === 'old' ? (
+  <div class="sample sample--old">
+    <div class="so">
+      <div class="so__head"><b>Quillfeather Bookkeeping Services</b><i>"Your Numbers Are Our Business"</i></div>
+      <div class="so__main">
+        <div class="so__nav"><span>Home</span><span>About Us</span><span>Services</span><span>Rates (PDF)</span><span>Fax Form</span><span>Links</span></div>
+        <div class="so__text">
+          <div class="so__hello">Welcome To Our Web Site</div>
+          <p>Quillfeather Bookkeeping Services is a provider of bookkeeping services, accounting services, reconciliation services and other related services.</p>
+          <p>For a quote please print the <u>fax form</u>, complete all 4 pages and fax it to our office. Please allow time for processing.</p>
+          <p class="so__new"><b>NEW!</b> We now serve clients online! Please telephone for details.</p>
+          <table><tbody><tr><th>Service</th><th>Rate</th></tr><tr><td>Bookkeeping</td><td>Please inquire</td></tr><tr><td>Year End</td><td>Please inquire</td></tr></tbody></table>
+        </div>
+      </div>
+      <div class="so__foot">Best viewed at 800 x 600 &nbsp;|&nbsp; Visitors: <code>001893</code> &nbsp;|&nbsp; Last updated June 2011</div>
+    </div>
+  </div>
+) : (
+  <div class="sample sample--new">
+    <div class="sn__text">
+      <div class="sn__nav"><b>Quillfeather</b><span>Prices</span><span>How it works</span></div>
+      <div class="sn__main">
+        <div class="sn__title">Your books, done by the fifth.</div>
+        <p>Monthly bookkeeping for online shops, freelancers and studios. All by email and video, wherever you are.</p>
+        <div class="sn__btns"><span>See prices</span><span>Ask a question</span></div>
+      </div>
+    </div>
+    <div class="sn__side">
+      <div class="sn__sheet">
+        <div class="sn__month">March<span>Done</span></div>
+        <div class="sn__row"><span>Money in</span><b>8,420</b><i style="--w: 100%"></i></div>
+        <div class="sn__row"><span>Money out</span><b>3,115</b><i style="--w: 37%"></i></div>
+        <div class="sn__row"><span>Set aside for tax</span><b>1,590</b><i style="--w: 19%"></i></div>
+        <div class="sn__left"><span>Yours to keep</span><b>3,715</b></div>
+      </div>
+    </div>
+  </div>
+)}

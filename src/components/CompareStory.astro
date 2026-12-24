@@ -1,0 +1,35 @@
+---
+/**
+ * Home "How it works": a sample site before and after, split by a line you drag (scripts/home-story.ts),
+ * with the four steps underneath. The line also works with the arrow keys. Without JavaScript it rests
+ * part-way; with reduced motion it skips its opening sweep.
+ */
+import SectionHeader from './ds/SectionHeader.astro';
+import ProcessStep from './ds/ProcessStep.astro';
+import SampleSite from './SampleSite.astro';
+---
+<div class="wrap">
+  <SectionHeader eyebrow="How it works" title="From the site you have to the one you need" intro="Drag the line. Then see the four steps that get you there." />
+  <figure class="compare">
+    <div class="compare__window" data-compare>
+      <div class="sample-frame" aria-hidden="true">
+        <SampleSite kind="old" />
+        <div class="compare__new"><SampleSite kind="new" /></div>
+      </div>
+      <div class="compare__line" aria-hidden="true"></div>
+      <input type="range" min="0" max="100" step="5" value="60" aria-label="Compare the sample bookkeeper’s old website with its new one. Higher shows more of the new site." />
+    </div>
+    <figcaption>Quillfeather is a made-up online bookkeeper. We use it here to show how we work.</figcaption>
+  </figure>
+  <ol class="compare__steps" data-steps>
+    <ProcessStep number="01" title="Intro call">Free, no pressure. We talk about your business and what the site needs to do.</ProcessStep>
+    <ProcessStep number="02" title="Plan and design">A clear proposal and price, then designs you sign off before anything is built.</ProcessStep>
+    <ProcessStep number="03" title="Build and launch">We build it, test it on every screen size, and handle the launch.</ProcessStep>
+    <ProcessStep number="04" title="Grow">Ongoing support, updates, and marketing if you want it.</ProcessStep>
+  </ol>
+</div>
+
+<script>
+  import { initCompare } from '../scripts/home-story';
+  initCompare();
+</script>

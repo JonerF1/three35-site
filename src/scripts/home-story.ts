@@ -1,8 +1,8 @@
 /**
- * Home's two scroll stories: the night shift (hero) and the café build (How it works). Each one is a tall
- * track with a stage that stays on screen; how far you've scrolled through the track sets what you see,
- * so scrolling back rewinds it. The layout lives in home.css under .js-motion: without that class
- * (reduced motion, no JavaScript) both show as ordinary still sections and nothing here runs.
+ * Home's two set pieces. The night shift (hero) is a tall track with a stage that stays on screen: how far
+ * you've scrolled sets the time, so scrolling back rewinds it. Its layout lives in home.css under .js-motion;
+ * without that class (reduced motion, no JavaScript) it's an ordinary still section.
+ * The before-and-after line (How it works) is dragged, or moved with the arrow keys.
  */
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const span = (p: number, a: number, b: number) => { const t = clamp((p - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -54,49 +54,45 @@ export function initNight() {
   });
 }
 
-/* ---------- The café build ---------- */
-const LENGTH = 4;
-const STEP_FROM = [0, 0.95, 2, 3.05]; // where each step takes over
-const STEP_REST = [0.5, 1.75, 2.8, 3.85]; // where clicking a step takes you
-
-export function initBuild() {
-  const track = document.querySelector<HTMLElement>('[data-build]');
-  if (!track || !moving()) return;
-  const stage = track.firstElementChild as HTMLElement;
-  const frame = track.querySelector<HTMLElement>('.build__win > .cafe-frame')!;
-  const steps = [...track.querySelectorAll<HTMLElement>('.build__steps li')];
-
-  // The step names become buttons that jump to their part of the story.
-  steps.forEach((li, i) => {
-    const h = li.querySelector('h3')!, b = document.createElement('button');
-    b.type = 'button'; b.textContent = h.textContent; h.replaceChildren(b);
-    b.addEventListener('click', () => {
-      // Measured from the wrapper: the section itself holds still while the spec sheet slides over it.
-      const top = track.closest('.layers')!.getBoundingClientRect().top + window.scrollY + track.offsetTop;
-      window.scrollTo({ top: top + (STEP_REST[i] / LENGTH) * (track.offsetHeight - stage.offsetHeight), behavior: 'smooth' });
-    });
-  });
-
-  // The three orange marks are measured from the old page itself, so they fit at any size.
-  const place = () => {
-    const s = frame.getBoundingClientRect(), k = frame.offsetWidth / s.width;
-    track.querySelectorAll<HTMLElement>('[data-mark]').forEach((mark) => {
-      const r = frame.querySelector(`[data-mark-on="${mark.dataset.mark}"]`)!.getBoundingClientRect();
-      Object.assign(mark.style, { left: `${(r.left - s.left) * k - 6}px`, top: `${(r.top - s.top) * k - 4}px`, width: `${r.width * k + 12}px`, height: `${r.height * k + 8}px` });
-    });
+/* ---------- The before-and-after line ---------- */
+export function initCompare() {
+  const box = document.querySelector<HTMLElement>('[data-compare]');
+  if (!box) return;
+  const input = box.querySelector('input')!;
+  const rest = +input.value;
+  let x = rest, to = rest, raf = 0, touched = false;
+  const set = (v: number) => { x = v; box.style.setProperty('--x', `${v}%`); input.value = String(v); };
+  const step = () => {
+    const n = x + (to - x) * (moving() ? 0.3 : 1);
+    set(Math.abs(to - n) < 0.05 ? to : n);
+    raf = x === to ? 0 : requestAnimationFrame(step);
   };
-  new ResizeObserver(place).observe(frame);
-  document.fonts.ready.then(place);
+  const aim = (e: PointerEvent) => {
+    const r = box.getBoundingClientRect();
+    touched = true;
+    to = clamp((e.clientX - r.left) / r.width, 0.02, 0.98) * 100;
+    if (!raf) raf = requestAnimationFrame(step);
+  };
+  box.addEventListener('pointerdown', (e) => { if (e.button === 0) { box.setPointerCapture(e.pointerId); aim(e); } });
+  box.addEventListener('pointermove', (e) => { if (box.hasPointerCapture(e.pointerId)) aim(e); });
+  box.addEventListener('dragstart', (e) => e.preventDefault());
+  input.addEventListener('focus', () => { if (!touched && x !== rest) { touched = true; set(to = rest); } });
+  input.addEventListener('input', () => { touched = true; to = +input.value; set(to); });
 
-  follow(track, LENGTH, (p) => {
-    const now = STEP_FROM.filter((t) => p >= t).length - 1;
-    steps.forEach((li, i) => { li.toggleAttribute('data-now', i === now); li.querySelector('button')!.setAttribute('aria-current', i === now ? 'step' : 'false'); });
-    const sketch = span(p, 0.95, 1.55), built = span(p, 2, 2.6), edge = built || sketch;
-    track.toggleAttribute('data-marked', p > 0.08 && p < 0.9);
-    track.style.setProperty('--sketch', String(sketch));
-    track.style.setProperty('--built', String(built));
-    track.style.setProperty('--sweep', String(edge));
-    track.toggleAttribute('data-sweeping', edge > 0.002 && edge < 0.998);
-    track.style.setProperty('--grow', String(span(p, 3.05, 3.55)));
-  });
+  // The first time it comes into view, the line sweeps across to show the new site, then settles part-way.
+  if (!moving()) return;
+  set(0);
+  const seen = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    seen.disconnect();
+    const t0 = performance.now() + 300;
+    const sweep = (t: number) => {
+      if (touched) return;
+      const k = clamp((t - t0) / 1900), out = (v: number) => 1 - (1 - v) ** 3;
+      set(k < 0.62 ? 90 * out(k / 0.62) : 90 + (rest - 90) * out((k - 0.62) / 0.38));
+      if (k < 1) requestAnimationFrame(sweep); else to = x;
+    };
+    requestAnimationFrame(sweep);
+  }, { threshold: 0.45 });
+  seen.observe(box);
 }
