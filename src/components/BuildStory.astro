@@ -1,0 +1,52 @@
+---
+/**
+ * Home "How it works": the four steps beside a sample café site that goes from dated, to sketch, to
+ * finished, to phone as you scroll (scripts/home-story.ts). Without JavaScript or with reduced motion
+ * all four steps are open beside the finished site.
+ */
+import SectionHeader from './ds/SectionHeader.astro';
+import Cafe from './Cafe.astro';
+const steps = [
+  { title: 'Intro call', body: 'Free, no pressure. We talk about your business and what the site needs to do.' },
+  { title: 'Plan and design', body: 'A clear proposal and price, then designs you sign off before anything is built.' },
+  { title: 'Build and launch', body: 'We build it, test it on every screen size, and handle the launch.' },
+  { title: 'Grow', body: 'Ongoing support, updates, and marketing if you want it.' },
+];
+---
+<div class="wrap">
+  <SectionHeader eyebrow="How it works" title="Simple, start to finish" intro="Four steps, and you always know what happens next." />
+</div>
+<div class="build" data-build>
+  <div class="build__stage has-dots">
+    <div class="dots" data-dots aria-hidden="true"></div>
+    <div class="build__room">
+      <ol class="build__steps">
+        {steps.map((s) => <li><h3>{s.title}</h3><div><p>{s.body}</p></div></li>)}
+      </ol>
+      <figure class="build__show">
+        <div class="build__fit">
+          <div class="build__win" role="img" aria-label="A sample café website: first dated and cluttered, then a sketch, then the finished site on a computer and a phone.">
+            <div class="cafe-frame" aria-hidden="true">
+              <Cafe kind="old" />
+              <div class="marks">
+                <div data-mark="menu"><b>Menu is a PDF</b></div>
+                <div data-mark="hours"><b>No opening hours</b></div>
+                <div data-mark="date"><b>Untouched since 2014</b></div>
+              </div>
+              <Cafe kind="sketch" class="is-sketch" />
+              <Cafe kind="new" class="is-new" />
+              <div class="build__edge"></div>
+            </div>
+            <div class="build__phone" aria-hidden="true"><div class="cafe-frame"><Cafe kind="new" /></div></div>
+          </div>
+        </div>
+        <figcaption>Fernside is a made-up café. We use it here to show how we work. <span>Photo by Kim Sanso, CC0.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { initBuild } from '../scripts/home-story';
+  initBuild();
+</script>

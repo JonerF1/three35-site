@@ -4,12 +4,13 @@ import Section from '../components/Section.astro';
 import Button from '../components/ds/Button.astro';
 import SectionHeader from '../components/ds/SectionHeader.astro';
 import ServiceCard from '../components/ds/ServiceCard.astro';
-import HowItWorks from '../components/HowItWorks.astro';
+import NightShift from '../components/NightShift.astro';
+import BuildStory from '../components/BuildStory.astro';
 import ClosingCta from '../components/ClosingCta.astro';
-import TypingHeadline from '../components/TypingHeadline.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { settings, siteUrl } from '../site.config';
 import { getProjects } from '../lib/work';
+import '../styles/home.css';
 
 const recentWork = (await getProjects()).slice(0, 2);
 
@@ -39,24 +40,11 @@ const standards = [
   page="home"
   jsonLd={jsonLd}
 >
-  <div class="layers">
-  <!-- HERO (Ink) -->
-  <Section theme="dark">
-    <div class="wrap pad pad--hero stack" style="--pt: 120px; --pb: 120px; --gap: 40px;">
-      <p class="mono-path" style="color: var(--text-muted); display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
-        <span style="color: var(--accent-text);">~/three-35</span>
-        <span>Based in Toronto · Working everywhere</span>
-      </p>
-      <TypingHeadline lead="Your business, " endings={['tuned for the web', 'easier to find', 'backed by straight advice']} />
-      <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; justify-content: space-between;">
-        <p class="hero-sub" data-reveal data-hero-reveal style="max-width: 560px;">Websites, marketing and straight advice for small and medium-sized businesses. One team from first call to launch — no hand-offs, no jargon.</p>
-        <div data-reveal data-hero-reveal style="display: flex; flex-wrap: wrap; gap: 16px;">
-          <Button size="lg" href="/contact">Get in touch</Button>
-          <Button variant="secondary" size="lg" href="#how">See how we work</Button>
-        </div>
-      </div>
-    </div>
-  </Section>
+  <!-- The sample café's own typeface: only the letters it uses. -->
+  <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&text=FernsidGoctw%20mu%2Chta.&display=swap" />
+
+  <!-- HERO: the shutter and the night shift -->
+  <NightShift />
 
   <!-- SERVICES -->
   <Section id="services" note="~/three-35/services" class="pad" style="--pt: 120px; --pb: 120px;">
@@ -72,7 +60,6 @@ const standards = [
       </div>
     </div>
   </Section>
-  </div>
 
   <!-- OUR WORK (appears once there is at least one published project; add projects in src/content/work) -->
   {recentWork.length > 0 && (
@@ -88,6 +75,11 @@ const standards = [
   )}
 
   <div class="layers">
+  <!-- HOW IT WORKS: the café build. Its dot grid sits on the pinned stage, not the whole tall section. -->
+  <Section id="how" theme="dark" dots={false} note="~/three-35/process" class="pad" style="--pt: 120px;">
+    <BuildStory />
+  </Section>
+
   <!-- WHAT EVERY SITE INCLUDES -->
   <Section surface note="~/three-35/spec" class="pad" style="--pt: 120px; --pb: 120px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
     <div class="wrap stack">
@@ -102,11 +94,6 @@ const standards = [
         ))}
       </dl>
     </div>
-  </Section>
-
-  <!-- HOW IT WORKS -->
-  <Section id="how" theme="dark" note="~/three-35/process" class="pad" style="--pt: 120px; --pb: 120px;">
-    <HowItWorks />
   </Section>
   </div>
 
