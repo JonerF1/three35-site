@@ -220,7 +220,7 @@ function setupReveals() {
   gsap.utils.toArray<HTMLElement>('[data-steps]').forEach((ol) => {
     const steps = gsap.utils.toArray<HTMLElement>(ol.querySelectorAll('.t35-step'));
     mm.add(T.DESKTOP, () => {
-      steps.forEach((s) => ScrollTrigger.create({ trigger: s, start: 'top 50%', onEnter: () => s.classList.add('is-active'), onLeaveBack: () => s.classList.remove('is-active') }));
+      steps.forEach((s) => ScrollTrigger.create({ trigger: s, start: `top ${ol.dataset.steps || '50%'}`, onEnter: () => s.classList.add('is-active'), onLeaveBack: () => s.classList.remove('is-active') }));
     });
     mm.add(T.PHONE, () => { steps.forEach((s) => fadeUp(s, { scrollTrigger: once(s) })); });
   });

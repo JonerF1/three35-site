@@ -31,7 +31,7 @@ function follow(track: HTMLElement, length: number, draw: (p: number) => void) {
 /* ---------- The night shift ---------- */
 const MOMENTS = [1020, 1300, 1395, 1920]; // minutes: 5:00 pm, 9:40 pm, 11:15 pm, 8:00 am
 const NIGHTFALL = 1290, SUNRISE = 1830;
-const OPEN_BY = 1.15; // the shutter is up by 1; the clock starts here
+const OPEN_BY = 1.3; // the shutter is up by 1; the clock starts here
 
 export function initNight() {
   const night = document.querySelector<HTMLElement>('[data-night]');
@@ -39,18 +39,20 @@ export function initNight() {
   const digits = [...night.querySelectorAll<HTMLElement>('.clock b')];
   const half = night.querySelector<HTMLElement>('.clock small')!;
   const list = [...night.querySelectorAll<HTMLElement>('.moments li')];
+  const marks = [...night.querySelectorAll<HTMLElement>('.night__track span')];
   follow(night, OPEN_BY + 3.15, (p) => {
     night.style.setProperty('--up', String(span(p, 0, 1)));
     night.toggleAttribute('data-open', p >= 1);
     // The clock runs to each moment, then waits there.
     const q = clamp(p - OPEN_BY, 0, 3), i = Math.min(2, Math.floor(q));
-    const min = Math.round((MOMENTS[i] + (MOMENTS[i + 1] - MOMENTS[i]) * span(q - i, 0.08, 0.6)) / 5) * 5;
+    const min = Math.round((MOMENTS[i] + (MOMENTS[i + 1] - MOMENTS[i]) * span(q - i, 0.06, 0.45)) / 5) * 5;
     const h = Math.floor(min / 60) % 24, m = min % 60, h12 = h % 12 || 12;
     [h12 > 9 ? '1' : '', String(h12 % 10), String(Math.floor(m / 10)), String(m % 10)].forEach((d, n) => { if (digits[n].textContent !== d) digits[n].textContent = d; });
     half.textContent = h < 12 ? 'am' : 'pm';
     night.dataset.time = min < NIGHTFALL ? 'dusk' : min < SUNRISE ? 'dark' : 'morning';
     const now = MOMENTS.filter((t) => min >= t).length - 1;
-    list.forEach((li, n) => { li.toggleAttribute('data-now', n === now); li.toggleAttribute('data-later', n > now); });
+    list.forEach((li, n) => li.toggleAttribute('data-now', n === now));
+    marks.forEach((m, n) => { m.toggleAttribute('data-now', n === now); m.toggleAttribute('data-past', n <= now); });
   });
 }
 

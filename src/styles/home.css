@@ -24,6 +24,7 @@
 .moments time { font-size: 16px; font-weight: 600; }
 .moments h2 { margin: 8px 0 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(24px, 2.5vw, 42px); line-height: 1.06; letter-spacing: -0.035em; text-wrap: balance; }
 .moments p { margin: 10px 0 0; font-size: 17px; line-height: 1.45; font-weight: 500; max-width: 26em; }
+.night__track { display: none; }
 .night__note { margin: 40px 0 0; font-size: 15px; font-weight: 500; }
 @media (max-width: 760px) { .night { --nav: 64px; --side: var(--space-5); } }
 @media (max-width: 900px) {
@@ -34,7 +35,7 @@
 @media (max-width: 760px) { .shutter__btns { gap: 12px; } .shutter__btns .t35-btn { padding-inline: 18px; } }
 
 @media (min-height: 521px) {
-  .js-motion .night { height: calc(100svh + 330vh); margin-top: calc(-1 * var(--nav)); transition: background-color 450ms, color 450ms; }
+  .js-motion .night { height: calc(100svh + 445vh); margin-top: calc(-1 * var(--nav)); transition: background-color 450ms, color 450ms; }
   .js-motion .night[data-time="dark"] { background: var(--ink); color: var(--paper); }
   .js-motion .night[data-time="morning"] { background: var(--paper); }
   .js-motion .night__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
@@ -43,22 +44,29 @@
   .js-motion .night__inside { position: absolute; inset: 0; box-sizing: border-box; display: flex; flex-direction: column; padding: calc(var(--nav) + clamp(16px, 4svh, 48px)) var(--side) clamp(20px, 3.5svh, 36px); }
   .js-motion .clock { display: flex; align-items: baseline; transition: color 450ms; }
   .js-motion .night[data-time="dark"] .clock { color: var(--signal); }
-  .js-motion .moments { margin-top: auto; }
-  .js-motion .moments li { opacity: 0.62; transition: opacity 350ms; }
-  .js-motion .moments li[data-now] { opacity: 1; } .js-motion .moments li[data-later] { opacity: 0; }
-  .js-motion .night__note { margin-top: clamp(14px, 3svh, 32px); }
+  .js-motion .clock { font-size: min(23vw, 42svh); }
+  /* One moment at a time, all stacked in the same spot. The clock already says the time. */
+  .js-motion .moments { margin-top: auto; grid-template-columns: 1fr; }
+  .js-motion .moments time { display: none; }
+  .js-motion .moments li { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px 56px; align-items: end; opacity: 0; transform: translateY(20px); transition: opacity 200ms, transform 200ms; }
+  .js-motion .moments li[data-now] { opacity: 1; transform: none; transition: opacity 400ms 120ms, transform 600ms 120ms var(--ease-out); }
+  .js-motion .moments h2 { margin: 0; font-size: min(6.8vw, 12.5svh); line-height: 1; letter-spacing: -0.045em; }
+  .js-motion .moments p { margin: 0; font-size: clamp(22px, 1.9vw, 32px); line-height: 1.4; }
+  .js-motion .night__track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: clamp(20px, 4.5svh, 48px); }
+  .js-motion .night__track span { padding-top: 10px; border-top: 4px solid rgb(from currentColor r g b / 0.25); font-size: 16px; font-weight: 600; opacity: 0.75; transition: border-color 350ms, opacity 350ms; }
+  .js-motion .night__track [data-past] { border-color: currentColor; } .js-motion .night__track [data-now] { opacity: 1; }
+  .js-motion .night__note { margin-top: clamp(10px, 2svh, 20px); }
 }
 @media (min-height: 521px) and (max-width: 900px) {
   /* Phones: the clock stacks (hour over minutes) and one moment shows at a time. */
   .js-motion .shutter { --slat: calc(100svh / 14); }
-  .js-motion .clock { flex-wrap: wrap; font-size: min(56vw, 25svh); }
+  .js-motion .clock { flex-wrap: wrap; font-size: min(50vw, 21svh); }
   .js-motion .clock i { flex-basis: 100%; height: 0; overflow: hidden; }
   .js-motion .clock small { margin-left: 0.2em; }
-  .js-motion .moments { margin-top: 4.5svh; }
-  .js-motion .moments li { grid-area: 1 / 1; opacity: 0; }
-  .js-motion .moments time { display: none; }
-  .js-motion .moments h2 { margin: 0; font-size: 38px; } .js-motion .moments p { font-size: 19px; margin-top: 14px; }
-  .js-motion .night__note { margin-top: auto; }
+  .js-motion .moments { margin-top: 4svh; }
+  .js-motion .moments li { grid-template-columns: 1fr; gap: 14px; align-items: start; align-content: start; }
+  .js-motion .moments h2 { font-size: clamp(40px, 11.6vw, 72px); } .js-motion .moments p { font-size: clamp(20px, 5.4vw, 26px); }
+  .js-motion .night__track { margin-top: auto; gap: 8px; } .js-motion .night__track span { font-size: 0; padding: 0; }
 }
 
 /* ---------- The before-and-after line (How it works) ---------- */
@@ -72,12 +80,22 @@
 .compare__window input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
 .compare__window:has(input:focus-visible) .compare__line::after { outline: 3px solid var(--paper); outline-offset: 3px; }
 .compare figcaption { margin-top: 16px; font-size: 16px; line-height: 1.45; font-weight: 500; }
-.compare__steps { list-style: none; margin: 72px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; }
-.compare__steps .t35-step { grid-template-columns: 1fr; gap: 12px; align-content: start; }
-@media (max-width: 960px) { .compare__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.compare__how { margin-top: 128px; }
+.compare__steps { list-style: none; margin: 48px 0 0; padding: 0; border-bottom: 1px solid var(--line); }
+.compare__steps .t35-step { grid-template-columns: 112px minmax(0, 1fr); gap: 0; align-items: baseline; padding: 36px 0; }
+.compare__steps .t35-step > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 12px 48px; align-items: baseline; }
+.compare__steps .t35-step__num { padding: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(30px, 3.2vw, 44px); line-height: 1.1; letter-spacing: -0.04em; }
+.compare__steps .t35-step__title { margin: 0; font-size: clamp(30px, 3.2vw, 44px); line-height: 1.1; letter-spacing: -0.04em; }
+.compare__steps .t35-step__body { font-size: 20px; line-height: 1.5; color: #dcdde0; }
+/* Each row lights up as you reach it, and stays lit. */
+@media (min-width: 768px) {
+  .js-motion .compare__steps .t35-step > * { opacity: 0.4; transition: opacity 400ms, color 240ms; }
+  .js-motion .compare__steps .t35-step.is-active > * { opacity: 1; }
+}
 @media (max-width: 760px) {
-  .compare { margin-top: 36px; } .compare__steps { margin-top: 44px; grid-template-columns: 1fr; }
-  .compare__steps .t35-step { grid-template-columns: 40px 1fr; }
+  .compare { margin-top: 36px; } .compare__how { margin-top: 72px; } .compare__steps { margin-top: 32px; }
+  .compare__steps .t35-step { grid-template-columns: 60px minmax(0, 1fr); padding: 26px 0; }
+  .compare__steps .t35-step > div { grid-template-columns: 1fr; } .compare__steps .t35-step__body { font-size: 18px; }
 }
 
 @media (max-width: 600px) { .sample-frame { aspect-ratio: 4 / 5; } }

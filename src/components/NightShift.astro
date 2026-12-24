@@ -27,6 +27,7 @@ const moments = [
       <ol class="moments">
         {moments.map((m) => <li><time>{m.time}</time><h2>{m.title}</h2><p>{m.body}</p></li>)}
       </ol>
+      <div class="night__track" aria-hidden="true">{moments.map((m) => <span>{m.time}</span>)}</div>
       <p class="night__note">An example night, to show the idea.</p>
     </div>
   </div>
