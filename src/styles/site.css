@@ -7,9 +7,18 @@
 :root, [data-theme="light"] { --soft: #e5dfd4; --bg: var(--soft); --surface: var(--soft); --line: #c3bdb1; --text-muted: #5b554a; --accent-text: #a8380a; }
 [data-theme="light"] .t35-field__control { background: #f7f4ee; }
 
+/* Archivo for headings and text, in place of the kit's Space Grotesk and Inter (tokens.css stays unchanged). Display text is set
+   a little wide. The logo keeps its own lettering. */
+:root { --font-display: Archivo, "Helvetica Neue", Arial, sans-serif; --font-body: Archivo, "Helvetica Neue", Arial, sans-serif; }
+h1, h2, h3, .t35-card__title, .t35-step__title, .compare__steps .t35-step__num, .hero-link__title, .included__title, .standard__title, .spec__title, .work-card__title, .faq__q, .mobile-menu__link, .plan__price, .care__name, .care__price, .tools__price, .advice__price { font-stretch: 112%; }
+.unit, .tools__scope { font-stretch: 100%; }
+.t35-wordmark__word { font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; }
+.t35-wordmark__studios { font-family: Inter, "Helvetica Neue", Arial, sans-serif; }
+
 /* Base (from the reference pages' <style> block) ------------------------ */
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--ink); }
+/* Archivo's word spaces run narrow at text sizes. */
+body { margin: 0; background: var(--ink); word-spacing: 0.06em; }
 a { color: var(--accent-text); }
 /* The canvas uses a:hover{color:var(--text)}; primary buttons keep Ink text on Signal (brand contrast rule). */
 a:not(.t35-btn--primary):hover { color: var(--text); }

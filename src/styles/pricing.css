@@ -123,3 +123,5 @@
 .faq__q:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
 .faq__a { margin: 0; padding: 0 44px 26px 0; max-width: 62ch; font-size: 17px; line-height: 28px; color: var(--text-muted); }
 @media (max-width: 760px) { .faq { flex-basis: 100%; } .faq__a { padding-right: 0; } }
+/* The narrowest phones: slightly smaller plan names and cells so every word fits its column. */
+@media (max-width: 374px) { .care th, .care td { padding-inline: 6px; font-size: 14px; } .care thead th { padding-inline: 6px; } .care__name { font-size: 16px; } .care__price { font-size: 26px; } }

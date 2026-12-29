@@ -7,7 +7,7 @@
 .shutter { --edge-x: 0px; --door-top: 0px; position: relative; min-height: calc(100svh - var(--nav)); box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding: 48px var(--side) 72px; background: #30333a; color: var(--paper); }
 .shutter > * { position: relative; }
 .shutter__title { z-index: 1; } .shutter > .door { z-index: 2; } .shutter__under { z-index: 3; }
-.shutter__title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: min(9.4vw, 21svh); line-height: 1; letter-spacing: -0.05em; color: rgb(245 243 239 / 0.93); }
+.shutter__title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: min(8.3vw, 21svh); line-height: 1; letter-spacing: -0.05em; color: rgb(245 243 239 / 0.93); }
 .shutter__title span { display: block; text-wrap: balance; }
 .shutter__under { display: flex; align-items: center; justify-content: space-between; gap: 32px 48px; margin-top: clamp(24px, 5svh, 48px); }
 .shutter__under p { margin: 0; max-width: 35em; font-size: 20px; line-height: 1.5; font-weight: 500; color: #dcdde0; }
@@ -45,7 +45,7 @@
 @media (max-width: 760px) { .night { --nav: 64px; --side: var(--space-5); } }
 @media (max-width: 900px) {
   .door__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .door__row i:nth-child(n+3) { display: none; }
-  .shutter__title { font-size: min(14.2vw, 9.4svh); }
+  .shutter__title { font-size: min(12.6vw, 9.4svh); }
   .shutter__under { flex-direction: column; align-items: flex-start; } .shutter__under p { font-size: 17px; }
   .moments { grid-template-columns: 1fr; }
 }
@@ -96,7 +96,7 @@
 /* Very small phones: everything on the door gets a little tighter so it all fits, and the handle makes way. */
 @media (max-width: 500px) and (max-height: 640px) {
   .shutter { padding-bottom: 36px; } .shutter > .door__handle { display: none; }
-  .shutter__title { font-size: min(12vw, 7.4svh); } .shutter__under { margin-top: 16px; gap: 20px; } .shutter__under p { font-size: 16px; line-height: 1.45; }
+  .shutter__title { font-size: min(10.8vw, 7.4svh); } .shutter__under { margin-top: 16px; gap: 20px; } .shutter__under p { font-size: 16px; line-height: 1.45; }
 }
 
 /* ---------- The before-and-after line (How it works) ---------- */
