@@ -1,0 +1,31 @@
+---
+/** Preview only: compares replacement fonts on the real pages. BaseLayout loads it in local development, never in a build. */
+---
+<div class="font-switch" role="group" aria-label="Font preview">
+  <span>Font</span>
+  <button data-f="">Now</button><button data-f="archivo">A Archivo</button><button data-f="mona">B Mona</button><button data-f="schibsted">C Schibsted</button><button data-f="familjen">D Familjen</button>
+</div>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..700&family=Mona+Sans:wdth,wght@100..125,500..700&family=Schibsted+Grotesk:wght@500;600;700&family=Familjen+Grotesk:wght@500;600;700&display=swap" />
+<script is:inline>
+  (function () {
+    var h = document.documentElement, bar = document.querySelector('.font-switch');
+    var set = function (f) { f ? h.setAttribute('data-font', f) : h.removeAttribute('data-font'); bar.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.f === f); }); try { localStorage.setItem('t35-font', f); } catch (e) {} window.dispatchEvent(new Event('resize')); };
+    var q = new URLSearchParams(location.search).get('font'), s = ''; try { s = localStorage.getItem('t35-font') || ''; } catch (e) {}
+    set(q === null ? s : q);
+    bar.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) set(b.dataset.f); });
+  })();
+</script>
+<style is:inline>
+  .font-switch { position: fixed; z-index: 90; left: 12px; bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; max-width: calc(100vw - 24px); padding: 6px 6px 6px 14px; border-radius: 10px; background: #fff; color: #121316; box-shadow: 0 4px 20px rgb(0 0 0 / 0.4); font: 600 13px/1 system-ui, sans-serif; }
+  .font-switch button { font: inherit; padding: 9px 10px; border: 0; border-radius: 6px; background: none; color: inherit; cursor: pointer; } .font-switch button[aria-pressed="true"] { background: #121316; color: #fff; }
+  html[data-font="archivo"] { --font-display: Archivo, sans-serif; --font-body: Archivo, sans-serif; }
+  html[data-font="mona"] { --font-display: "Mona Sans", sans-serif; --font-body: "Mona Sans", sans-serif; }
+  html[data-font="schibsted"] { --font-display: "Schibsted Grotesk", sans-serif; --font-body: "Schibsted Grotesk", sans-serif; }
+  html[data-font="familjen"] { --font-display: "Familjen Grotesk", sans-serif; --font-body: "Familjen Grotesk", sans-serif; }
+  html[data-font="archivo"] :is(h1, h2, h3, .clock, [class*="price"]) { font-stretch: 112%; }
+  html[data-font="mona"] :is(h1, h2, h3, .clock, [class*="price"]) { font-stretch: 108%; }
+  html[data-font="archivo"] .shutter__title { font-size: min(8.3vw, 21svh); } html[data-font="mona"] .shutter__title { font-size: min(8.3vw, 21svh); }
+  @media (max-width: 900px) { html[data-font="archivo"] .shutter__title, html[data-font="mona"] .shutter__title { font-size: min(12.6vw, 9.4svh); } }
+  /* The logo keeps its own lettering. */
+  html[data-font] .t35-wordmark__word { font-family: "Space Grotesk", sans-serif; font-stretch: 100%; }
+</style>

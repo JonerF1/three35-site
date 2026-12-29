@@ -6,60 +6,101 @@
 /* How we work: four across on desktop, two on tablets, stacked on phones. */
 .price-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
 .price-step { border-top: 1px solid var(--line); padding-top: 20px; }
-.price-step__num { font-family: var(--font-mono); font-weight: 500; font-size: 14px; color: var(--text-muted); }
-.price-step__title { margin: 24px 0 8px; font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
+.price-step__title { margin: 0 0 8px; font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
 .price-step__body { margin: 0; font-size: 16px; line-height: 26px; color: var(--text-muted); }
 @media (max-width: 1000px) { .price-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) {
   .price-steps { grid-template-columns: 1fr; gap: 24px; }
-  .price-step { display: grid; grid-template-columns: 40px 1fr; }
-  .price-step__num { padding-top: 3px; }
-  .price-step__title { margin-top: 0; }
-  .price-step__body { grid-column: 2; }
 }
 
-/* Package cards */
-.price-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.price-card { gap: 24px; }
-.t35-card--ink.price-card--featured, .t35-card--ink.price-card--featured.lift-card:hover { border-color: var(--accent); }
-.price-card__head { padding-bottom: 24px; border-bottom: 1px solid var(--line); }
-.price-card__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; }
-.price-card__name { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
-.price-card__badge { background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 13px; line-height: 20px; padding: 3px 11px; border-radius: 999px; }
-.price-card__price { margin: 24px 0 0; font-family: var(--font-display); font-weight: 700; font-size: 52px; line-height: 1.05; letter-spacing: -0.04em; white-space: nowrap; }
-.price-card__small { font-family: var(--font-body); font-weight: 500; font-size: 16px; letter-spacing: 0; color: var(--text-muted); }
-.price-card__meta { margin: 12px 0 0; font-size: 15px; line-height: 24px; font-weight: 600; }
-.price-card__time { display: block; font-weight: 500; color: var(--text-muted); }
-@media (min-width: 1001px) and (max-width: 1240px) { .price-card__price { font-size: 42px; } }
-.price-card__lead { margin: 0 0 12px; font-weight: 600; font-size: 16px; line-height: 24px; }
-.price-card__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 16px; line-height: 24px; color: var(--text-muted); }
-.price-card__list li { position: relative; padding-left: 17px; }
-.price-card__list li::before { content: ''; position: absolute; left: 0; top: 5px; width: 3px; height: 14px; background: var(--accent); }
-/* Tablets: one card per row, price beside the list. */
+.unit { font-family: var(--font-body); font-weight: 500; font-size: 16px; letter-spacing: 0; color: var(--text-muted); }
+
+/* Website packages: one board, each package a stack of pages drawn to the same scale. */
+.plans { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr) minmax(0, 1fr); border-radius: var(--radius-lg); color: var(--text); }
+.plan { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; padding: 40px 36px; }
+.plan--pick { background: #24262b; border-radius: var(--radius-lg); margin: -20px 0; padding-block: 60px; }
+.plan__sheets { align-self: end; display: flex; flex-wrap: wrap-reverse; gap: 7px; width: calc(6 * 30px + 5 * 7px); min-height: calc(3 * 39px + 2 * 7px); align-content: flex-start; margin-bottom: 36px; }
+/* A page: a band for its header and two lines of text. */
+.plan__sheets i { width: 30px; height: 39px; border-radius: 2px; background: linear-gradient(rgb(18 19 22 / 0.3) 0 0) 4px 5px / 22px 10px no-repeat, linear-gradient(rgb(18 19 22 / 0.28) 0 0) 4px 21px / 22px 2px no-repeat, linear-gradient(rgb(18 19 22 / 0.28) 0 0) 4px 27px / 15px 2px no-repeat, var(--soft); }
+.plan__sheets .is-home { background-color: var(--accent); }
+.plan__sheets .is-more { opacity: 0.28; }
+.plan__head { position: relative; padding-bottom: 28px; }
+.plan__name { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; }
+.plan__pick { position: absolute; right: 0; top: 5px; margin: 0; font-size: 15px; font-weight: 600; line-height: 24px; color: var(--accent-text); }
+.plan__price { margin: 14px 0 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(44px, 4.6vw, 64px); line-height: 1.05; letter-spacing: -0.04em; font-variant-numeric: lining-nums; }
+.plan__price .unit { display: block; line-height: 24px; }
+.plan__size { margin: 14px 0 0; font-size: 17px; line-height: 26px; font-weight: 600; }
+.plan__size span { display: block; font-weight: 500; color: var(--text-muted); }
+.plan__lead { margin: 0 0 10px; font-weight: 600; font-size: 16px; line-height: 24px; }
+.plan__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 16px; line-height: 24px; color: var(--text-muted); }
 @media (max-width: 1000px) {
-  .price-grid { grid-template-columns: 1fr; }
+  .plans { grid-template-columns: 1fr; }
+  .plan { grid-template-rows: auto; grid-row: auto; padding: 36px 28px; }
+  .plan--pick { margin: 0 -8px; padding: 40px 36px; }
+  .plan__sheets { min-height: 0; margin-bottom: 28px; }
 }
 @media (min-width: 640px) and (max-width: 1000px) {
-  .t35-card.price-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 40px; }
-  .price-card__head { border-bottom: 0; padding-bottom: 0; }
+  .plan { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 40px; }
+  .plan__sheets { grid-column: 1; } .plan__head { grid-column: 1; padding-bottom: 0; } .plan__body { grid-column: 2; grid-row: 1 / 3; }
+  .plan__pick { position: static; margin-top: 2px; }
 }
-@media (max-width: 639px) { .t35-card.price-card { padding: 24px; } .price-card__price { font-size: 44px; } }
+@media (max-width: 639px) { .plan { padding: 32px 20px; } .plan--pick { padding: 36px 28px; } .plan__price { font-size: 52px; } }
 
 .every-site { border-top: 1px solid var(--line); padding-top: 28px; }
 .every-site__title { margin: 0 0 16px; font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; }
 .every-site__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 24px; font-size: 16px; line-height: 26px; }
-.every-site__list li { position: relative; padding-left: 17px; }
-.every-site__list li::before { content: ''; position: absolute; left: 0; top: 6px; width: 3px; height: 14px; background: var(--accent); }
 @media (max-width: 760px) { .every-site__list { grid-template-columns: 1fr; } }
 
-/* Custom tools band */
+/* Care plans: one table, so the differences line up. The middle plan carries a tint. */
+.care { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums lining-nums; }
+.care th, .care td { padding: 15px 24px; text-align: left; vertical-align: top; font-size: 16px; line-height: 24px; font-weight: 500; }
+.care tbody th { padding-left: 0; font-weight: 600; }
+.care tbody td { color: var(--text-muted); }
+.care tbody tr { border-top: 1px solid var(--line); }
+.care tbody tr:last-child td { color: var(--text); font-weight: 600; }
+.care thead th { padding-block: 28px 24px; }
+.care__name { display: block; font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
+.care__price { font-family: var(--font-display); font-weight: 700; font-size: 48px; line-height: 1.2; letter-spacing: -0.04em; margin-right: 6px; }
+.care thead .unit { white-space: nowrap; }
+.care tr > :nth-child(3) { background: #d8d0c1; }
+@media (max-width: 1000px) { .care__price { display: block; } }
+@media (max-width: 760px) {
+  .care, .care thead, .care tbody { display: block; }
+  .care tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .care thead td { display: none; }
+  .care th, .care td { padding: 4px 10px 14px; font-size: 15px; line-height: 21px; }
+  .care tbody th { grid-column: 1 / -1; padding: 14px 0 2px; }
+  .care thead th { padding: 14px 10px; } .care__name { font-size: 18px; } .care__price { font-size: 28px; }
+  /* The plan names and prices stay at the top of the screen while the rows pass, so every column keeps its name. */
+  .care thead { position: sticky; top: 0; z-index: 2; background: var(--soft); }
+  .care tr > :nth-child(3) { background: none; }
+}
+
+/* Custom tools: the words, then a sample of the thing itself, cut off by the end of the section. */
 .tools { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px 64px; align-items: end; }
 .tools .t35-section-header__title { font-size: clamp(36px, 4.6vw, 64px); line-height: 1.03; letter-spacing: -0.04em; }
 .tools__side { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
 .tools__body { margin: 0; font-size: 19px; line-height: 30px; color: var(--text-muted); }
-.tools__price { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 40px; line-height: 1.1; letter-spacing: -0.04em; }
+.tools__price { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 48px; line-height: 1.1; letter-spacing: -0.04em; }
 .tools__scope { display: block; margin-top: 8px; font-family: var(--font-body); font-weight: 500; font-size: 16px; line-height: 24px; letter-spacing: 0; color: var(--text-muted); }
-@media (max-width: 860px) { .tools { grid-template-columns: 1fr; } }
+.tools__sample { grid-column: 1 / -1; margin-top: 32px; }
+.tool { margin: 0; }
+.tool figcaption { margin-top: 14px; font-size: 15px; line-height: 24px; color: var(--text-muted); }
+.tool__window { display: grid; grid-template-columns: 180px minmax(0, 1fr) 270px; border-radius: 12px; overflow: hidden; background: #f4f0e8; color: var(--ink); font-size: 15px; line-height: 22px; font-variant-numeric: tabular-nums; }
+.tool__nav { display: grid; align-content: start; gap: 2px; padding: 20px 12px; background: var(--soft); }
+.tool__nav > * { padding: 8px 12px; border-radius: 6px; font-weight: 500; color: #5b554a; } .tool__nav b { background: var(--ink); color: var(--paper); }
+.tool__main { padding: 18px 0 14px; }
+.tool__bar { display: flex; justify-content: space-between; align-items: center; padding: 0 24px 12px; } .tool__bar b { font-size: 20px; font-weight: 600; }
+.tool__export { border: 1px solid #a59d8d; border-radius: 6px; padding: 5px 12px; font-size: 14px; font-weight: 600; }
+.tool__row { display: grid; grid-template-columns: minmax(0, 1fr) 70px 90px; gap: 12px; padding: 10px 24px; } .tool__row > :nth-child(n+2) { text-align: right; }
+.tool__row--head { font-size: 14px; color: #5b554a; }
+.tool__row.is-low { background: var(--accent); font-weight: 600; }
+.tool__side { padding: 24px; border-left: 1px solid #d8d1c3; } .tool__side b { font-size: 20px; font-weight: 600; } .tool__side p { margin: 4px 0 18px; color: #5b554a; }
+.tool__side dl { margin: 0 0 22px; display: grid; gap: 2px; } .tool__side dt { font-size: 14px; color: #5b554a; } .tool__side dd { margin: 0 0 10px; font-weight: 600; }
+.tool__order { display: inline-block; background: var(--ink); color: var(--paper); border-radius: 6px; padding: 8px 14px; font-weight: 600; }
+@media (max-width: 1000px) { .tool__window { grid-template-columns: 150px minmax(0, 1fr); } .tool__side { display: none; } }
+@media (max-width: 860px) { .tools { grid-template-columns: 1fr; } .tools__sample { margin-top: 8px; } }
+@media (max-width: 600px) { .tool__window { grid-template-columns: 1fr; } .tool__nav { display: none; } .tool__row { grid-template-columns: minmax(0, 1fr) 40px 76px; padding-inline: 16px; } .tool__bar { padding-inline: 16px; } }
 
 /* Audits and advice */
 .advice { border-bottom: 1px solid var(--line); }

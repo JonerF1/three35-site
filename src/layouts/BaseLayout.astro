@@ -7,6 +7,7 @@ import MobileMenu from '../components/MobileMenu.astro';
 import Footer from '../components/Footer.astro';
 import { settings, isPlaceholder, isPreview } from '../site.config';
 import { getProjects } from '../lib/work';
+import FontSwitch from '../components/dev/FontSwitch.astro';
 
 type Page = 'home' | 'services' | 'pricing' | 'work' | 'about' | 'contact' | 'other';
 interface Props {
@@ -127,6 +128,7 @@ const fonts = 'https://fonts.googleapis.com/css2?family=Inter:wght@500;600&famil
       <div class="dots" data-dots aria-hidden="true"></div>
       <Footer variant={footer} />
     </section>
+    {import.meta.env.DEV && <FontSwitch />}
     <script>
       import { initNav } from '../scripts/nav';
       import { initTracking } from '../scripts/analytics';

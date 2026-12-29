@@ -1,0 +1,19 @@
+---
+/** A made-up stock tool for the custom tools section: what replaces the spreadsheet. Drawn in HTML; always labelled as a sample. */
+const rows = [
+  ['Oak shelf, 60 cm', '24', '10'], ['Oak shelf, 90 cm', '17', '10'], ['Brass hook', '3', '12'],
+  ['Linen lampshade', '31', '8'], ['Wall bracket', '46', '20'], ['Picture ledge', '12', '6'],
+];
+---
+<figure class="tool">
+  <div class="tool__window" role="img" aria-label="A sample stock tool: a list of six products with how many are left. Brass hook is low, with 3 left, and is selected.">
+    <div class="tool__nav" aria-hidden="true"><b>Stock</b><span>Orders</span><span>Sales</span><span>Suppliers</span><span>Reports</span><span>Team</span></div>
+    <div class="tool__main" aria-hidden="true">
+      <div class="tool__bar"><b>Stock</b><span class="tool__export">Export</span></div>
+      <div class="tool__row tool__row--head"><span>Product</span><span>Left</span><span>Reorder at</span></div>
+      {rows.map(([name, left, at]) => <div class:list={['tool__row', +left < +at && 'is-low']}><span>{name}</span><span>{left}</span><span>{at}</span></div>)}
+    </div>
+    <div class="tool__side" aria-hidden="true"><b>Brass hook</b><p>3 left. Reorder at 12.</p><dl><dt>Sold this month</dt><dd>29</dd><dt>Next delivery</dt><dd>None booked</dd></dl><span class="tool__order">Order more</span></div>
+  </div>
+  <figcaption>A made-up example of a stock tool.</figcaption>
+</figure>

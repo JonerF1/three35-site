@@ -9,7 +9,8 @@ import Section from '../components/Section.astro';
 import InnerHero from '../components/InnerHero.astro';
 import SectionHeader from '../components/ds/SectionHeader.astro';
 import Button from '../components/ds/Button.astro';
-import PriceCard from '../components/PriceCard.astro';
+import PlanBoard from '../components/PlanBoard.astro';
+import ToolSample from '../components/ToolSample.astro';
 import ClosingCta from '../components/ClosingCta.astro';
 import { settings, mailto } from '../site.config';
 
@@ -22,16 +23,16 @@ const steps = [
 
 const websites = [
   {
-    name: 'Launch', price: '$3,500', size: 'Up to 5 pages', time: 'Usually 3–4 weeks',
+    name: 'Launch', price: '$3,500', size: 'Up to 5 pages', time: 'Usually 3–4 weeks', sheets: 5,
     items: ['Custom design', 'Contact form', 'Search-ready setup: page titles, descriptions, sitemap and Google Search Console', 'Google Analytics', 'Launch support', '2 revision rounds'],
   },
   {
-    name: 'Growth', price: '$7,500', size: '6–12 pages', time: 'Usually 5–7 weeks', featured: true, badge: 'Recommended',
+    name: 'Growth', price: '$7,500', size: '6–12 pages', time: 'Usually 5–7 weeks', sheets: 12, pick: 'Recommended',
     lead: 'Everything in Launch, plus:',
     items: ['A site structure and content plan', 'An easy-to-use editor so you can update your own content and blog', 'Speed and accessibility testing', '30-day post-launch fix window'],
   },
   {
-    name: 'Custom', price: '$12,000', size: '13+ pages or advanced features', time: 'Usually 8+ weeks',
+    name: 'Custom', price: '$12,000', size: '13+ pages or advanced features', time: 'Usually 8+ weeks', sheets: 13, more: 5,
     lead: 'Everything in Growth, plus:',
     items: ['Online booking, integrations, member areas or e-commerce', 'All scoped from your brief'],
   },
@@ -43,11 +44,20 @@ const everySite = [
   'You own your domain, your content and your finished site',
 ];
 
-const carePlans = [
-  { name: 'Essential', price: '$99', items: ['Hosting', 'SSL certificate', 'Daily backups', 'Uptime monitoring', 'Security and software updates'] },
-  { name: 'Care', price: '$199', featured: true, lead: 'Everything in Essential, plus:', items: ['Up to 1 hour of edits a month', 'Monthly performance summary'] },
-  { name: 'Growth', price: '$499', lead: 'Everything in Care, plus:', items: ['Up to 3 hours of edits or new content a month', 'Monthly analytics report', 'Priority support'] },
-];
+const care = {
+  plans: [['Essential', '$99'], ['Care', '$199'], ['Growth', '$499']],
+  rows: [
+    ['Hosting and SSL certificate', 'Included', 'Included', 'Included'],
+    ['Daily backups', 'Included', 'Included', 'Included'],
+    ['Uptime monitoring', 'Included', 'Included', 'Included'],
+    ['Security and software updates', 'Included', 'Included', 'Included'],
+    ['Edits each month', '', 'Up to 1 hour', 'Up to 3 hours, or new content'],
+    ['Monthly report', '', 'Performance summary', 'Performance summary and analytics'],
+    ['Priority support', '', '', 'Included'],
+    // Paying yearly gives 2 months free, so a year costs 10 months.
+    ['Paid yearly', '$990', '$1,990', '$4,990'],
+  ],
+};
 
 const advice = [
   { title: 'Website and marketing audit', price: '$650', body: "A written review of what's working on your current site and what to fix, plus a 45-minute walkthrough call. Credited toward a new build if you book within 60 days." },
@@ -94,9 +104,8 @@ const faqs = [
     <div class="wrap stack" style="--gap: 48px;">
       <SectionHeader title="How we work" />
       <ol class="price-steps" data-reveal-cards>
-        {steps.map((s, i) => (
+        {steps.map((s) => (
           <li class="price-step">
-            <span class="price-step__num" aria-hidden="true">0{i + 1}</span>
             <h3 class="price-step__title">{s.title}</h3>
             <p class="price-step__body">{s.body}</p>
           </li>
@@ -110,9 +119,7 @@ const faqs = [
   <Section id="websites" class="pad" style="--pt: 112px; --pb: 112px;">
     <div class="wrap stack">
       <SectionHeader title="Websites" intro="Every site is custom-designed around your brand. No templates with your logo dropped in." />
-      <div class="price-grid" data-reveal-cards>
-        {websites.map((p) => <PriceCard from {...p} />)}
-      </div>
+      <PlanBoard plans={websites} />
       <div class="every-site" data-reveal>
         <h3 class="every-site__title">Included with every site</h3>
         <ul class="every-site__list">
@@ -127,9 +134,23 @@ const faqs = [
   <Section id="care-plans" surface class="pad" style="--pt: 112px; --pb: 112px; border-top: 1px solid var(--line);">
     <div class="wrap stack">
       <SectionHeader title="Care plans" intro="Websites need looking after once they're live. Every plan keeps yours hosted, secure and backed up, so you can focus on running your business." />
-      <div class="price-grid" data-reveal-cards>
-        {carePlans.map((p) => <PriceCard per="/ month" {...p} />)}
-      </div>
+      {/* The roles keep it a table for screen readers when phones restack it. */}
+      <table class="care" role="table" data-reveal>
+        <thead role="rowgroup">
+          <tr role="row">
+            <td role="cell"></td>
+            {care.plans.map(([name, price]) => <th role="columnheader" scope="col"><span class="care__name">{name}</span><span class="care__price">{price}</span><span class="unit">a month</span></th>)}
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {care.rows.map(([label, ...cells]) => (
+            <tr role="row">
+              <th role="rowheader" scope="row">{label}</th>
+              {cells.map((c) => <td role="cell">{c || <Fragment><span aria-hidden="true">–</span><span class="sr-only">Not included</span></Fragment>}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
       <p class="price-note" data-reveal>Pay annually and receive 2 complimentary months. 3-month minimum, then month to month.</p>
     </div>
   </Section>
@@ -137,12 +158,13 @@ const faqs = [
   <!-- CUSTOM TOOLS -->
   <Section id="tools" theme="dark" class="pad" style="--pt: 128px; --pb: 128px;">
     <div class="wrap tools">
-      <SectionHeader eyebrow="Beyond websites" title="Custom tools that replace your spreadsheets" class="tools__head" />
+      <SectionHeader title="Custom tools that replace your spreadsheets" class="tools__head" />
       <div class="tools__side" data-reveal>
         <p class="tools__body">Still tracking inventory, sales or orders across a pile of spreadsheets? We build simple, custom tools designed around how your team actually works, with logins, reports and exports included.</p>
-        <p class="tools__price"><span class="price-card__small">From </span>$4,500<span class="tools__scope">Scoped and priced from your brief.</span></p>
+        <p class="tools__price"><span class="unit">From</span> $4,500<span class="tools__scope">Scoped and priced from your brief.</span></p>
         <Button variant="secondary" size="lg" href="/contact">Tell us what you're tracking</Button>
       </div>
+      <div class="tools__sample" data-reveal><ToolSample /></div>
     </div>
   </Section>
 
@@ -154,7 +176,7 @@ const faqs = [
         {advice.map((a) => (
           <div class="advice__row">
             <h3 class="advice__title">{a.title}</h3>
-            <p class="advice__price">{a.price}{a.per && <span class="price-card__small"> {a.per}</span>}</p>
+            <p class="advice__price">{a.price}{a.per && <span class="unit"> {a.per}</span>}</p>
             <p class="advice__body">{a.body}</p>
           </div>
         ))}

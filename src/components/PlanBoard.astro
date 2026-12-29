@@ -1,0 +1,28 @@
+---
+/**
+ * The three website packages on one board. Each is drawn as a stack of pages at the same scale, so the difference in
+ * size shows before you read a price. Solid sheets are what the package covers; faint ones are the "or more".
+ */
+interface Plan { name: string; price: string; size: string; time: string; lead?: string; items: string[]; sheets: number; more?: number; pick?: string }
+interface Props { plans: Plan[] }
+const { plans } = Astro.props;
+---
+<div class="plans t35-card--ink" data-theme="dark" data-reveal>
+  {plans.map((p) => (
+    <article class:list={['plan', p.pick && 'plan--pick']}>
+      <div class="plan__sheets" aria-hidden="true">
+        {Array.from({ length: p.sheets + (p.more ?? 0) }, (_, i) => <i class:list={[i === 0 && 'is-home', i >= p.sheets && 'is-more']}></i>)}
+      </div>
+      <div class="plan__head">
+        <h3 class="plan__name">{p.name}</h3>
+        {p.pick && <p class="plan__pick">{p.pick}</p>}
+        <p class="plan__price"><span class="unit">From</span> {p.price}</p>
+        <p class="plan__size">{p.size}<span>{p.time}</span></p>
+      </div>
+      <div class="plan__body">
+        {p.lead && <p class="plan__lead">{p.lead}</p>}
+        <ul class="plan__list">{p.items.map((item) => <li>{item}</li>)}</ul>
+      </div>
+    </article>
+  ))}
+</div>
