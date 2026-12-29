@@ -111,7 +111,7 @@
 @media (max-width: 860px) { .advice__row { grid-template-columns: 1fr; gap: 12px; padding: 28px 0; } }
 
 /* FAQ: native details/summary, so it works with a keyboard and without JavaScript. */
-.faq { flex: 1.8 1 480px; min-width: 0; border-bottom: 1px solid var(--line); }
+.faq { flex: 1.55 1 480px; min-width: 0; border-bottom: 1px solid var(--line); }
 .faq__item { border-top: 1px solid var(--line); }
 .faq__q { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 22px 0; cursor: pointer; list-style: none; font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1.3; letter-spacing: -0.01em; }
 .faq__q::-webkit-details-marker { display: none; }

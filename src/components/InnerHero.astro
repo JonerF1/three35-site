@@ -6,7 +6,7 @@ const { path, title, titleMax, sub, subMax, pt, pb } = Astro.props;
 ---
 <div class="wrap pad pad--hero stack" style={`--pt: ${pt}px; --pb: ${pb}px; --gap: 32px;`}>
   <MonoPath path={path} />
-  <h1 class="hero-title" style={`max-width: ${titleMax}px;`}><span data-split>{title}</span><span class="cursor cursor--blink" aria-hidden="true"></span></h1>
+  <h1 class="hero-title" style={`max-width: ${Math.round(titleMax * 1.12)}px;`}><span data-split>{title}</span><span class="cursor cursor--blink" aria-hidden="true"></span></h1>
   <p class="hero-sub" style={`max-width: ${subMax}px;`}>{sub}</p>
   <slot />
 </div>

@@ -44,7 +44,7 @@ img { max-width: 100%; }
 
 /* Type ---------------------------------------------------------------- */
 .mono-path { margin: 0; font-family: var(--font-mono); font-weight: 500; font-size: 14px; color: var(--accent-text); }
-.hero-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(44px, 5.6vw, 80px); line-height: 1.0; letter-spacing: -0.045em; }
+.hero-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(40px, 5.6vw, 80px); line-height: 1.0; letter-spacing: -0.045em; }
 .hero-sub { margin: 0; font-size: 20px; line-height: 32px; font-weight: 500; color: var(--text-muted); }
 .cta-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(40px, 5vw, 72px); line-height: 1.02; letter-spacing: -0.04em; }
 .h-section { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 40px; line-height: 1.1; letter-spacing: -0.03em; }
@@ -330,10 +330,10 @@ html { scroll-padding-top: var(--nav-height); }
 
 /* ---------- Closing call to action: asymmetric two-column ---------- */
 .cta { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); column-gap: 64px; row-gap: 28px; align-items: end; }
-.cta .cta-title { max-width: 12ch; }
+.cta .cta-title { max-width: 13.5ch; }
 .cta__side { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding-bottom: 8px; }
 .cta__body { margin: 0; max-width: 440px; font-size: 19px; line-height: 30px; color: var(--text-muted); }
-@media (max-width: 860px) { .cta { grid-template-columns: minmax(0, 1fr); } .cta .cta-title { max-width: 14ch; } }
+@media (max-width: 860px) { .cta { grid-template-columns: minmax(0, 1fr); } .cta .cta-title { max-width: 15ch; } }
 
 /* ---------- Motion start-states for the redesign ---------- */
 /* Section headings rise from behind a mask; give descenders room so the mask doesn't clip them. */
