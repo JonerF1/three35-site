@@ -13,6 +13,7 @@
 .shutter__under p { margin: 0; max-width: 35em; font-size: 20px; line-height: 1.5; font-weight: 500; color: #dcdde0; }
 .shutter__btns { display: flex; flex-wrap: wrap; gap: 16px; flex: none; }
 .shutter .t35-btn--secondary { background-color: #1d1f24; }
+.shutter .t35-btn--secondary:hover { background: var(--paper); color: var(--ink); }
 /* The door: five hinged steel sections, each with raised panels, lit by a lamp above. Everything here is light and
    shade only (see-through), so it falls across the painted headline too. */
 .shutter > .door { position: absolute; inset: var(--door-top) var(--edge-x) 22px; display: grid; grid-template-rows: repeat(5, minmax(0, 1fr)); pointer-events: none; }
