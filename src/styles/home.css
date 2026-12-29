@@ -24,7 +24,7 @@
 /* Each panel: a pressed groove, then a raised face inside it. */
 .door__row i { position: relative; border-radius: 3px; box-shadow: inset 0 2px 3px rgb(0 0 0 / 0.6), inset 2px 0 3px rgb(0 0 0 / 0.32), inset -1px 0 1px rgb(255 255 255 / 0.05), 0 1px 0 rgb(255 255 255 / 0.12); }
 .door__row i::after { content: ''; position: absolute; inset: clamp(6px, 1.1svh, 11px); border-radius: 2px; background: linear-gradient(to bottom, rgb(255 255 255 / 0.05), transparent 45%, rgb(0 0 0 / 0.12)); box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.18), inset 1px 0 0 rgb(255 255 255 / 0.06), inset 0 -1.5px 0 rgb(0 0 0 / 0.45), 0 3px 5px rgb(0 0 0 / 0.38); }
-.shutter > .door__handle { position: absolute; z-index: 3; left: 50%; bottom: 36px; width: 128px; height: 13px; margin-left: -64px; border-radius: 7px; background: linear-gradient(to bottom, #b9bdc4, #7b8089 38%, #3b3e45 80%, #565a62); box-shadow: 0 9px 9px -2px rgb(0 0 0 / 0.65); }
+.shutter > .door__handle { position: absolute; z-index: 3; left: 50%; bottom: 36px; width: 128px; height: 13px; margin-left: -64px; transform: rotate(var(--jiggle, 0deg)); border-radius: 7px; background: linear-gradient(to bottom, #b9bdc4, #7b8089 38%, #3b3e45 80%, #565a62); box-shadow: 0 9px 9px -2px rgb(0 0 0 / 0.65); }
 .door__handle::before, .door__handle::after { content: ''; position: absolute; top: -5px; width: 20px; height: 23px; border-radius: 4px; background: radial-gradient(circle at 50% 50%, #26282d 0 2.5px, transparent 3px), linear-gradient(to bottom, #8b9098, #4b4f57); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 2px 4px rgb(0 0 0 / 0.6); }
 .door__handle::before { left: -4px; } .door__handle::after { right: -4px; }
 /* Metal rail along the bottom, then the rubber seal. */
@@ -56,7 +56,7 @@
   .js-motion .night[data-time="dark"] { background: var(--ink); color: var(--paper); }
   .js-motion .night[data-time="morning"] { background: var(--soft); }
   .js-motion .night__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-  .js-motion .shutter { position: absolute; inset: 0; z-index: 2; min-height: 0; padding-top: var(--nav); --edge-x: var(--post); --door-top: calc(var(--nav) + var(--post) * 0.5); will-change: transform; transform: translate3d(var(--shake-x, 0px), calc(-1.6% - var(--up, 0) * 102%), 0) rotate(var(--tilt, 0deg)); }
+  .js-motion .shutter { position: absolute; inset: 0; z-index: 2; min-height: 0; padding-top: var(--nav); --edge-x: var(--post); --door-top: calc(var(--nav) + var(--post) * 0.5); will-change: transform; transform: translate3d(var(--shake-x, 0px), calc(-1.6% - var(--up, 0) * 102% + var(--shake-y, 0px)), 0) rotate(var(--tilt, 0deg)); }
   .js-motion .night__stage { --post: clamp(8px, 1.5vw, 24px); }
   /* The door slides up behind the header, throwing it and the posts' shadow; then the opening parts as you go in. */
   .js-motion .doorway { display: block; position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }

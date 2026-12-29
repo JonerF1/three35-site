@@ -43,10 +43,15 @@ export function initNight() {
   follow(night, OPEN_BY + 3.15, (p) => {
     night.style.setProperty('--up', String(span(p, 0, 1)));
     night.toggleAttribute('data-open', p >= 1);
-    // A little rattle while the door is moving, strongest as it gets going; the opening parts as it clears.
-    const rattle = p > 0 && p < 1 ? Math.sin(Math.PI * Math.sqrt(p)) : 0;
-    night.style.setProperty('--shake-x', `${(Math.sin(p * 95) * 0.8 * rattle).toFixed(2)}px`);
-    night.style.setProperty('--tilt', `${(Math.sin(p * 38) * 0.05 * rattle).toFixed(3)}deg`);
+    // The door rattles while it moves, strongest as it gets going, and drops with a small clunk as each of its five
+    // sections rolls over the top. The handle jiggles along. Gentler on phones. The opening parts as the door clears.
+    const up = span(p, 0, 1), size = Math.min(1, 0.6 + window.innerWidth / 3600);
+    const rattle = p > 0 && p < 1 ? Math.sin(Math.PI * Math.sqrt(p)) * size : 0;
+    const clunk = Math.exp(-((up * 5) % 1) * 7) * (up > 0.1 ? rattle : 0);
+    night.style.setProperty('--shake-x', `${((Math.sin(p * 95) * 1.5 + Math.sin(p * 211) * 0.7) * rattle).toFixed(2)}px`);
+    night.style.setProperty('--shake-y', `${(Math.sin(p * 160) * 0.8 * rattle + clunk * 5).toFixed(2)}px`);
+    night.style.setProperty('--tilt', `${(Math.sin(p * 47) * 0.11 * rattle).toFixed(3)}deg`);
+    night.style.setProperty('--jiggle', `${(Math.sin(p * 180) * 1.3 * rattle + clunk * 1.5).toFixed(2)}deg`);
     night.style.setProperty('--in', String(span(p, 0.72, 1.12)));
     night.toggleAttribute('data-inside', p >= 1.12);
     // The clock runs to each moment, then waits there.
