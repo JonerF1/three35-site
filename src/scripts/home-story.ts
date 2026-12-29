@@ -31,7 +31,7 @@ function follow(track: HTMLElement, length: number, draw: (p: number) => void) {
 /* ---------- The night shift ---------- */
 const MOMENTS = [1020, 1300, 1395, 1920]; // minutes: 5:00 pm, 9:40 pm, 11:15 pm, 8:00 am
 const NIGHTFALL = 1290, SUNRISE = 1830;
-const OPEN_BY = 1.3; // the shutter is up by 1; the clock starts here
+const OPEN_BY = 1.3; // the door is up by 1; the clock starts here
 
 export function initNight() {
   const night = document.querySelector<HTMLElement>('[data-night]');
@@ -43,6 +43,12 @@ export function initNight() {
   follow(night, OPEN_BY + 3.15, (p) => {
     night.style.setProperty('--up', String(span(p, 0, 1)));
     night.toggleAttribute('data-open', p >= 1);
+    // A little rattle while the door is moving, strongest as it gets going; the opening parts as it clears.
+    const rattle = p > 0 && p < 1 ? Math.sin(Math.PI * Math.sqrt(p)) : 0;
+    night.style.setProperty('--shake-x', `${(Math.sin(p * 95) * 0.8 * rattle).toFixed(2)}px`);
+    night.style.setProperty('--tilt', `${(Math.sin(p * 38) * 0.05 * rattle).toFixed(3)}deg`);
+    night.style.setProperty('--in', String(span(p, 0.72, 1.12)));
+    night.toggleAttribute('data-inside', p >= 1.12);
     // The clock runs to each moment, then waits there.
     const q = clamp(p - OPEN_BY, 0, 3), i = Math.min(2, Math.floor(q));
     const min = Math.round((MOMENTS[i] + (MOMENTS[i + 1] - MOMENTS[i]) * span(q - i, 0.06, 0.45)) / 5) * 5;

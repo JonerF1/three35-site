@@ -4,17 +4,33 @@
 
 /* ---------- The night shift ---------- */
 .night { --nav: var(--nav-height); --side: var(--space-7); background: var(--signal); color: var(--ink); }
-.shutter { --slat: 68px; position: relative; min-height: calc(100svh - var(--nav)); box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding: 48px var(--side) 72px; background: #1d1f24; color: var(--paper); }
-.shutter::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.1) 0 2px, rgb(255 255 255 / 0.035) calc(var(--slat) * 0.3), transparent calc(var(--slat) * 0.55), rgb(0 0 0 / 0.3) calc(var(--slat) - 5px), #08090a calc(var(--slat) - 4px) var(--slat)); }
-.shutter > :not(.shutter__lip) { position: relative; z-index: 1; }
+.shutter { --edge-x: 0px; --door-top: 0px; position: relative; min-height: calc(100svh - var(--nav)); box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding: 48px var(--side) 72px; background: #30333a; color: var(--paper); }
+.shutter > * { position: relative; }
+.shutter__title { z-index: 1; } .shutter > .door { z-index: 2; } .shutter__under { z-index: 3; }
 .shutter__title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: min(9.4vw, 21svh); line-height: 1; letter-spacing: -0.05em; color: rgb(245 243 239 / 0.93); }
 .shutter__title span { display: block; text-wrap: balance; }
 .shutter__under { display: flex; align-items: center; justify-content: space-between; gap: 32px 48px; margin-top: clamp(24px, 5svh, 48px); }
 .shutter__under p { margin: 0; max-width: 35em; font-size: 20px; line-height: 1.5; font-weight: 500; color: #dcdde0; }
 .shutter__btns { display: flex; flex-wrap: wrap; gap: 16px; flex: none; }
 .shutter .t35-btn--secondary { background-color: #1d1f24; }
-.shutter__lip { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 22px; background: #33363d; box-shadow: 0 14px 30px rgb(0 0 0 / 0.35); }
-.shutter__lip::after { content: ''; position: absolute; left: 50%; top: 100%; width: 120px; height: 12px; margin-left: -60px; background: inherit; border-radius: 0 0 8px 8px; }
+/* The door: five hinged steel sections, each with raised panels, lit by a lamp above. Everything here is light and
+   shade only (see-through), so it falls across the painted headline too. */
+.shutter > .door { position: absolute; inset: var(--door-top) var(--edge-x) 22px; display: grid; grid-template-rows: repeat(5, minmax(0, 1fr)); pointer-events: none; }
+/* Brushed grain: strong on the steel, faint over the paint. */
+.shutter::before, .door::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .42' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 -.62'/%3E%3C/filter%3E%3Crect width='900' height='300' filter='url(%23g)'/%3E%3C/svg%3E"); opacity: 0.42; }
+.door::before { opacity: 0.12; }
+.door::after { content: ''; position: absolute; inset: 0; background: radial-gradient(75% 85% at 50% -8%, rgb(255 240 220 / 0.13), transparent 70%), radial-gradient(120% 105% at 50% 25%, transparent 45%, rgb(0 0 0 / 0.36)), linear-gradient(to top, rgb(255 90 31 / 0.13), transparent 9%); }
+.door__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.7vw, 28px); padding: clamp(12px, 2.3svh, 24px) clamp(12px, 1.7vw, 28px); background: linear-gradient(to bottom, rgb(255 255 255 / 0.075), transparent 16%, transparent 72%, rgb(0 0 0 / 0.26)); box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.17), inset 0 -2px 0 rgb(0 0 0 / 0.9), inset 0 -5px 4px -1px rgb(0 0 0 / 0.5); }
+/* Each panel: a pressed groove, then a raised face inside it. */
+.door__row i { position: relative; border-radius: 3px; box-shadow: inset 0 2px 3px rgb(0 0 0 / 0.6), inset 2px 0 3px rgb(0 0 0 / 0.32), inset -1px 0 1px rgb(255 255 255 / 0.05), 0 1px 0 rgb(255 255 255 / 0.12); }
+.door__row i::after { content: ''; position: absolute; inset: clamp(6px, 1.1svh, 11px); border-radius: 2px; background: linear-gradient(to bottom, rgb(255 255 255 / 0.05), transparent 45%, rgb(0 0 0 / 0.12)); box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.18), inset 1px 0 0 rgb(255 255 255 / 0.06), inset 0 -1.5px 0 rgb(0 0 0 / 0.45), 0 3px 5px rgb(0 0 0 / 0.38); }
+.shutter > .door__handle { position: absolute; z-index: 3; left: 50%; bottom: 36px; width: 128px; height: 13px; margin-left: -64px; border-radius: 7px; background: linear-gradient(to bottom, #b9bdc4, #7b8089 38%, #3b3e45 80%, #565a62); box-shadow: 0 9px 9px -2px rgb(0 0 0 / 0.65); }
+.door__handle::before, .door__handle::after { content: ''; position: absolute; top: -5px; width: 20px; height: 23px; border-radius: 4px; background: radial-gradient(circle at 50% 50%, #26282d 0 2.5px, transparent 3px), linear-gradient(to bottom, #8b9098, #4b4f57); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 2px 4px rgb(0 0 0 / 0.6); }
+.door__handle::before { left: -4px; } .door__handle::after { right: -4px; }
+/* Metal rail along the bottom, then the rubber seal. */
+.shutter > .door__seal { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 22px; background: linear-gradient(to bottom, #858a93 0 1px, #51555d 2px, #3a3d44 9px, #08090a 10px, #1e2024 13px, #0b0c0e 19px, #30170c); border-radius: 0 0 6px 6px; box-shadow: 0 14px 30px rgb(0 0 0 / 0.4); }
+/* The opening the door sits in: header and side posts. Only drawn when the door moves. */
+.doorway { display: none; }
 .night__inside { padding: 72px var(--side) 40px; }
 .clock { display: none; font-family: var(--font-display); font-weight: 700; font-size: min(27vw, 50svh); line-height: 0.86; margin-left: -0.05em; }
 .clock b { width: 0.62em; text-align: center; font-weight: 700; } .clock b:empty { display: none; }
@@ -28,7 +44,8 @@
 .night__note { margin: 40px 0 0; font-size: 15px; font-weight: 500; }
 @media (max-width: 760px) { .night { --nav: 64px; --side: var(--space-5); } }
 @media (max-width: 900px) {
-  .shutter { --slat: 56px; } .shutter__title { font-size: min(14.2vw, 9.4svh); }
+  .door__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .door__row i:nth-child(n+3) { display: none; }
+  .shutter__title { font-size: min(14.2vw, 9.4svh); }
   .shutter__under { flex-direction: column; align-items: flex-start; } .shutter__under p { font-size: 17px; }
   .moments { grid-template-columns: 1fr; }
 }
@@ -39,7 +56,16 @@
   .js-motion .night[data-time="dark"] { background: var(--ink); color: var(--paper); }
   .js-motion .night[data-time="morning"] { background: var(--soft); }
   .js-motion .night__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-  .js-motion .shutter { position: absolute; inset: 0; z-index: 2; min-height: 0; padding-top: var(--nav); --slat: calc(100svh / 12); will-change: transform; transform: translateY(calc(-2.4% - var(--up, 0) * 102%)); }
+  .js-motion .shutter { position: absolute; inset: 0; z-index: 2; min-height: 0; padding-top: var(--nav); --edge-x: var(--post); --door-top: calc(var(--nav) + var(--post) * 0.5); will-change: transform; transform: translate3d(var(--shake-x, 0px), calc(-1.6% - var(--up, 0) * 102%), 0) rotate(var(--tilt, 0deg)); }
+  .js-motion .night__stage { --post: clamp(8px, 1.5vw, 24px); }
+  /* The door slides up behind the header, throwing it and the posts' shadow; then the opening parts as you go in. */
+  .js-motion .doorway { display: block; position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+  .js-motion .night[data-inside] .doorway { visibility: hidden; }
+  .js-motion .doorway i { position: absolute; background: #0c0d0f; }
+  .js-motion .doorway i:nth-child(1) { left: 0; right: 0; top: 0; height: calc(var(--nav) + var(--post) * 0.5); z-index: 1; border-bottom: 1px solid #3a3d43; box-shadow: 0 10px 22px rgb(0 0 0 / 0.75); transform: translateY(calc(var(--in, 0) * -130%)); }
+  .js-motion .doorway i:nth-child(n+2) { top: 0; bottom: 0; width: var(--post); background: linear-gradient(to right, #0c0d0f 55%, #1d1f23); border-right: 1px solid #3f4249; box-shadow: 5px 0 16px rgb(0 0 0 / 0.6); }
+  .js-motion .doorway i:nth-child(2) { left: 0; transform: translateX(calc(var(--in, 0) * -300%)); }
+  .js-motion .doorway i:nth-child(3) { right: 0; transform: translateX(calc(var(--in, 0) * 300%)) scaleX(-1); }
   .js-motion .night[data-open] .shutter { visibility: hidden; }
   .js-motion .night__inside { position: absolute; inset: 0; box-sizing: border-box; display: flex; flex-direction: column; padding: calc(var(--nav) + clamp(16px, 4svh, 48px)) var(--side) clamp(20px, 3.5svh, 36px); }
   .js-motion .clock { display: flex; align-items: baseline; transition: color 450ms; }
@@ -59,7 +85,6 @@
 }
 @media (min-height: 521px) and (max-width: 900px) {
   /* Phones: the clock stacks (hour over minutes) and one moment shows at a time. */
-  .js-motion .shutter { --slat: calc(100svh / 14); }
   .js-motion .clock { flex-wrap: wrap; font-size: min(50vw, 21svh); }
   .js-motion .clock i { flex-basis: 100%; height: 0; overflow: hidden; }
   .js-motion .clock small { margin-left: 0.2em; }
@@ -67,6 +92,11 @@
   .js-motion .moments li { grid-template-columns: 1fr; gap: 14px; align-items: start; align-content: start; }
   .js-motion .moments h2 { font-size: clamp(40px, 11.6vw, 72px); } .js-motion .moments p { font-size: clamp(20px, 5.4vw, 26px); }
   .js-motion .night__track { margin-top: auto; gap: 8px; } .js-motion .night__track span { font-size: 0; padding: 0; }
+}
+/* Very small phones: everything on the door gets a little tighter so it all fits, and the handle makes way. */
+@media (max-width: 500px) and (max-height: 640px) {
+  .shutter { padding-bottom: 36px; } .shutter > .door__handle { display: none; }
+  .shutter__title { font-size: min(12vw, 7.4svh); } .shutter__under { margin-top: 16px; gap: 20px; } .shutter__under p { font-size: 16px; line-height: 1.45; }
 }
 
 /* ---------- The before-and-after line (How it works) ---------- */

@@ -1,8 +1,8 @@
 ---
 /**
- * Home hero: "You close at five. Your website doesn't." painted on a shutter. Worded for any business, not just shops. Scrolling rolls the
- * shutter up and runs a clock through one example night (scripts/home-story.ts). Without JavaScript
- * or with reduced motion it is a still shutter with the four moments listed underneath.
+ * Home hero: "You close at five. Your website doesn't." painted on a garage door. Worded for any business, not just shops. Scrolling lifts the
+ * door and runs a clock through one example night (scripts/home-story.ts). Without JavaScript
+ * or with reduced motion it is a still, closed door with the four moments listed underneath.
  */
 import Button from './ds/Button.astro';
 const moments = [
@@ -20,8 +20,12 @@ const moments = [
         <p>Websites, marketing and straight advice for small and medium-sized businesses, so yours keeps working after you’ve stopped for the day.</p>
         <div class="shutter__btns"><Button size="lg" href="/contact">Get in touch</Button><Button variant="secondary" size="lg" href="#how">See how we work</Button></div>
       </div>
-      <div class="shutter__lip" aria-hidden="true"></div>
+      {/* The door's panels, seams and light, laid over the headline so it looks painted on. */}
+      <div class="door" aria-hidden="true">{Array.from({ length: 5 }, () => <div class="door__row"><i></i><i></i><i></i><i></i></div>)}</div>
+      <div class="door__handle" aria-hidden="true"></div>
+      <div class="door__seal" aria-hidden="true"></div>
     </div>
+    <div class="doorway" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="night__inside">
       <div class="clock" aria-hidden="true"><b></b><b>5</b><i>:</i><b>0</b><b>0</b><small>pm</small></div>
       <ol class="moments">
