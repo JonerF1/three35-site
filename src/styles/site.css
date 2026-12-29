@@ -319,7 +319,7 @@ html { scroll-padding-top: var(--nav-height); }
 .cta .cta-title { max-width: 12ch; }
 .cta__side { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding-bottom: 8px; }
 .cta__body { margin: 0; max-width: 440px; font-size: 19px; line-height: 30px; color: var(--text-muted); }
-@media (max-width: 860px) { .cta { grid-template-columns: 1fr; } .cta .cta-title { max-width: 14ch; } }
+@media (max-width: 860px) { .cta { grid-template-columns: minmax(0, 1fr); } .cta .cta-title { max-width: 14ch; } }
 
 /* ---------- Motion start-states for the redesign ---------- */
 /* Section headings rise from behind a mask; give descenders room so the mask doesn't clip them. */

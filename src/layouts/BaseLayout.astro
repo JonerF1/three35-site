@@ -8,7 +8,7 @@ import Footer from '../components/Footer.astro';
 import { settings, isPlaceholder, isPreview } from '../site.config';
 import { getProjects } from '../lib/work';
 
-type Page = 'home' | 'services' | 'work' | 'about' | 'contact' | 'other';
+type Page = 'home' | 'services' | 'pricing' | 'work' | 'about' | 'contact' | 'other';
 interface Props {
   title: string;
   description?: string;
@@ -25,6 +25,7 @@ const { title, description, page = 'other', ctaHref = '/contact', footer = 'defa
 const hasWork = (await getProjects()).length > 0;
 const links: NavLink[] = [
   { label: 'Services', href: '/services', current: page === 'services' },
+  { label: 'Pricing', href: '/pricing', current: page === 'pricing' },
   ...(hasWork ? [{ label: 'Work', href: '/work', current: page === 'work' }] : []),
   { label: 'About', href: '/about', current: page === 'about' },
   { label: 'Contact', href: '/contact', current: page === 'contact' },

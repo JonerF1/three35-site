@@ -1,0 +1,185 @@
+---
+/**
+ * Pricing. Prices come from the "Three-35 Studios — Pricing & Rate Card (CAD)" doc: if one changes
+ * there, change it here (and in the FAQ below) and in the PDF guide too.
+ */
+import '../styles/pricing.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import InnerHero from '../components/InnerHero.astro';
+import SectionHeader from '../components/ds/SectionHeader.astro';
+import Button from '../components/ds/Button.astro';
+import PriceCard from '../components/PriceCard.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import { settings, mailto } from '../site.config';
+
+const steps = [
+  { title: 'Say hello', body: "Tell us about your business through our enquiry form. We'll set up a short call." },
+  { title: 'Creative brief', body: 'We send a brief tailored to your project: your goals, your customers, the pages and features you need.' },
+  { title: 'Fixed quote', body: 'You get one clear price and timeline. No hourly meters, no surprise invoices.' },
+  { title: 'Design, build, launch', body: 'Two rounds of revisions at each stage, then we launch and keep your site in great shape.' },
+];
+
+const websites = [
+  {
+    name: 'Launch', price: '$3,500', size: 'Up to 5 pages', time: 'Usually 3–4 weeks',
+    items: ['Custom design', 'Contact form', 'Search-ready setup: page titles, descriptions, sitemap and Google Search Console', 'Google Analytics', 'Launch support', '2 revision rounds'],
+  },
+  {
+    name: 'Growth', price: '$7,500', size: '6–12 pages', time: 'Usually 5–7 weeks', featured: true, badge: 'Recommended',
+    lead: 'Everything in Launch, plus:',
+    items: ['A site structure and content plan', 'An easy-to-use editor so you can update your own content and blog', 'Speed and accessibility testing', '30-day post-launch fix window'],
+  },
+  {
+    name: 'Custom', price: '$12,000', size: '13+ pages or advanced features', time: 'Usually 8+ weeks',
+    lead: 'Everything in Growth, plus:',
+    items: ['Online booking, integrations, member areas or e-commerce', 'All scoped from your brief'],
+  },
+];
+
+const everySite = [
+  'Built and optimized for desktop, tablet and mobile from the start',
+  'Designed to WCAG 2.0 AA accessibility guidelines',
+  'You own your domain, your content and your finished site',
+];
+
+const carePlans = [
+  { name: 'Essential', price: '$99', items: ['Hosting', 'SSL certificate', 'Daily backups', 'Uptime monitoring', 'Security and software updates'] },
+  { name: 'Care', price: '$199', featured: true, lead: 'Everything in Essential, plus:', items: ['Up to 1 hour of edits a month', 'Monthly performance summary'] },
+  { name: 'Growth', price: '$499', lead: 'Everything in Care, plus:', items: ['Up to 3 hours of edits or new content a month', 'Monthly analytics report', 'Priority support'] },
+];
+
+const advice = [
+  { title: 'Website and marketing audit', price: '$650', body: "A written review of what's working on your current site and what to fix, plus a 45-minute walkthrough call. Credited toward a new build if you book within 60 days." },
+  { title: 'Strategy and consulting', price: '$125', per: '/ hour', body: 'Advice on your website, marketing and digital presence, backed by 6+ years of hands-on marketing experience.' },
+];
+
+const faqs = [
+  { q: 'How long does a website take?', a: 'Launch sites usually take 3–4 weeks, Growth sites 5–7 weeks, and Custom builds 8 weeks or more, starting once we have your deposit and content.' },
+  { q: 'Do I need to write the content?', a: 'You can supply your own text and photos, or we can write it for you as an add-on.' },
+  { q: 'Will my site show up on Google?', a: 'Every site is built to be found, with proper page titles, descriptions, a sitemap and Google Search Console set up. Nobody can honestly guarantee a top ranking, but your site will start on the right foot.' },
+  { q: 'Who owns the website?', a: 'You do. Your domain is in your name, and the site and all its content are yours once the final invoice is paid.' },
+  { q: 'Do you only work with Toronto businesses?', a: "No. We're based in Toronto and work with businesses across Canada." },
+  { q: 'How do payments work?', a: 'Projects under $8,000 are 50% to start and 50% before launch. Larger projects are 60% to start and 40% before launch.' },
+];
+---
+<BaseLayout
+  title="Services & Pricing · Three-35 Studios, Toronto Web Design"
+  description="Custom websites for small and medium-sized businesses from $3,500, care plans from $99/month, and custom business tools. Fixed quotes, Canadian pricing, no surprises."
+  page="pricing"
+>
+  <div class="layers">
+  <Section theme="dark">
+    <InnerHero
+      path="~/three-35/pricing"
+      title="Clear prices. Fixed quotes. No surprises."
+      titleMax={640}
+      sub="We build custom websites and business tools for small and medium-sized businesses across Canada. Every project gets one fixed price before any work starts, so you always know exactly what you're paying for."
+      subMax={660}
+      pt={104}
+      pb={96}
+    >
+      <nav aria-label="Prices on this page" class="pills">
+        <a class="pill" href="#websites">Websites</a>
+        <a class="pill" href="#care-plans">Care plans</a>
+        <a class="pill" href="#tools">Custom tools</a>
+        <a class="pill" href="#advice">Audits and advice</a>
+      </nav>
+      <p class="price-note">All prices in Canadian dollars, plus applicable taxes.</p>
+    </InnerHero>
+  </Section>
+
+  <!-- HOW WE WORK -->
+  <Section surface class="pad" style="--pt: 96px; --pb: 96px;">
+    <div class="wrap stack" style="--gap: 48px;">
+      <SectionHeader title="How we work" />
+      <ol class="price-steps" data-reveal-cards>
+        {steps.map((s, i) => (
+          <li class="price-step">
+            <span class="price-step__num" aria-hidden="true">0{i + 1}</span>
+            <h3 class="price-step__title">{s.title}</h3>
+            <p class="price-step__body">{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </Section>
+  </div>
+
+  <!-- WEBSITES -->
+  <Section id="websites" class="pad" style="--pt: 112px; --pb: 112px; border-top: 1px solid var(--line);">
+    <div class="wrap stack">
+      <SectionHeader title="Websites" intro="Every site is custom-designed around your brand. No templates with your logo dropped in." />
+      <div class="price-grid" data-reveal-cards>
+        {websites.map((p) => <PriceCard from {...p} />)}
+      </div>
+      <div class="every-site" data-reveal>
+        <h3 class="every-site__title">Included with every site</h3>
+        <ul class="every-site__list">
+          {everySite.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div data-reveal><Button size="lg" href="/contact">Get in touch</Button></div>
+    </div>
+  </Section>
+
+  <!-- CARE PLANS -->
+  <Section id="care-plans" surface class="pad" style="--pt: 112px; --pb: 112px; border-top: 1px solid var(--line);">
+    <div class="wrap stack">
+      <SectionHeader title="Care plans" intro="Websites need looking after once they're live. Every plan keeps yours hosted, secure and backed up, so you can focus on running your business." />
+      <div class="price-grid" data-reveal-cards>
+        {carePlans.map((p) => <PriceCard per="/ month" {...p} />)}
+      </div>
+      <p class="price-note" data-reveal>Pay annually and receive 2 complimentary months. 3-month minimum, then month to month.</p>
+    </div>
+  </Section>
+
+  <!-- CUSTOM TOOLS -->
+  <Section id="tools" theme="dark" class="pad" style="--pt: 128px; --pb: 128px;">
+    <div class="wrap tools">
+      <SectionHeader eyebrow="Beyond websites" title="Custom tools that replace your spreadsheets" class="tools__head" />
+      <div class="tools__side" data-reveal>
+        <p class="tools__body">Still tracking inventory, sales or orders across a pile of spreadsheets? We build simple, custom tools designed around how your team actually works, with logins, reports and exports included.</p>
+        <p class="tools__price"><span class="price-card__small">From </span>$4,500<span class="tools__scope">Scoped and priced from your brief.</span></p>
+        <Button variant="secondary" size="lg" href="/contact">Tell us what you're tracking</Button>
+      </div>
+    </div>
+  </Section>
+
+  <!-- AUDITS AND ADVICE -->
+  <Section id="advice" class="pad" style="--pt: 112px; --pb: 112px;">
+    <div class="wrap stack" style="--gap: 48px;">
+      <SectionHeader title="Not ready for a new site?" />
+      <div class="advice" data-reveal-cards>
+        {advice.map((a) => (
+          <div class="advice__row">
+            <h3 class="advice__title">{a.title}</h3>
+            <p class="advice__price">{a.price}{a.per && <span class="price-card__small"> {a.per}</span>}</p>
+            <p class="advice__body">{a.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <!-- FAQ -->
+  <Section id="faq" surface class="pad" style="--pt: 112px; --pb: 112px; border-top: 1px solid var(--line);">
+    <div class="wrap row" style="--gap: 64px;">
+      <div class="sticky-col" style="flex: 1 1 300px;">
+        <SectionHeader title="Questions people ask" />
+      </div>
+      <div class="faq" data-reveal>
+        {faqs.map((f) => (
+          <details class="faq__item">
+            <summary class="faq__q">{f.q}</summary>
+            <p class="faq__a">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <Section theme="dark">
+    <ClosingCta title="Let's build something great.">Tell us about your business and we'll take it from there. Every project starts with a conversation, not a commitment. Prefer email? <a href={mailto()} data-track="email">{settings.email}</a></ClosingCta>
+  </Section>
+</BaseLayout>
