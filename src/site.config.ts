@@ -11,7 +11,7 @@ export const settings = {
 
   /** Prices on the Services page. Keep them in step with src/pages/pricing.astro. */
   prices: {
-    webDesign: '$3,500', // shows as "From ___ · fixed quote after the intro call"
+    webDesign: '$3,500', // shows as "From ___ · all quotes are custom to your project"
     marketing: 'Priced to fit your project', // shows as "___ · one-off or monthly"
     consulting: '$125', // shows as "___ per hour"
   },
