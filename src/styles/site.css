@@ -2,6 +2,11 @@
    Page-level rules on top of tokens.css + bundle.css (both unchanged from the kit).
    Colours come only from tokens.css variables. */
 
+/* Softer light tones, easier on the eyes than the kit's (tokens.css stays unchanged). Grey and orange text go a
+   little darker to match, so small text keeps at least 4.5:1 on both. */
+:root, [data-theme="light"] { --soft: #ece7de; --bg: var(--soft); --surface: #e5dfd4; --line: #c3bdb1; --text-muted: #5a5d65; --accent-text: #a8380a; }
+[data-theme="light"] .t35-field__control { background: #f7f4ee; }
+
 /* Base (from the reference pages' <style> block) ------------------------ */
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--ink); }

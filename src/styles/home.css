@@ -37,7 +37,7 @@
 @media (min-height: 521px) {
   .js-motion .night { height: calc(100svh + 445vh); margin-top: calc(-1 * var(--nav)); transition: background-color 450ms, color 450ms; }
   .js-motion .night[data-time="dark"] { background: var(--ink); color: var(--paper); }
-  .js-motion .night[data-time="morning"] { background: var(--paper); }
+  .js-motion .night[data-time="morning"] { background: var(--soft); }
   .js-motion .night__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
   .js-motion .shutter { position: absolute; inset: 0; z-index: 2; min-height: 0; padding-top: var(--nav); --slat: calc(100svh / 12); will-change: transform; transform: translateY(calc(-2.4% - var(--up, 0) * 102%)); }
   .js-motion .night[data-open] .shutter { visibility: hidden; }
