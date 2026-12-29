@@ -1,0 +1,71 @@
+/* Services: each service gets its own picture of the work, all for the same made-up client. */
+.service__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 56px; }
+.service__name { grid-column: 1 / 8; display: grid; gap: 20px; align-content: start; }
+.service .h-service { font-size: clamp(44px, 6.4vw, 92px); line-height: 1; letter-spacing: -0.045em; }
+.service__text { grid-column: 8 / -1; display: grid; gap: 20px; align-content: start; padding-top: 44px; }
+.service__text p { margin: 0; } .service__intro { font-size: 19px; line-height: 30px; color: var(--text-muted); } .service__for { font-size: 16px; line-height: 26px; } .service__for strong { font-weight: 600; }
+.service__show, .service .included { grid-column: 1 / -1; min-width: 0; }
+.service figure { margin: 0; } .service figcaption { margin-top: 18px; font-size: 15px; line-height: 24px; color: var(--text-muted); }
+.service .included { flex: none; }
+.service .included__list { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: 32px; }
+.service .included__item { border-bottom: 0; padding: 12px 0; }
+
+/* Words beside the picture. */
+.service--side .h-service { font-size: clamp(44px, 5.4vw, 78px); }
+.service--side .service__name { grid-column: 1 / 6; grid-row: 1; } .service--side .service__text { grid-column: 1 / 5; grid-row: 2; padding: 0; }
+.service--side .service__show { grid-column: 6 / -1; grid-row: 1 / 3; align-self: center; }
+.service--side .service__grid { row-gap: 32px; grid-template-rows: auto 1fr auto; } .service--side .included { margin-top: 32px; }
+
+/* 01 Web design: the finished site on a desktop, and on a phone in front of it. */
+.screens { position: relative; }
+.screens__desk { width: 87%; } .screens__desk .sample-frame { box-shadow: 0 0 0 1px rgb(18 19 22 / 0.14), 0 34px 60px -30px rgb(18 19 22 / 0.5); }
+.screens__phone { position: absolute; right: 0; bottom: 8px; width: 23%; box-sizing: border-box; padding: 7px; border-radius: 34px; background: var(--ink); box-shadow: 0 4px 10px rgb(18 19 22 / 0.35), 0 30px 50px -16px rgb(18 19 22 / 0.55); }
+.screens__phone .sample-frame { aspect-ratio: 390 / 800; border-radius: 27px; box-shadow: none; }
+
+@media (min-width: 761px) { .screens figcaption { max-width: 72%; } }
+
+/* 02 Marketing: one search listing, before and after. */
+.listing__page { border-radius: 14px; overflow: hidden; background: #f4f0e8; color: var(--ink); }
+.listing__page p { margin: 0; }
+.listing__query { display: flex; align-items: center; gap: 12px; margin: 28px 36px 0; padding: 13px 20px; border: 1px solid #a59d8d; border-radius: 99px; font-size: 17px; line-height: 24px; font-weight: 500; }
+.listing__was { padding: 28px 36px 30px; } .listing__was .listing__title { font-size: 20px; line-height: 28px; } .listing__was .listing__desc { font-size: 15px; line-height: 23px; }
+.listing__now { padding: 32px 36px 38px; background: #fff; }
+.listing__when { font-size: 15px; line-height: 22px; font-weight: 600; margin-bottom: 10px !important; }
+.listing__url { font-size: 15px; line-height: 22px; color: #5b554a; overflow-wrap: anywhere; }
+.listing__title { color: #1d3f9e; font-weight: 500; } .listing__desc { color: #4b463d; }
+.listing__now .listing__title { margin: 4px 0 10px; font-size: clamp(27px, 3vw, 40px); line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; } .listing__now .listing__desc { font-size: 18px; line-height: 28px; }
+.listing__links { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 16px !important; font-size: 17px; line-height: 26px; font-weight: 500; color: #1d3f9e; }
+
+/* 03 Consulting: the old site marked up, with the notes beside it in the order to fix them. */
+.audit { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); column-gap: 48px; align-items: center; }
+.audit .sample-frame { aspect-ratio: 1280 / 657; box-shadow: 0 0 0 1px rgb(18 19 22 / 0.2), 0 34px 60px -30px rgb(18 19 22 / 0.5); }
+.audit__marks { --u: calc(100cqw / 1280); --x0: 340; }
+.audit__marks i { position: absolute; left: calc(var(--x0) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(808 * var(--u)); height: calc(var(--h) * var(--u)); box-sizing: border-box; border: 3px solid var(--signal); border-radius: 10px; background: rgb(255 90 31 / 0.1); }
+.audit__marks b, .audit__notes li > b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--signal); color: var(--ink); font: 700 17px/1 var(--font-body); }
+.audit__marks b { position: absolute; right: -24px; top: 50%; margin-top: -17px; }
+.m1 { --y: 279; --h: 76; } .m2 { --y: 359; --h: 60; } .m3 { --y: 427; --h: 150; }
+.audit__notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 30px; }
+.audit__notes li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 16px; }
+.audit__notes h3 { margin: 3px 0 6px; font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.25; letter-spacing: -0.02em; } .audit__notes p { margin: 0; font-size: 17px; line-height: 26px; color: var(--text-muted); }
+.audit figcaption { grid-column: 1 / -1; }
+
+@media (max-width: 1100px) {
+  .service .included__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service--side .service__name, .service--side .service__text, .service--side .service__show { grid-column: 1 / -1; grid-row: auto; }
+  .service--side .service__text { max-width: 620px; }
+  .audit { grid-template-columns: 1fr; row-gap: 36px; } .audit figcaption { grid-row: 2; margin-top: -18px; }
+}
+@media (max-width: 860px) {
+  .service__grid { row-gap: 40px; } .service__name, .service__text { grid-column: 1 / -1; } .service__text { padding: 0; margin-top: -16px; }
+}
+@media (max-width: 760px) {
+  .service .included__list { grid-template-columns: 1fr; }
+  /* A desktop shrunk to this size is unreadable, so phones see the phone. */
+  .screens__desk { display: none; } .screens__phone { position: static; width: min(100%, 290px); margin: 0 auto; }
+  .listing__query { margin: 20px 20px 0; font-size: 16px; } .listing__was, .listing__now { padding-inline: 20px; }
+}
+@container (max-width: 560px) { .audit__marks { --u: calc(100cqw / 720); --x0: 239; } .m1 { --y: 278; } .m2 { --y: 358; } .m3 { --y: 428; --h: 154; } .audit__marks b { width: 28px; height: 28px; margin-top: -14px; right: auto; left: -31px; font-size: 15px; } }
+/* The old site was never built for phones, so its side runs out of view. (608px screen = 560px frame, matching sample.css.) */
+@media (max-width: 608px) {
+  .audit .sample-frame { aspect-ratio: 720 / 657; } .audit__marks i { width: calc(500 * var(--u)); border-right: 0; border-radius: 10px 0 0 10px; }
+}

@@ -5,13 +5,19 @@ import InnerHero from '../components/InnerHero.astro';
 import ServiceBlock from '../components/ServiceBlock.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import ClosingCta from '../components/ClosingCta.astro';
+import SampleSite from '../components/SampleSite.astro';
+import SearchListing from '../components/SearchListing.astro';
+import SiteAudit from '../components/SiteAudit.astro';
 import { settings } from '../site.config';
+import '../styles/services.css';
 ---
 <BaseLayout
   title="Services · Three-35 Studios"
   description="Web design, marketing and consulting: what's included, who each service suits, and how a project works."
   page="services"
 >
+  <!-- The sample bookkeeper's own typeface: only the letters it uses. -->
+  <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&text=QuilfeathrYo%20bks%2Cdny.Mc&display=swap" />
   <div class="layers">
   <Section theme="dark">
     <InnerHero
@@ -32,7 +38,6 @@ import { settings } from '../site.config';
   </Section>
 
   <ServiceBlock
-    first
     id="web-design"
     number="01"
     title="Web design"
@@ -46,9 +51,19 @@ import { settings } from '../site.config';
       'Search basics and analytics set up at launch',
       'On Growth sites and up, an editor and a walkthrough so you can update it yourself',
     ]}
-  />
+  >
+    <figure class="screens">
+      <div aria-hidden="true">
+        <div class="screens__desk"><div class="sample-frame"><SampleSite kind="new" /></div></div>
+        <div class="screens__phone"><div class="sample-frame"><SampleSite kind="new" /></div></div>
+      </div>
+      <figcaption>Quillfeather is a made-up online bookkeeper. We use it here to show each service.</figcaption>
+    </figure>
+  </ServiceBlock>
   </div>
   <ServiceBlock
+    dark
+    side
     id="marketing"
     number="02"
     title="Marketing"
@@ -61,9 +76,10 @@ import { settings } from '../site.config';
       "Analytics, with a plain-English summary of what's working",
       'A launch campaign for a new site or offer',
     ]}
-  />
+  >
+    <SearchListing />
+  </ServiceBlock>
   <ServiceBlock
-    last
     id="consulting"
     number="03"
     title="Consulting"
@@ -76,7 +92,9 @@ import { settings } from '../site.config';
       'Advice on platforms, hosting and tools',
       'One-off sessions or regular check-ins',
     ]}
-  />
+  >
+    <SiteAudit />
+  </ServiceBlock>
 
   <Section id="how" theme="dark" surface class="pad" style="--pt: 112px; --pb: 112px;">
     <HowItWorks />

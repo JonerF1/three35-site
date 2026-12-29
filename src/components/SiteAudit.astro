@@ -1,0 +1,21 @@
+---
+/** The sample bookkeeper's old site, marked up the way a consulting review would be. The numbers are the order to fix things in. */
+import SampleSite from './SampleSite.astro';
+const notes = [
+  ['Drop the fax form', 'Nobody should need a printer to ask for a price. A short form on the page does the job.'],
+  ['Lead with the good news', 'They work with clients online now. It belongs in the headline, not halfway down.'],
+  ['Show the prices', '“Please inquire” sends people back to their search. A starting price is enough.'],
+];
+---
+<figure class="audit">
+  <div class="audit__site" aria-hidden="true">
+    <div class="sample-frame">
+      <SampleSite kind="old" />
+      <div class="audit__marks"><i class="m1"><b>1</b></i><i class="m2"><b>2</b></i><i class="m3"><b>3</b></i></div>
+    </div>
+  </div>
+  <ol class="audit__notes">
+    {notes.map(([t, b], i) => <li><b aria-hidden="true">{i + 1}</b><div><h3>{t}</h3><p>{b}</p></div></li>)}
+  </ol>
+  <figcaption>A sample review of Quillfeather’s old site, most urgent first.</figcaption>
+</figure>

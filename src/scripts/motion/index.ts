@@ -160,7 +160,7 @@ function setupReveals() {
     const tl = gsap.timeline({ scrollTrigger: once(eyebrow) });
     tl.add(eyebrowTimeline(eyebrow));
     const next = eyebrow.nextElementSibling;
-    if (next instanceof HTMLElement && next.matches('.h-section, [data-type]')) riseIn(tl, next, '-=0.15');
+    if (next instanceof HTMLElement && next.matches('.h-section, .h-service, [data-type]')) riseIn(tl, next, '-=0.15');
   });
 
   /* Closing call to action: heading rises in, then the message and button fade up beside it. */
@@ -173,11 +173,11 @@ function setupReveals() {
 
   /* Any other [data-reveal] element (e.g. a project's cover image) fades up as it arrives. */
   gsap.utils.toArray<HTMLElement>('[data-reveal]')
-    .filter((e) => !e.matches('[data-hero-reveal], [data-service-text], [data-service-card]') && !e.closest('.cta'))
+    .filter((e) => !e.matches('[data-hero-reveal]') && !e.closest('.cta'))
     .forEach((e) => { fadeUp(e, { scrollTrigger: once(e) }); });
 
-  /* Any other major heading (founder name, "Send a message", work headings) rises in as it arrives. */
-  gsap.utils.toArray<HTMLElement>('.h-section, [data-type]').filter((h) => !h.dataset.typing).forEach((h) => {
+  /* Any other major heading (service names, founder name, "Send a message", work headings) rises in as it arrives. */
+  gsap.utils.toArray<HTMLElement>('.h-section, .h-service, [data-type]').filter((h) => !h.dataset.typing).forEach((h) => {
     riseIn(gsap.timeline({ scrollTrigger: once(h) }), h, 0);
   });
 
@@ -223,16 +223,6 @@ function setupReveals() {
       steps.forEach((s) => ScrollTrigger.create({ trigger: s, start: `top ${ol.dataset.steps || '50%'}`, onEnter: () => s.classList.add('is-active'), onLeaveBack: () => s.classList.remove('is-active') }));
     });
     mm.add(T.PHONE, () => { steps.forEach((s) => fadeUp(s, { scrollTrigger: once(s) })); });
-  });
-
-  /* Services page: text column fades up with its title rising in, then the "What's included" card 0.15s later. */
-  gsap.utils.toArray<HTMLElement>('[data-service-text]').forEach((text) => {
-    const card = text.parentElement!.querySelector('[data-service-card]');
-    const title = text.querySelector<HTMLElement>('.h-service');
-    const tl = gsap.timeline({ scrollTrigger: once(text) })
-      .add(fadeUp(text))
-      .add(fadeUp(card), 0.15);
-    if (title) riseIn(tl, title, 0.1);
   });
 
   /* Car line-art: gentle parallax, about 8% slower than the page (desktop only). */

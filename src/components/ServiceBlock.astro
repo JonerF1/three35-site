@@ -1,21 +1,28 @@
 ---
-/** One service on the Services page: text column beside a "What's included" card. */
-interface Props { id: string; number: string; title: string; intro: string; goodFor: string; meta: string; items: string[]; first?: boolean; last?: boolean }
-const { id, number, title, intro, goodFor, meta, items, first, last } = Astro.props;
+/**
+ * One service on the Services page: what it is, a picture of the work (the slot), then what's included.
+ * `side` sets the words beside the picture instead of above it.
+ */
+interface Props { id: string; number: string; title: string; intro: string; goodFor: string; meta: string; items: string[]; dark?: boolean; side?: boolean }
+const { id, number, title, intro, goodFor, meta, items, dark, side } = Astro.props;
 ---
-<section id={id} data-theme="light" class="pad has-grid" style={`background: var(--bg); color: var(--text); --pt: 112px; --pb: ${last ? 112 : 0}px;`}>
-  <div class:list={['wrap', 'row', !first && 'pad']} style={`--gap: 56px; align-items: flex-start;${first ? '' : ' border-top: 1px solid var(--line); --pt: 112px; --pb: 0px;'}`}>
-    <div data-reveal data-service-text style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px;">
+<section id={id} data-theme={dark ? 'dark' : 'light'} class:list={['pad', 'service', side && 'service--side', dark ? 'has-dots' : 'has-grid']} style={`background: var(--${dark ? 'surface' : 'bg'}); color: var(--text); --pt: 112px; --pb: 112px;`}>
+  {dark && <div class="dots" data-dots aria-hidden="true"></div>}
+  <div class="wrap service__grid">
+    <div class="service__name">
       <span class="mono-path">{number}</span>
       <h2 class="h-service">{title}</h2>
-      <p style="margin: 0; font-size: 19px; line-height: 30px; color: var(--text-muted);">{intro}</p>
-      <p style="margin: 0; font-size: 16px; line-height: 26px;"><strong style="font-weight: 600;">Good for:</strong> {goodFor}</p>
+    </div>
+    <div class="service__text" data-reveal>
+      <p class="service__intro">{intro}</p>
+      <p class="service__for"><strong>Good for:</strong> {goodFor}</p>
       <p class="mono-meta">{meta}</p>
     </div>
-    <div class="included t35-card--ink lift-card" data-theme="dark" data-reveal data-service-card>
+    <div class="service__show" data-reveal><slot /></div>
+    <div class="included t35-card--ink lift-card" data-theme="dark" data-reveal>
       <div class="dots dots--hover" data-dots data-dots-hover aria-hidden="true"></div>
       <h3 class="included__title">What's included</h3>
-      <ul class="included__list">
+      <ul class="included__list" style={`--cols: ${items.length === 4 ? 4 : 3};`}>
         {items.map((item) => <li class="included__item">{item}</li>)}
       </ul>
     </div>
