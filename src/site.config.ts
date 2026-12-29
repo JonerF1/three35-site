@@ -9,11 +9,11 @@ export const settings = {
   /** Public email address. Footer on every page, and the Contact page. */
   email: 'jonah@three35.com',
 
-  /** Prices on the Services page. */
+  /** Prices on the Services page. Keep them in step with src/pages/pricing.astro. */
   prices: {
-    webDesign: '[YOUR PRICE]', // shows as "From ___ · fixed quote after the intro call"
-    marketing: '[YOUR PRICE]', // shows as "From ___ · one-off or monthly"
-    consulting: '[YOUR RATE]', // shows as "___ per session"
+    webDesign: '$3,500', // shows as "From ___ · fixed quote after the intro call"
+    marketing: 'Priced to fit your project', // shows as "___ · one-off or monthly"
+    consulting: '$125', // shows as "___ per hour"
   },
 
   /** Booking page (Cal.com or Calendly). Leave the brackets in until there is a real link. */
